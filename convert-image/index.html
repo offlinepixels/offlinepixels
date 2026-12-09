@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convert image to PNG, JPG, or WebP | FileFormats</title>
+<meta name="description" content="Convert images between PNG, JPG, and WebP for free. Runs in your browser, nothing is uploaded.">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header><a href="/">FileFormats</a></header>
+<main>
+<h1>Convert image</h1>
+<p>Pick one or more images, choose a format, and download the results. Files stay on your device.</p>
+<div class="box">
+<label>Images <input type="file" id="files" accept="image/*" multiple></label>
+<label>Format
+<select id="format">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select></label>
+<label>Quality (JPG and WebP) <input type="number" id="quality" min="1" max="100" value="90"></label>
+<button id="go">Convert</button>
+</div>
+<ul id="out"></ul>
+<p class="note">JPG has no transparency, so transparent areas become white.</p>
+</main>
+<script type="module" src="/js/tools/initConvertImage.js"></script>
+</body>
+</html>
