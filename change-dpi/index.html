@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Change Image DPI to 300, No Upload | OfflinePixels</title>
+<meta name="description" content="Set the DPI (PPI) of JPG and PNG images to 300, 150, 72, or any value for print. Pixels and quality stay the same. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Change Image DPI to 300, No Upload | OfflinePixels">
+<meta property="og:description" content="Set the DPI (PPI) of JPG and PNG images to 300, 150, 72, or any value for print. Pixels and quality stay the same. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/change-dpi/">
+<meta property="og:url" content="https://offlinepixels.com/change-dpi/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Change image DPI","description":"Set the DPI (PPI) of JPG and PNG images to 300, 150, 72, or any value for print. Pixels and quality stay the same. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Set DPI to 300, 150, 96, 72, or a custom value","JPG and PNG keep their exact pixels","Shows the print size in inches and centimetres","Batch processing","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/change-dpi/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does changing DPI lower the quality?","acceptedAnswer":{"@type":"Answer","text":"No. For JPG and PNG files only the DPI number in the file header changes. The pixels are copied exactly, so nothing is re-compressed."}},{"@type":"Question","name":"Will 300 DPI make my image sharper?","acceptedAnswer":{"@type":"Answer","text":"No. DPI sets how large the existing pixels print. A 3000 pixel wide image prints 10 inches wide at 300 DPI. For a larger sharp print you need more pixels."}},{"@type":"Question","name":"Is DPI the same as PPI?","acceptedAnswer":{"@type":"Answer","text":"For image files, yes. Both mean how many pixels are printed per inch. Photoshop calls it resolution in pixels per inch."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Change image DPI","item":"https://offlinepixels.com/change-dpi/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w10">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Change image DPI</p>
+<h1>Change image DPI</h1>
+<p class="lead">Set the DPI (also called PPI) of an image to 300, 150, 72, or any number, for printers, journals, and forms that ask for it. The pixels are not touched, so the quality stays exactly the same.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<label>DPI
+<select id="preset">
+<option value="300">300 (print)</option>
+<option value="600">600 (fine print)</option>
+<option value="150">150 (posters, drafts)</option>
+<option value="96">96 (screen)</option>
+<option value="72">72 (web)</option>
+<option value="">Custom</option>
+</select>
+<input type="number" id="dpi" min="1" max="9999" value="300" aria-label="DPI value"></label>
+<button id="go">Set DPI</button>
+</div>
+<ul id="out"></ul>
+<p class="note">DPI only tells a printer how large to print the pixels you already have. It does not add detail. To get more pixels, use Resize image first. WebP and HEIC files are saved as PNG or JPG, because those formats carry the DPI value.</p>
+<!-- /tool -->
+<section>
+<h2>How to change the DPI of an image</h2>
+<ol class="steps">
+<li>Choose or drop one or more JPG or PNG images.</li>
+<li>Pick 300, another preset, or type your own DPI.</li>
+<li>Press Set DPI, check the print size shown, and download.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The DPI number is written into the file header by code running in your browser. The picture data is copied byte for byte and never leaves your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Does changing DPI lower the quality?</h3>
+<p>No. For JPG and PNG files only the DPI number in the file header changes. The pixels are copied exactly, so nothing is re-compressed.</p>
+<h3>Will 300 DPI make my image sharper?</h3>
+<p>No. DPI sets how large the existing pixels print. A 3000 pixel wide image prints 10 inches wide at 300 DPI. For a larger sharp print you need more pixels.</p>
+<h3>Is DPI the same as PPI?</h3>
+<p>For image files, yes. Both mean how many pixels are printed per inch. Photoshop calls it resolution in pixels per inch.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w9" href="/resize-image/">Resize image</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+<li><a class="w6" href="/convert-image/">Convert image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initChangeDpi.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

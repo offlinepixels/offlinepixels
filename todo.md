@@ -43,6 +43,8 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 - [x] Organize PDF (page previews, reorder, delete, reverse, repeat pages)
 - [x] Add page numbers to PDF (upright on rotated pages)
 - [x] Convert image hub: open PNG, JPG, WebP, AVIF, GIF, BMP, ICO, SVG, HEIC, TIFF, PSD; save PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, SVG; per-file format, skip or copy same format, background color, keep animation, pages and layers, SVG scale, quality defaults per format, bigger-file warning with keep original, before and after compare, name suffix, tool hints
+- [x] Photo editing section: Change image DPI, Add border, Adjust image (brightness, contrast, saturation), Round corners
+- [ ] Photo editing ideas: blur or pixelate a part, join images side by side, color picker, sharpen, add text, print size calculator
 - [ ] Test the converter on Safari and Firefox (animated WebP reading needs ImageDecoder; Safari cannot save WebP, so WebP output fails there with a clear error)
 - [ ] Ideas: PDF watermark, grayscale image, GIF to PNG frames, PNG to ICO page, image color picker
 

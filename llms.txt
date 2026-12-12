@@ -22,6 +22,13 @@ Key facts:
 - [Favicon generator](https://offlinepixels.com/favicon-generator/): Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.
 - [Watermark image](https://offlinepixels.com/watermark-image/): Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.
 
+## Photo editing
+
+- [Change image DPI](https://offlinepixels.com/change-dpi/): Set the DPI (PPI) of JPG and PNG images to 300, 150, 72, or any value for print. Pixels and quality stay the same. Nothing is uploaded.
+- [Add border to image](https://offlinepixels.com/add-border/): Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.
+- [Adjust image](https://offlinepixels.com/adjust-image/): Change the brightness, contrast, and saturation of photos with a live preview, or make them black and white. Nothing is uploaded.
+- [Round image corners](https://offlinepixels.com/round-corners/): Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.
+
 ## Image converters
 
 - [JPG to PNG](https://offlinepixels.com/jpg-to-png/): Convert JPG images to PNG for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.

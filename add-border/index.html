@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Add a Border to an Image, No Upload | OfflinePixels</title>
+<meta name="description" content="Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Add a Border to an Image, No Upload | OfflinePixels">
+<meta property="og:description" content="Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/add-border/">
+<meta property="og:url" content="https://offlinepixels.com/add-border/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add border to image","description":"Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Border in any color","Width in pixels or percent","Batch processing","PNG, JPG, and WebP output","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/add-border/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the border cover part of my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The border is added around the outside. The picture keeps every pixel and the file gets a little larger."}},{"@type":"Question","name":"How do I get the same border on photos of different sizes?","acceptedAnswer":{"@type":"Answer","text":"Choose percent. The border is then measured against the shorter side of each picture, so it looks equally thick on all of them."}},{"@type":"Question","name":"Can I add a white border for Instagram or prints?","acceptedAnswer":{"@type":"Answer","text":"Yes. White is the default color. Pick any other color with the color box."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Add border to image","item":"https://offlinepixels.com/add-border/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w11">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Add border to image</p>
+<h1>Add border to image</h1>
+<p class="lead">Put a white, black, or any color border around your photos, sized in pixels or as a percent of the picture. Good for prints, social posts, and product photos.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<label>Border width <input type="number" id="size" min="0" max="5000" value="40">
+<select id="unit" aria-label="Unit"><option value="px">pixels</option><option value="pct">percent of the shorter side</option></select></label>
+<label>Color <input type="color" id="color" value="#ffffff"></label>
+<label>Format
+<select id="format">
+<option value="">Same as original</option>
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select></label>
+<label>Quality (JPG and WebP) <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
+<button id="go">Add border</button>
+</div>
+<ul id="out"></ul>
+<p class="note">The border is added outside the picture, so the image gets larger by twice the border width and nothing is cropped.</p>
+<!-- /tool -->
+<section>
+<h2>How to add a border to a photo</h2>
+<ol class="steps">
+<li>Choose or drop one or more images.</li>
+<li>Set the border width and pick a color.</li>
+<li>Press Add border, then download each file or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser draws each picture onto a slightly larger canvas filled with your color. The pixels never leave your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Does the border cover part of my photo?</h3>
+<p>No. The border is added around the outside. The picture keeps every pixel and the file gets a little larger.</p>
+<h3>How do I get the same border on photos of different sizes?</h3>
+<p>Choose percent. The border is then measured against the shorter side of each picture, so it looks equally thick on all of them.</p>
+<h3>Can I add a white border for Instagram or prints?</h3>
+<p>Yes. White is the default color. Pick any other color with the color box.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w9" href="/round-corners/">Round corners</a></li>
+<li><a class="w7" href="/crop-image/">Crop image</a></li>
+<li><a class="w10" href="/watermark-image/">Watermark image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initAddBorder.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

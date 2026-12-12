@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Round Image Corners or Circle, No Upload | OfflinePixels</title>
+<meta name="description" content="Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Round Image Corners or Circle, No Upload | OfflinePixels">
+<meta property="og:description" content="Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/round-corners/">
+<meta property="og:url" content="https://offlinepixels.com/round-corners/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Round image corners","description":"Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rounded corners or a full circle","Transparent corners","Batch processing","PNG output","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/round-corners/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a circle profile picture?","acceptedAnswer":{"@type":"Answer","text":"Crop the photo to a square first, then set Roundness to 50 percent here. The result is a circle with a transparent background."}},{"@type":"Question","name":"Why is the result always a PNG?","acceptedAnswer":{"@type":"Answer","text":"The cut corners must be transparent, and JPG cannot store transparency. PNG keeps the corners clear on any background."}},{"@type":"Question","name":"Will the corners look jagged?","acceptedAnswer":{"@type":"Answer","text":"No. The edge is smoothed (anti-aliased) by the browser, so curves look clean at any size."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Round image corners","item":"https://offlinepixels.com/round-corners/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w9">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Round image corners</p>
+<h1>Round image corners</h1>
+<p class="lead">Give a picture rounded corners, or cut it to a full circle for profile photos, avatars, and app icons. The corners are saved transparent.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<label>Roundness <input type="range" id="radius" min="0" max="50" value="12" oninput="this.nextElementSibling.value=this.value"> <output>12</output> percent</label>
+<button id="go">Round corners</button>
+</div>
+<ul id="out"></ul>
+<p class="note">50 percent gives a circle on a square image and an oval on other shapes. For a perfect circle, crop the image to a square first. The result is always a PNG, because JPG cannot store transparent corners.</p>
+<!-- /tool -->
+<section>
+<h2>How to round the corners of an image</h2>
+<ol class="steps">
+<li>Choose or drop one or more images.</li>
+<li>Slide Roundness. 50 percent makes a circle.</li>
+<li>Press Round corners and download the PNG files.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser cuts the shape with its built-in canvas. The picture stays on your device the whole time. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I make a circle profile picture?</h3>
+<p>Crop the photo to a square first, then set Roundness to 50 percent here. The result is a circle with a transparent background.</p>
+<h3>Why is the result always a PNG?</h3>
+<p>The cut corners must be transparent, and JPG cannot store transparency. PNG keeps the corners clear on any background.</p>
+<h3>Will the corners look jagged?</h3>
+<p>No. The edge is smoothed (anti-aliased) by the browser, so curves look clean at any size.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w7" href="/crop-image/">Crop image</a></li>
+<li><a class="w11" href="/add-border/">Add border to image</a></li>
+<li><a class="w8" href="/favicon-generator/">Favicon generator</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initRoundCorners.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>
