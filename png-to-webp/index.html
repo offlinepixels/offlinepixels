@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>PNG to WebP Converter, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Convert PNG images to WebP for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="PNG to WebP Converter, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Convert PNG images to WebP for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"PNG to WebP","description":"Convert PNG images to WebP for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Convert PNG to WebP","Batch conversion","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why convert PNG to WebP?","acceptedAnswer":{"@type":"Answer","text":"WebP keeps transparency like PNG but is usually much smaller, which makes it a good choice for graphics on a website."}},{"@type":"Question","name":"Which quality should I use?","acceptedAnswer":{"@type":"Answer","text":"80 to 90 gives small files that look the same as the original to most people. Use a lower number for smaller files."}},{"@type":"Question","name":"Can I convert many PNG files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like. Each one gets its own download link, and you can download all of them as one ZIP."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w4">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#convert">Image converters</a> / PNG to WebP</p>
+<h1>PNG to WebP</h1>
+<p class="lead">Turn PNG images into WebP files. Convert one or many at once and download them one by one or as a ZIP.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>PNG images (choose or drop here) <input type="file" id="files" accept="image/png,.png" multiple></label>
+<input type="hidden" id="format" value="image/webp">
+<label>Quality <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
+<button id="go">Convert to WebP</button>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section>
+<h2>How to convert PNG to WebP</h2>
+<ol class="steps">
+<li>Choose or drop one or more PNG images.</li>
+<li>Set the quality if you like, then press Convert.</li>
+<li>Download each WebP file or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser opens each PNG image and saves it again as WebP with its built-in canvas. Nothing is uploaded, so even large batches start right away. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Why convert PNG to WebP?</h3>
+<p>WebP keeps transparency like PNG but is usually much smaller, which makes it a good choice for graphics on a website.</p>
+<h3>Which quality should I use?</h3>
+<p>80 to 90 gives small files that look the same as the original to most people. Use a lower number for smaller files.</p>
+<h3>Can I convert many PNG files at once?</h3>
+<p>Yes. Pick as many as you like. Each one gets its own download link, and you can download all of them as one ZIP.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w7" href="/webp-to-png/">WebP to PNG</a></li>
+<li><a class="w2" href="/jpg-to-webp/">JPG to WebP</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initConvertImage.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

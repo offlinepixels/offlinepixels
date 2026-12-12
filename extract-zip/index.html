@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Extract ZIP File Online (Unzip), No Upload | OfflinePixels</title>
+<meta name="description" content="Open a ZIP archive and download the files inside, one by one. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Extract ZIP File Online (Unzip), No Upload | OfflinePixels">
+<meta property="og:description" content="Open a ZIP archive and download the files inside, one by one. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Extract ZIP","description":"Open a ZIP archive and download the files inside, one by one. Free, runs in your browser, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Lists every file with its size","Download files one by one","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I open password protected ZIPs?","acceptedAnswer":{"@type":"Answer","text":"No. Encrypted archives are not supported."}},{"@type":"Question","name":"Does it work with RAR or 7z?","acceptedAnswer":{"@type":"Answer","text":"No, only ZIP."}},{"@type":"Question","name":"Are folders kept?","acceptedAnswer":{"@type":"Answer","text":"Files inside folders are listed with their full path. Each file downloads on its own."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w7">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#files">File tools</a> / Extract ZIP</p>
+<h1>Extract ZIP</h1>
+<p class="lead">Open a ZIP archive, see what is inside, and download any file from it.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>ZIP file (choose or drop here) <input type="file" id="file" accept=".zip,application/zip"></label>
+<p id="info"></p>
+</div>
+<ul id="out"></ul>
+<p class="note">Password protected ZIPs and other formats such as RAR and 7z are not supported.</p>
+<!-- /tool -->
+<section>
+<h2>How to extract a ZIP file</h2>
+<ol class="steps">
+<li>Choose or drop a ZIP file.</li>
+<li>Look through the list of files and their sizes.</li>
+<li>Click any file name to download it.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The ZIP is unpacked in your browser. Its contents stay on your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Can I open password protected ZIPs?</h3>
+<p>No. Encrypted archives are not supported.</p>
+<h3>Does it work with RAR or 7z?</h3>
+<p>No, only ZIP.</p>
+<h3>Are folders kept?</h3>
+<p>Files inside folders are listed with their full path. Each file downloads on its own.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w4" href="/create-zip/">Create ZIP</a></li>
+<li><a class="w2" href="/file-info/">File type checker</a></li>
+<li><a class="w6" href="/file-hash/">File hash checker</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initExtractZip.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

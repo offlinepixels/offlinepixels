@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Images to PDF: Convert JPG or PNG, No Upload | OfflinePixels</title>
+<meta name="description" content="Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Images to PDF: Convert JPG or PNG, No Upload | OfflinePixels">
+<meta property="og:description" content="Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Images to PDF","description":"Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One image per page","Reorder pages","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which image types work?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP, and any other image your browser can display."}},{"@type":"Question","name":"How do I set the page order?","acceptedAnswer":{"@type":"Answer","text":"Use the Up and Down buttons next to each file, or Sort by name to order them by file name."}},{"@type":"Question","name":"What page size is used?","acceptedAnswer":{"@type":"Answer","text":"A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w8">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Images to PDF</p>
+<h1>Images to PDF</h1>
+<p class="lead">Turn photos and scans into one PDF, one image per page, in the order you choose.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Add files (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<ol id="list"></ol>
+<p><button id="sort">Sort by name</button> <button id="clear">Clear all</button></p>
+<label>Page size for images
+<select id="size">
+<option value="a4">A4</option>
+<option value="letter">US Letter</option>
+<option value="fit">Same as image</option>
+</select></label>
+<button id="go" disabled>Make PDF</button>
+</div>
+<p id="out"></p>
+<p class="note">Each image becomes one page, turned to landscape when the image is wide. With A4 or Letter, images are centered with a half inch margin.</p>
+<!-- /tool -->
+<section>
+<h2>How to convert images to PDF</h2>
+<ol class="steps">
+<li>Add your images. You can add more at any time.</li>
+<li>Set the order with Up, Down, or Sort by name, and pick a page size.</li>
+<li>Press Make PDF and download combined.pdf.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser builds the PDF on your device. Scanned IDs, receipts, and documents are never uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Which image types work?</h3>
+<p>JPG, PNG, WebP, and any other image your browser can display.</p>
+<h3>How do I set the page order?</h3>
+<p>Use the Up and Down buttons next to each file, or Sort by name to order them by file name.</p>
+<h3>What page size is used?</h3>
+<p>A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w5" href="/merge-pdf/">Merge PDF</a></li>
+<li><a class="w1" href="/pdf-to-images/">PDF to images</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initCombinePdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

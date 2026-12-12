@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Favicon Generator (ICO and PNG), No Upload | OfflinePixels</title>
+<meta name="description" content="Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Favicon Generator (ICO and PNG), No Upload | OfflinePixels">
+<meta property="og:description" content="Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Favicon generator","description":"Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["favicon.ico with 16, 32, 48 pixel sizes","Apple touch icon","192 and 512 pixel PNG icons","HTML snippet","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sizes do I get?","acceptedAnswer":{"@type":"Answer","text":"favicon.ico with 16, 32, and 48 pixel versions, apple-touch-icon.png at 180 pixels, and PNG icons at 192 and 512 pixels for Android and web app manifests."}},{"@type":"Question","name":"What if my image is not square?","acceptedAnswer":{"@type":"Answer","text":"It is centered and padded to a square. Nothing is cropped or stretched."}},{"@type":"Question","name":"Why choose a background color?","acceptedAnswer":{"@type":"Answer","text":"iPhones show transparent icons on a black background. Picking white or black gives you control over how the home screen icon looks."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w2">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Favicon generator</p>
+<h1>Favicon generator</h1>
+<p class="lead">Make favicon.ico, apple-touch-icon, and PNG app icons from one image, plus the HTML to add them to your site.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Image (choose or drop here) <input type="file" id="file" accept="image/*,.heic,.heif"></label>
+<label>Background
+<select id="bg">
+<option value="">Transparent</option>
+<option value="#ffffff">White</option>
+<option value="#000000">Black</option>
+</select></label>
+<button id="go">Generate</button>
+</div>
+<ul id="out"></ul>
+<div id="snippet" hidden>
+<p>Put the files in your site's root folder, then add this to your &lt;head&gt;: <button data-copy="code">Copy</button></p>
+<textarea id="code" rows="4" readonly></textarea>
+</div>
+<p class="note">favicon.ico holds 16, 32, and 48 pixel sizes. Images that are not square are centered with padding. iPhones show transparent icons on black, so pick a background for apple-touch-icon.</p>
+<!-- /tool -->
+<section>
+<h2>How to make a favicon</h2>
+<ol class="steps">
+<li>Choose or drop a square image, 512 x 512 pixels or larger.</li>
+<li>Pick a background and press Generate.</li>
+<li>Download the icons (or all as a ZIP), put them in the root folder of your site, and paste the HTML into the head of your pages.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Each icon size is drawn by your browser and the .ico file is assembled on your device. Your logo is never uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Which sizes do I get?</h3>
+<p>favicon.ico with 16, 32, and 48 pixel versions, apple-touch-icon.png at 180 pixels, and PNG icons at 192 and 512 pixels for Android and web app manifests.</p>
+<h3>What if my image is not square?</h3>
+<p>It is centered and padded to a square. Nothing is cropped or stretched.</p>
+<h3>Why choose a background color?</h3>
+<p>iPhones show transparent icons on a black background. Picking white or black gives you control over how the home screen icon looks.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w3" href="/resize-image/">Resize image</a></li>
+<li><a class="w5" href="/crop-image/">Crop image</a></li>
+<li><a class="w8" href="/image-to-base64/">Image to Base64</a></li>
+<li><a class="w8" href="/svg-to-png/">SVG to PNG</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initFaviconGenerator.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

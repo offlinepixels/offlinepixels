@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Split PDF: Keep or Delete Pages, No Upload | OfflinePixels</title>
+<meta name="description" content="Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Split PDF: Keep or Delete Pages, No Upload | OfflinePixels">
+<meta property="og:description" content="Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Split PDF","description":"Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Extract pages","Delete pages","One PDF per page","Reorder pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I type page ranges?","acceptedAnswer":{"@type":"Answer","text":"Use commas and hyphens. \"1-3, 5\" means pages 1, 2, 3, and 5. \"8-\" means page 8 to the end. Leave it blank for all pages."}},{"@type":"Question","name":"Can I reorder pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. With \"Keep only these pages\", pages come out in the order you type them, so \"3, 1, 2\" reorders the first three pages."}},{"@type":"Question","name":"Can I save each page as a separate file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose \"Save each page as its own PDF\". You can download them one by one or all as a ZIP."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w3">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Split PDF</p>
+<h1>Split PDF</h1>
+<p class="lead">Pull out the pages you need, delete the ones you do not, or save every page as its own PDF.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"> <span id="info"></span></label>
+<label>Action
+<select id="mode">
+<option value="keep">Keep only these pages (extract)</option>
+<option value="remove">Remove these pages (delete)</option>
+<option value="each">Save each page as its own PDF</option>
+</select></label>
+<label>Pages <input type="text" id="pages" placeholder="e.g. 1-3, 5, 8-" size="24"> (blank means all)</label>
+<button id="go">Split</button>
+</div>
+<ul id="out"></ul>
+<p class="note">"8-" means page 8 to the end. With "Keep only", pages come out in the order you type them, so "3, 1, 2" also reorders.</p>
+<!-- /tool -->
+<section>
+<h2>How to split a PDF</h2>
+<ol class="steps">
+<li>Choose or drop a PDF.</li>
+<li>Pick an action and type the pages, for example 1-3, 5.</li>
+<li>Press Split and download the result.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The PDF is opened and split by code in your browser. The document never leaves your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I type page ranges?</h3>
+<p>Use commas and hyphens. &quot;1-3, 5&quot; means pages 1, 2, 3, and 5. &quot;8-&quot; means page 8 to the end. Leave it blank for all pages.</p>
+<h3>Can I reorder pages?</h3>
+<p>Yes. With &quot;Keep only these pages&quot;, pages come out in the order you type them, so &quot;3, 1, 2&quot; reorders the first three pages.</p>
+<h3>Can I save each page as a separate file?</h3>
+<p>Yes. Choose &quot;Save each page as its own PDF&quot;. You can download them one by one or all as a ZIP.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w5" href="/merge-pdf/">Merge PDF</a></li>
+<li><a class="w6" href="/rotate-pdf/">Rotate PDF</a></li>
+<li><a class="w1" href="/pdf-to-images/">PDF to images</a></li>
+<li><a class="w4" href="/organize-pdf/">Organize PDF</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initSplitPdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

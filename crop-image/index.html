@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Crop Image Online, No Upload | OfflinePixels</title>
+<meta name="description" content="Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Crop Image Online, No Upload | OfflinePixels">
+<meta property="og:description" content="Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Crop image","description":"Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Drag to select","Exact pixel input","Fixed aspect ratios","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I crop to a fixed shape such as a square?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose an aspect ratio (1:1, 4:3, 3:2, 16:9, or 9:16) before you drag and the box keeps that shape."}},{"@type":"Question","name":"Can I crop to exact pixels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the X and Y position and the width and height in pixels. The preview updates as you type."}},{"@type":"Question","name":"Does cropping lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The kept area stays at its original resolution. PNG output is lossless. JPG and WebP are saved at quality 92."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w5">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Crop image</p>
+<h1>Crop image</h1>
+<p class="lead">Cut an image down to the part you want. Drag a box on the preview or type exact pixel values.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Image (choose or drop here) <input type="file" id="file" accept="image/*,.heic,.heif"></label>
+<label>Aspect ratio
+<select id="ratio">
+<option value="">Free</option>
+<option value="1/1">1:1 square</option>
+<option value="4/3">4:3</option>
+<option value="3/2">3:2</option>
+<option value="16/9">16:9</option>
+<option value="9/16">9:16</option>
+</select></label>
+<label>X <input type="number" id="x" min="0" size="5"> Y <input type="number" id="y" min="0" size="5">
+Width <input type="number" id="w" min="1" size="5"> Height <input type="number" id="h" min="1" size="5"></label>
+<button id="go">Crop</button>
+</div>
+<canvas id="preview" width="0" height="0"></canvas>
+<ul id="out"></ul>
+<p class="note">The output keeps the original format when possible. JPG has no transparency, so transparent areas become white.</p>
+<!-- /tool -->
+<section>
+<h2>How to crop an image</h2>
+<ol class="steps">
+<li>Choose or drop an image.</li>
+<li>Drag on the preview to select the area to keep, or type X, Y, width, and height. Pick an aspect ratio if you need a fixed shape.</li>
+<li>Press Crop and download the result.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The preview and the crop are both drawn by your browser on your own device. The image is never sent anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Can I crop to a fixed shape such as a square?</h3>
+<p>Yes. Choose an aspect ratio (1:1, 4:3, 3:2, 16:9, or 9:16) before you drag and the box keeps that shape.</p>
+<h3>Can I crop to exact pixels?</h3>
+<p>Yes. Type the X and Y position and the width and height in pixels. The preview updates as you type.</p>
+<h3>Does cropping lower the quality?</h3>
+<p>The kept area stays at its original resolution. PNG output is lossless. JPG and WebP are saved at quality 92.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w3" href="/resize-image/">Resize image</a></li>
+<li><a class="w6" href="/rotate-image/">Rotate and flip image</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initCropImage.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

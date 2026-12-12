@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>How It Works: No Uploads, No Servers | OfflinePixels</title>
+<meta name="description" content="How OfflinePixels converts and edits files with no uploads and no servers, and how you can verify that your files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="How It Works: No Uploads, No Servers | OfflinePixels">
+<meta property="og:description" content="How OfflinePixels converts and edits files with no uploads and no servers, and how you can verify that your files never leave your device.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can OfflinePixels see my files?","acceptedAnswer":{"@type":"Answer","text":"No. The site has no server that accepts files, so there is no copy for anyone to see. The only things your browser requests are the pages, the stylesheet, and the code of the tools."}},{"@type":"Question","name":"What happens to my files when I close the tab?","acceptedAnswer":{"@type":"Answer","text":"They are gone from the browser memory. Nothing was stored anywhere else. Only the results you chose to download remain, in your downloads folder."}},{"@type":"Question","name":"Why do other sites upload files?","acceptedAnswer":{"@type":"Answer","text":"Running conversions on a server was the only option before browsers became powerful. Today browsers can do this work themselves, which is faster for you and removes the privacy risk."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool">
+<p class="crumbs"><a href="/">Home</a> / How it works</p>
+<h1>How it works: no uploads, no servers</h1>
+<p class="lead">OfflinePixels never receives your files. Every tool is a small program that runs inside your browser, on your own device.</p>
+<h2>What happens when you use a tool</h2>
+<ol class="steps">
+<li>Your browser loads the page and the code for the tool. This is the only thing that travels over the internet.</li>
+<li>You choose a file. The browser hands it to the tool directly, in memory. It is not sent anywhere.</li>
+<li>The tool does its work on your device, using features built into the browser such as canvas drawing and cryptography.</li>
+<li>The result is saved from memory straight to your downloads folder.</li>
+</ol>
+<h2>What this means for you</h2>
+<ul class="steps">
+<li><strong>Private.</strong> Photos, IDs, contracts, and statements stay on your device. There is no copy on a server to leak, sell, or forget to delete.</li>
+<li><strong>Fast.</strong> There is no upload and no download of results, so large files start right away, even on a slow connection.</li>
+<li><strong>No fixed limits.</strong> There is no file size cap or daily quota. The only limit is the memory of your device.</li>
+<li><strong>No account.</strong> There is nothing to sign up for, because there is nothing stored for you.</li>
+</ul>
+<h2>Check it yourself</h2>
+<p>You do not have to take this on trust.</p>
+<ol class="steps">
+<li>Open the developer tools of your browser (F12 on most computers) and go to the Network tab.</li>
+<li>Use any tool on this site with a file.</li>
+<li>Watch the list. You will see pages and scripts being loaded, and no request that sends your file out.</li>
+</ol>
+<p>You can also load a tool, disconnect from the internet, and then use it. Most tools keep working, because the work happens on your device.</p>
+<h2>What the tools are built with</h2>
+<p>Image tools use the canvas that is built into every browser. A few jobs need more than the browser offers, so the site includes these open source libraries, served from this site and not from a third party:</p>
+<ul class="steps">
+<li>pdf-lib, for merging, splitting, rotating, reordering, and numbering PDFs</li>
+<li>PDF.js by Mozilla, for turning PDF pages into images</li>
+<li>fflate, for ZIP files</li>
+<li>heic2any with libheif, for iPhone HEIC photos</li>
+<li>gifenc and omggif, for writing and reading GIF animations</li>
+<li>UTIF.js by Photopea, for TIFF files</li>
+<li>libavif (as WebAssembly, from the jSquash project), for saving AVIF</li>
+<li>ImageTracer, for turning pictures into SVG shapes</li>
+</ul>
+<h2>Questions</h2>
+<h3>Can OfflinePixels see my files?</h3>
+<p>No. The site has no server that accepts files, so there is no copy for anyone to see. The only things your browser requests are the pages, the stylesheet, and the code of the tools.</p>
+<h3>What happens to my files when I close the tab?</h3>
+<p>They are gone from the browser memory. Nothing was stored anywhere else. Only the results you chose to download remain, in your downloads folder.</p>
+<h3>Why do other sites upload files?</h3>
+<p>Running conversions on a server was the only option before browsers became powerful. Today browsers can do this work themselves, which is faster for you and removes the privacy risk.</p>
+<h2>Start with a tool</h2>
+<ul class="related">
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+<li><a class="w5" href="/merge-pdf/">Merge PDF</a></li>
+<li><a class="w2" href="/heic-to-jpg/">HEIC to JPG</a></li>
+<li><a class="w7" href="/strip-metadata/">Remove image metadata</a></li>
+<li><a href="/">All tools</a></li>
+</ul>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+</body>
+</html>

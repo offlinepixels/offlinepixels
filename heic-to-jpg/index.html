@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>HEIC to JPG for iPhone Photos, No Upload | OfflinePixels</title>
+<meta name="description" content="Convert iPhone HEIC and HEIF photos to JPG or PNG for free. The converter runs in your browser, so your photos are never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="HEIC to JPG for iPhone Photos, No Upload | OfflinePixels">
+<meta property="og:description" content="Convert iPhone HEIC and HEIF photos to JPG or PNG for free. The converter runs in your browser, so your photos are never uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"HEIC to JPG","description":"Convert iPhone HEIC and HEIF photos to JPG or PNG for free. The converter runs in your browser, so your photos are never uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Convert HEIC and HEIF to JPG or PNG","Batch conversion","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a HEIC file?","acceptedAnswer":{"@type":"Answer","text":"HEIC is the photo format iPhones and iPads use by default. It keeps files small but is not accepted everywhere. JPG works almost anywhere."}},{"@type":"Question","name":"Can I convert many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like and download them one by one or all as a ZIP. Each large photo takes a few seconds."}},{"@type":"Question","name":"Is the location data kept?","acceptedAnswer":{"@type":"Answer","text":"No. Details such as location and camera model are not copied to the JPG."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w2">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / HEIC to JPG</p>
+<h1>HEIC to JPG</h1>
+<p class="lead">iPhones save photos as HEIC, which many apps and websites cannot open. Convert them to JPG or PNG that work everywhere.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Photos (choose or drop here) <input type="file" id="files" accept=".heic,.heif,image/heic,image/heif" multiple></label>
+<label>Format
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+</select></label>
+<label>Quality (JPG) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
+<button id="go">Convert</button>
+</div>
+<ul id="out"></ul>
+<p class="note">Conversion is slow for large photos (a few seconds each). Photo details such as location are not copied to the JPG.</p>
+<!-- /tool -->
+<section>
+<h2>How to convert HEIC to JPG</h2>
+<ol class="steps">
+<li>Choose or drop your HEIC photos.</li>
+<li>Pick JPG or PNG and set the quality.</li>
+<li>Press Convert, then download each photo or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The HEIC decoder runs inside your browser, so your personal photos are converted on your own device and never uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>What is a HEIC file?</h3>
+<p>HEIC is the photo format iPhones and iPads use by default. It keeps files small but is not accepted everywhere. JPG works almost anywhere.</p>
+<h3>Can I convert many photos at once?</h3>
+<p>Yes. Pick as many as you like and download them one by one or all as a ZIP. Each large photo takes a few seconds.</p>
+<h3>Is the location data kept?</h3>
+<p>No. Details such as location and camera model are not copied to the JPG.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w1" href="/convert-image/">Convert image</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+<li><a class="w7" href="/strip-metadata/">Remove image metadata</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script src="/js/vendor/heic2any.min.js"></script>
+<script type="module" src="/js/tools/initHeicToJpg.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

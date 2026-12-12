@@ -1,0 +1,20 @@
+# Vendored libraries
+
+Copied from npm (checksums verified against the registry) so the site never depends on a CDN.
+
+| Library | Version | License | Used by |
+|---|---|---|---|
+| pdf-lib | 1.17.1 | MIT | merge, split, rotate PDF, images to PDF |
+| pdfjs (pdfjs-dist) | 6.5.438 | Apache-2.0 | PDF to images |
+| fflate | 0.8.4 | MIT | ZIP tools, download all as ZIP |
+| heic2any | 0.0.4 | MIT (bundles libheif, LGPL-3.0) | HEIC photos in every image tool |
+| gifenc | 1.0.3 | MIT | convert image: GIF output, animated GIF |
+| omggif | 1.0.10 | MIT (license in the file header) | convert image: reading GIF frames |
+| UTIF.js (utif) | 3.1.0 | MIT | convert image: TIFF in and out (uses fflate for zlib) |
+| imagetracerjs | 1.2.6 | Unlicense (public domain) | convert image: SVG tracing |
+| @jsquash/avif | 2.1.1 | Apache-2.0 (libavif, BSD-2-Clause) | convert image: AVIF output, `avif/avif_enc.js` and `avif/avif_enc.wasm` (single-thread build) |
+
+pdfjs: only build/pdf.min.mjs, build/pdf.worker.min.mjs, cmaps, standard_fonts, iccs and the image decoder wasm files are kept. The QuickJS form scripting engine is left out because pages are only rendered.
+
+Only the files the site loads are kept. The AVIF, GIF, TIFF, and SVG tracing code is loaded only when that format is used.
+BMP output, animated WebP output, and PSD reading are written in `js/lib/` (no library).

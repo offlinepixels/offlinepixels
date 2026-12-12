@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Remove EXIF and GPS From Photos, No Upload | OfflinePixels</title>
+<meta name="description" content="Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Remove EXIF and GPS From Photos, No Upload | OfflinePixels">
+<meta property="og:description" content="Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Remove image metadata","description":"Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Removes EXIF, GPS, and camera data","Keeps photos upright","Batch processing","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What data is removed?","acceptedAnswer":{"@type":"Answer","text":"Everything that is not the picture itself: EXIF, GPS location, camera and lens details, dates, thumbnails, and editing software tags."}},{"@type":"Question","name":"Will my photo end up sideways?","acceptedAnswer":{"@type":"Answer","text":"No. The rotation stored by the camera is applied before the data is removed, so photos stay upright."}},{"@type":"Question","name":"Does this change the image quality?","acceptedAnswer":{"@type":"Answer","text":"PNG stays lossless. JPG and WebP are saved again at the quality you set. The default of 92 is very close to the original."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w7">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Remove image metadata</p>
+<h1>Remove image metadata</h1>
+<p class="lead">Photos often carry hidden data such as the GPS location where they were taken, the camera model, and the date. Get clean copies before you share them.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/png,image/jpeg,image/webp,.heic,.heif" multiple></label>
+<label>Quality (JPG and WebP) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
+<button id="go">Remove metadata</button>
+</div>
+<ul id="out"></ul>
+<p class="note">Each image is redrawn from its pixels, which drops all metadata. Rotation from the camera is applied first, so photos stay upright. JPG and WebP are re-saved, so keep quality high to avoid visible loss.</p>
+<!-- /tool -->
+<section>
+<h2>How to remove metadata from a photo</h2>
+<ol class="steps">
+<li>Choose or drop your photos (JPG, PNG, or WebP).</li>
+<li>Set the quality for JPG and WebP, or keep the default.</li>
+<li>Press Remove metadata, then download the clean copies.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>A privacy tool should not ask you to upload the very photos you want to protect. Here your browser redraws each image from its pixels alone, which leaves all hidden data behind, and nothing leaves your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>What data is removed?</h3>
+<p>Everything that is not the picture itself: EXIF, GPS location, camera and lens details, dates, thumbnails, and editing software tags.</p>
+<h3>Will my photo end up sideways?</h3>
+<p>No. The rotation stored by the camera is applied before the data is removed, so photos stay upright.</p>
+<h3>Does this change the image quality?</h3>
+<p>PNG stays lossless. JPG and WebP are saved again at the quality you set. The default of 92 is very close to the original.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w2" href="/file-info/">File type checker</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+<li><a class="w2" href="/heic-to-jpg/">HEIC to JPG</a></li>
+<li><a class="w5" href="/watermark-image/">Watermark image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initStripMetadata.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

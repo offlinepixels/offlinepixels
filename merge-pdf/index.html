@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Merge PDF Files and Images, No Upload | OfflinePixels</title>
+<meta name="description" content="Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Merge PDF Files and Images, No Upload | OfflinePixels">
+<meta property="og:description" content="Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Merge PDF and images","description":"Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Merge PDFs and images together","Reorder before merging","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I mix PDFs and images?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each image becomes one page. You can choose A4, US Letter, or the size of the image itself for those pages."}},{"@type":"Question","name":"Is there a limit on files or size?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Because the work happens on your device, very large files depend on how much memory your device has."}},{"@type":"Question","name":"Can I merge a password protected PDF?","acceptedAnswer":{"@type":"Answer","text":"No. Locked PDFs must be unlocked first. Remove the password in a PDF reader, then merge."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w5">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Merge PDF and images</p>
+<h1>Merge PDF and images</h1>
+<p class="lead">Combine PDFs and images (JPG, PNG, WebP) into one PDF. Put them in any order first.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Add files (choose or drop here) <input type="file" id="files" accept="application/pdf,.pdf,image/*,.heic,.heif" multiple></label>
+<ol id="list"></ol>
+<p><button id="sort">Sort by name</button> <button id="clear">Clear all</button></p>
+<label>Page size for images
+<select id="size">
+<option value="a4">A4</option>
+<option value="letter">US Letter</option>
+<option value="fit">Same as image</option>
+</select></label>
+<button id="go" disabled>Make PDF</button>
+</div>
+<p id="out"></p>
+<p class="note">Each image becomes one page. Pages are combined in the order listed. Password protected PDFs cannot be merged. Form fields and bookmarks may not carry over.</p>
+<!-- /tool -->
+<section>
+<h2>How to merge PDF files</h2>
+<ol class="steps">
+<li>Add PDFs and images. You can add more at any time.</li>
+<li>Use Up, Down, or Sort by name to set the order.</li>
+<li>Press Make PDF and download combined.pdf.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The PDFs are read and joined by code running in your browser. Contracts, statements, and scans stay on your device instead of passing through a server you do not control. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Can I mix PDFs and images?</h3>
+<p>Yes. Each image becomes one page. You can choose A4, US Letter, or the size of the image itself for those pages.</p>
+<h3>Is there a limit on files or size?</h3>
+<p>There is no fixed limit. Because the work happens on your device, very large files depend on how much memory your device has.</p>
+<h3>Can I merge a password protected PDF?</h3>
+<p>No. Locked PDFs must be unlocked first. Remove the password in a PDF reader, then merge.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w8" href="/images-to-pdf/">Images to PDF</a></li>
+<li><a class="w3" href="/split-pdf/">Split PDF</a></li>
+<li><a class="w6" href="/rotate-pdf/">Rotate PDF</a></li>
+<li><a class="w7" href="/add-page-numbers/">Page numbers</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initCombinePdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

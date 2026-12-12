@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Rotate and Flip Image Online, No Upload | OfflinePixels</title>
+<meta name="description" content="Rotate images 90, 180, or 270 degrees and flip them horizontally or vertically. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Rotate and Flip Image Online, No Upload | OfflinePixels">
+<meta property="og:description" content="Rotate images 90, 180, or 270 degrees and flip them horizontally or vertically. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Rotate and flip image","description":"Rotate images 90, 180, or 270 degrees and flip them horizontally or vertically. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rotate 90, 180, 270 degrees","Flip horizontally or vertically","Batch rotation","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does rotating lower the quality?","acceptedAnswer":{"@type":"Answer","text":"PNG stays lossless. JPG and WebP are saved again at quality 92, which is very close to the original."}},{"@type":"Question","name":"How do I mirror an image?","acceptedAnswer":{"@type":"Answer","text":"Choose No rotation, tick Flip horizontally, and press Rotate. Flip vertically turns the image upside down as a mirror image."}},{"@type":"Question","name":"Can I rotate several photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like. The same rotation is applied to each one."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w6">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Rotate and flip image</p>
+<h1>Rotate and flip image</h1>
+<p class="lead">Turn sideways photos upright or mirror them. Works on many images at once.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<label>Rotate
+<select id="deg">
+<option value="90">90 degrees clockwise</option>
+<option value="180">180 degrees</option>
+<option value="270">90 degrees counterclockwise</option>
+<option value="0">No rotation</option>
+</select></label>
+<label><input type="checkbox" id="flipH"> Flip horizontally (mirror)</label>
+<label><input type="checkbox" id="flipV"> Flip vertically</label>
+<button id="go">Rotate</button>
+</div>
+<ul id="out"></ul>
+<p class="note">The output keeps the original format when possible. JPG and WebP are saved at quality 92.</p>
+<!-- /tool -->
+<section>
+<h2>How to rotate or flip an image</h2>
+<ol class="steps">
+<li>Choose or drop one or more images.</li>
+<li>Pick a rotation and tick a flip option if you want a mirror image.</li>
+<li>Press Rotate, then download each file or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser redraws each image turned or mirrored on your own device. Nothing is uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Does rotating lower the quality?</h3>
+<p>PNG stays lossless. JPG and WebP are saved again at quality 92, which is very close to the original.</p>
+<h3>How do I mirror an image?</h3>
+<p>Choose No rotation, tick Flip horizontally, and press Rotate. Flip vertically turns the image upside down as a mirror image.</p>
+<h3>Can I rotate several photos at once?</h3>
+<p>Yes. Pick as many as you like. The same rotation is applied to each one.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w5" href="/crop-image/">Crop image</a></li>
+<li><a class="w3" href="/resize-image/">Resize image</a></li>
+<li><a class="w6" href="/rotate-pdf/">Rotate PDF</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initRotateImage.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

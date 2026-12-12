@@ -3,29 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Convert image to PNG, JPG, or WebP | FileFormats</title>
-<meta name="description" content="Convert images between PNG, JPG, and WebP for free. Runs in your browser, nothing is uploaded.">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Image Converter: Any Format, Bulk, No Upload | OfflinePixels</title>
+<meta name="description" content="Convert images between PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, and SVG, in batches. Opens HEIC and PSD too. Runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Image Converter: Any Format, Bulk, No Upload | OfflinePixels">
+<meta property="og:description" content="Convert images between PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, and SVG, in batches. Opens HEIC and PSD too. Runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Convert image","description":"Convert images between PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, and SVG, in batches. Opens HEIC and PSD too. Runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Convert between PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, and SVG","Opens HEIC, TIFF, and PSD","Mixed batches with a format per file","Keeps GIF and WebP animations","Before and after compare","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which formats can I convert?","acceptedAnswer":{"@type":"Answer","text":"You can open PNG, JPG, WebP, AVIF, GIF, BMP, ICO, SVG, HEIC, TIFF, and Photoshop PSD files, and save as PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, or SVG."}},{"@type":"Question","name":"Are animations kept?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you convert an animated GIF or WebP to GIF or WebP. You can also save only the first frame, or every frame as its own file. Multi-page TIFFs and PSD layers work the same way."}},{"@type":"Question","name":"What happens to transparent areas?","acceptedAnswer":{"@type":"Answer","text":"PNG, WebP, AVIF, GIF, TIFF, ICO, and SVG keep them. JPG and BMP cannot, so you choose the background color: white, black, or any color."}}]}]}</script>
 </head>
 <body>
-<header><a href="/">FileFormats</a></header>
-<main>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w1">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Convert image</p>
 <h1>Convert image</h1>
-<p>Pick one or more images, choose a format, and download the results. Files stay on your device.</p>
+<p class="lead">Drop any mix of images, including iPhone HEIC photos, TIFF scans, Photoshop PSD files, animated GIFs, and SVG logos, and convert them all at once. Pick one format for everything or a different one for each file.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
 <div class="box">
-<label>Images <input type="file" id="files" accept="image/*" multiple></label>
-<label>Format
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif,.tif,.tiff,.psd,.psb,.svg,.ico,.bmp,.avif" multiple></label>
+<p id="hints" class="note" hidden></p>
+<div class="opts">
+<label>Convert all to
 <select id="format">
-<option value="image/png">PNG</option>
-<option value="image/jpeg">JPG</option>
-<option value="image/webp">WebP</option>
+<option value="png">PNG</option>
+<option value="jpeg">JPG</option>
+<option value="webp" selected>WebP</option>
+<option value="avif">AVIF</option>
+<option value="gif">GIF</option>
+<option value="bmp">BMP</option>
+<option value="tiff">TIFF</option>
+<option value="ico">ICO (icon)</option>
+<option value="svg">SVG</option>
 </select></label>
-<label>Quality (JPG and WebP) <input type="number" id="quality" min="1" max="100" value="90"></label>
+<label id="qualityRow">Quality <input type="range" id="quality" min="1" max="100" value="80"> <output id="qv">80</output></label>
+<label id="svgModeRow" hidden>SVG style
+<select id="svgMode">
+<option value="trace">Trace into shapes (sharp at any size, best for logos)</option>
+<option value="embed">Keep the exact picture inside an SVG</option>
+</select></label>
+<label id="colorsRow" hidden>Colors to trace <input type="range" id="colors" min="2" max="64" value="16"> <output id="cv">16</output></label>
+<div id="bgRow" class="row" hidden><span class="lbl">Background for see-through areas</span>
+<label class="inline"><input type="radio" name="bg" value="#ffffff" checked> White</label>
+<label class="inline"><input type="radio" name="bg" value="#000000"> Black</label>
+<label class="inline"><input type="radio" name="bg" value="custom"> Color <input type="color" id="bgColor" value="#f4f4f4"></label></div>
+<label id="sameRow">Files already in this format
+<select id="same">
+<option value="copy">Copy them unchanged</option>
+<option value="convert">Convert them anyway</option>
+<option value="skip">Skip them</option>
+</select></label>
+<label id="multiRow" hidden>Animations, pages, and layers
+<select id="multi">
+<option value="keep">Keep the animation or pages when the format allows</option>
+<option value="first">First frame, first page, or merged image only</option>
+<option value="all">Every frame, page, or layer as its own file</option>
+</select></label>
+<label id="svgScaleRow" hidden>Size for SVG files
+<select id="svgScale">
+<option value="1">1x (as set in the SVG)</option>
+<option value="2" selected>2x</option>
+<option value="4">4x</option>
+<option value="w">Exact width</option>
+</select> <input type="number" id="svgWidth" min="1" max="16000" placeholder="pixels" hidden></label>
+<label>Add to file names <input type="text" id="suffix" size="16" placeholder="e.g. _converted"></label>
+</div>
 <button id="go">Convert</button>
 </div>
+<p id="status" class="note"></p>
 <ul id="out"></ul>
-<p class="note">JPG has no transparency, so transparent areas become white.</p>
+<p class="note">Location and camera details are removed from converted files, and colors are saved as standard sRGB. Rotation from the camera is applied to the pixels.</p>
+<!-- /tool -->
+<section>
+<h2>How to convert an image</h2>
+<ol class="steps">
+<li>Choose or drop your images. Mixed formats are fine.</li>
+<li>Pick the format for all of them, or choose a different one on any file. Set the quality and other options that appear.</li>
+<li>Press Convert. Compare any result with its original, rename it, and download each file or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Every format is decoded and encoded by code running in your browser, including the AVIF, GIF, TIFF, and PSD support. No server is involved, so there is nothing to upload and no waiting on a network. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Which formats can I convert?</h3>
+<p>You can open PNG, JPG, WebP, AVIF, GIF, BMP, ICO, SVG, HEIC, TIFF, and Photoshop PSD files, and save as PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, or SVG.</p>
+<h3>Are animations kept?</h3>
+<p>Yes, when you convert an animated GIF or WebP to GIF or WebP. You can also save only the first frame, or every frame as its own file. Multi-page TIFFs and PSD layers work the same way.</p>
+<h3>What happens to transparent areas?</h3>
+<p>PNG, WebP, AVIF, GIF, TIFF, ICO, and SVG keep them. JPG and BMP cannot, so you choose the background color: white, black, or any color.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w2" href="/heic-to-jpg/">HEIC to JPG</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+<li><a class="w3" href="/resize-image/">Resize image</a></li>
+<li><a class="w5" href="/webp-to-jpg/">WebP to JPG</a></li>
+</ul>
+</section>
 </main>
-<script type="module" src="/js/tools/initConvertImage.js"></script>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initConvertHub.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
 </body>
 </html>

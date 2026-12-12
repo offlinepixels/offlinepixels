@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Add a Watermark to Photos, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Add a Watermark to Photos, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Watermark image","description":"Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Text watermark","Corner, center, or tiled placement","Opacity and size controls","Batch processing","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop someone reusing a copy of my ID?","acceptedAnswer":{"@type":"Answer","text":"Add a tiled watermark that says who the copy is for and why, for example \"For ACME rental application only\". It is much harder to crop out than a corner mark."}},{"@type":"Question","name":"Does the watermark change the original file?","acceptedAnswer":{"@type":"Answer","text":"No. Your original stays as it is. The tool makes a new copy with the watermark that you download."}},{"@type":"Question","name":"Which format is the result?","acceptedAnswer":{"@type":"Answer","text":"The same as the original: JPG stays JPG, PNG stays PNG, and WebP stays WebP. Other formats are saved as PNG."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w5">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Watermark image</p>
+<h1>Watermark image</h1>
+<p class="lead">Put your name, website, or a notice such as &quot;Copy&quot; on your photos. Place it in a corner, in the center, or repeat it across the whole image.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<label>Text <input type="text" id="text" size="28" value="" placeholder="e.g. your name or website"></label>
+<label>Position
+<select id="where">
+<option value="bottom-right">Bottom right</option>
+<option value="bottom-left">Bottom left</option>
+<option value="top-right">Top right</option>
+<option value="top-left">Top left</option>
+<option value="middle-center">Center</option>
+<option value="tile">Repeat across the image</option>
+</select></label>
+<label>Size (percent of image) <input type="number" id="size" min="1" max="40" value="5"></label>
+<label>Opacity (percent) <input type="number" id="opacity" min="5" max="100" value="50"></label>
+<label>Color
+<select id="color">
+<option value="#ffffff">White</option>
+<option value="#000000">Black</option>
+</select></label>
+<button id="go">Add watermark</button>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section>
+<h2>How to add a watermark to a photo</h2>
+<ol class="steps">
+<li>Choose or drop one or more images.</li>
+<li>Type the text and pick where it goes, how big, and how see-through.</li>
+<li>Press Add watermark, then download each image or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The text is drawn onto each image by your browser. Photos of IDs and documents you are watermarking before sharing never leave your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I stop someone reusing a copy of my ID?</h3>
+<p>Add a tiled watermark that says who the copy is for and why, for example &quot;For ACME rental application only&quot;. It is much harder to crop out than a corner mark.</p>
+<h3>Does the watermark change the original file?</h3>
+<p>No. Your original stays as it is. The tool makes a new copy with the watermark that you download.</p>
+<h3>Which format is the result?</h3>
+<p>The same as the original: JPG stays JPG, PNG stays PNG, and WebP stays WebP. Other formats are saved as PNG.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w7" href="/strip-metadata/">Remove image metadata</a></li>
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+<li><a class="w3" href="/resize-image/">Resize image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initWatermarkImage.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

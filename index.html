@@ -3,18 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FileFormats: free file and image tools that run in your browser</title>
-<meta name="description" content="Free tools to convert and work with images and files. Everything runs in your browser, nothing is uploaded.">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>OfflinePixels: Free File Tools That Never Upload Your Files</title>
+<meta name="description" content="Free image, PDF, and file tools that run entirely in your browser. No uploads and no servers: your files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="OfflinePixels: Free File Tools That Never Upload Your Files">
+<meta property="og:description" content="Free image, PDF, and file tools that run entirely in your browser. No uploads and no servers: your files never leave your device.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e0e11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"OfflinePixels","description":"Free image, PDF, and file tools that run entirely in your browser. No uploads and no servers: your files never leave your device."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. There is no server that receives files. Every tool is code that runs inside your browser, on your device, and the results are saved straight back to it."}},{"@type":"Question","name":"How can a website work without a server?","acceptedAnswer":{"@type":"Answer","text":"Modern browsers can decode images, draw, compress, and do cryptography on their own. OfflinePixels sends your browser the page and its code once. From then on, all the work happens on your device."}},{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign up, no watermark, and no file count limit."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Since your device does the work, very large files depend on how much memory it has."}},{"@type":"Question","name":"Does it work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tools are built for current versions of Safari, Chrome, Firefox, and Edge on phones, tablets, and computers. A few browsers cannot save every format, and the tool tells you when that happens."}}]}]}</script>
 </head>
 <body>
-<header><a href="/">FileFormats</a></header>
-<main>
-<h1>File and image tools</h1>
-<p>Everything runs in your browser. Your files are never uploaded.</p>
-<ul class="tools">
-<li><a href="/convert-image/">Convert image</a> (PNG, JPG, WebP)</li>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap">
+<svg class="sprite" aria-hidden="true"><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol><symbol id="i-resize" viewBox="0 0 24 24"><path d="M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10zM4 4l16 16"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol><symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol><symbol id="i-merge" viewBox="0 0 24 24"><path d="M6 4v4a5 5 0 0 0 5 5h1M18 4v4a5 5 0 0 1-5 5h-1M12 13v7M9 17l3 3 3-3"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-9 10"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M9 5H4v14h5M15 5h5v14h-5M12 3v2M12 8v2M12 14v2M12 19v2"/></symbol><symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/><rect x="9.5" y="9" width="5" height="6.5" rx=".5"/></symbol><symbol id="i-stack" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></symbol><symbol id="i-tiles" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4l-2 16M16.5 4l-2 16M4.5 9h16M3.5 15h16"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></symbol><symbol id="i-unbox" viewBox="0 0 24 24"><path d="M4 13v7h16v-7M12 15V4M8 8l4-4 4 4"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5L16 16"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6zM9 12l2 2 4-4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></symbol></svg>
+<template id="swap"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></template>
+<div class="hero split">
+<div>
+<p class="eyebrow">Private by design</p>
+<h1>File tools that <em>never upload</em> your files</h1>
+<p class="lead">Convert, resize, and compress images. Merge, split, and convert PDFs. Zip and check files. Every tool runs inside your browser, so there is no server and nothing to upload.</p>
+<form class="find" role="search" hidden>
+<label for="q">Find a tool</label>
+<div><input id="q" type="search" placeholder="Search all tools" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
+</form>
+</div>
+<div class="drop" id="drop" hidden>
+<div class="sheet">
+<div class="ask">
+<svg aria-hidden="true"><use href="#i-file"/></svg>
+<p><strong>Drop any file here</strong>It opens on this device and goes nowhere.</p>
+<label class="pick"><input type="file" id="pick" multiple>Choose a file</label>
+</div>
+<div class="got">
+<div class="what"><span class="thumb" id="thumb"></span><p><strong id="fname"></strong><span id="fmeta"></span></p></div>
+<p class="still">Still on your device. What do you want to do with it?</p>
+<ul class="todo" id="todo"></ul>
+<button type="button" id="again">Choose another file</button>
+</div>
+</div>
+</div>
+</div>
+<p class="tally"><span><b id="n">29</b> free tools</span><span><b>0</b> files uploaded</span><span><b>0</b> accounts needed</span><span><b>$0</b> to use</span></p>
+<div class="chips" id="chips" hidden>
+<button type="button" data-cat="" aria-pressed="true">All<b>29</b></button>
+<button type="button" data-cat="images" aria-pressed="false">Images<b>10</b></button>
+<button type="button" data-cat="convert" aria-pressed="false">Converters<b>8</b></button>
+<button type="button" data-cat="pdf" aria-pressed="false">PDF<b>7</b></button>
+<button type="button" data-cat="files" aria-pressed="false">Files<b>4</b></button>
+</div>
+<p class="none" id="none" hidden>No tool matches that search. Try a file type, like pdf or png.</p>
+<section class="cat" id="images">
+<div class="cathead"><h2>Image tools</h2><span class="count">10 tools</span></div>
+<p class="sub">Edit, shrink, and clean up photos and graphics.</p>
+<ul class="grid">
+<li data-k="jpeg change format" data-for="jpg png webp heic avif svg gif tiff bmp"><a class="w1" href="/convert-image/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>PNG</b><i></i><b class="to">WebP</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>Convert image</strong>Any format to PNG, JPG, WebP, AVIF, GIF, and more.</span></span></a></li>
+<li data-k="heif apple jpeg convert" data-for="heic"><a class="w2" href="/heic-to-jpg/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>HEIC</b><i></i><b class="to">JPG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="txt"><strong>HEIC to JPG</strong>Open iPhone photos anywhere.</span></span></a></li>
+<li data-k="scale dimensions width height smaller bigger" data-for="jpg png webp heic"><a class="w3" href="/resize-image/"><span class="demo" aria-hidden="true"><span class="pic full dim"></span><span class="pic small"></span><span class="tags"><b>1024</b><i></i><b class="to">512 px</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-resize"/></svg><span class="txt"><strong>Resize image</strong>By exact pixels or by percent.</span></span></a></li>
+<li data-k="shrink reduce size optimize" data-for="jpg png webp heic"><a class="w4" href="/compress-image/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>2.4 MB</b><i></i><b class="to">310 KB</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-shrink"/></svg><span class="txt"><strong>Compress image</strong>Make photos smaller for email and the web.</span></span></a></li>
+<li data-k="cut trim" data-for="jpg png webp heic"><a class="w5" href="/crop-image/"><span class="demo" aria-hidden="true"><span class="pic full dim"></span><span class="pic full cut"></span><span class="frame"></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-crop"/></svg><span class="txt"><strong>Crop image</strong>Drag a box or type exact pixels.</span></span></a></li>
+<li data-k="turn orientation" data-for="jpg png webp heic"><a class="w6" href="/rotate-image/"><span class="demo" aria-hidden="true"><span class="pic sq turn"></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg><span class="txt"><strong>Rotate and flip image</strong>Fix sideways photos or mirror them.</span></span></a></li>
+<li data-k="privacy clean" data-for="jpg png webp heic"><a class="w7" href="/strip-metadata/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b class="gone">GPS</b><b class="gone">Camera</b><b class="gone">Date</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="txt"><strong>Remove image metadata</strong>Strip EXIF and GPS location from photos.</span></span></a></li>
+<li data-k="encode embed" data-for="jpg png webp gif svg"><a class="w8" href="/image-to-base64/"><span class="demo" aria-hidden="true"><span class="pic full dim"></span><span class="b64">data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAYAAADbcAZoAAAACXBIWXMAAAsTAAALEwEAmpwYAAAgAElEQVR4nOzdd5xcVf3/8deZ2ZbeCwkJJPQSepEivYOCFBEVRUW/9q6oP7uiYkPFgoIoIihFqiBFeu8dQgkJpPe2abs75/fHmUk2m93sbDKzs+X1fDzuY2dn7tz7mXvv</span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span class="txt"><strong>Image to Base64</strong>Data URI for HTML, CSS, and JSON.</span></span></a></li>
+<li data-k="ico icon site" data-for="jpg png webp"><a class="w2" href="/favicon-generator/"><span class="demo" aria-hidden="true"><span class="pic fav f1"></span><span class="pic fav f2"></span><span class="pic fav f3"></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg><span class="txt"><strong>Favicon generator</strong>favicon.ico and PNG icons from one image.</span></span></a></li>
+<li data-k="text copyright stamp" data-for="jpg png webp heic"><a class="w5" href="/watermark-image/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="mark">Your name</span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><span class="txt"><strong>Watermark image</strong>Add your name or a notice on top of photos.</span></span></a></li>
 </ul>
+</section>
+<section class="cat" id="convert">
+<div class="cathead"><h2>Image converters</h2><span class="count">8 tools</span></div>
+<p class="sub">Change one image format into another.</p>
+<ul class="grid">
+<li data-k="jpeg convert" data-for="jpg"><a class="w1" href="/jpg-to-png/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>JPG</b><i></i><b class="to">PNG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>JPG to PNG</strong>Lossless copies of JPG photos.</span></span></a></li>
+<li data-k="jpeg convert" data-for="png"><a class="w3" href="/png-to-jpg/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>PNG</b><i></i><b class="to">JPG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>PNG to JPG</strong>Much smaller files for photos.</span></span></a></li>
+<li data-k="jpeg convert" data-for="webp"><a class="w5" href="/webp-to-jpg/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>WebP</b><i></i><b class="to">JPG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>WebP to JPG</strong>Open web images in any app.</span></span></a></li>
+<li data-k="convert" data-for="webp"><a class="w7" href="/webp-to-png/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>WebP</b><i></i><b class="to">PNG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>WebP to PNG</strong>Keep transparency, open anywhere.</span></span></a></li>
+<li data-k="jpeg convert" data-for="jpg"><a class="w2" href="/jpg-to-webp/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>JPG</b><i></i><b class="to">WebP</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>JPG to WebP</strong>Smaller images for websites.</span></span></a></li>
+<li data-k="convert" data-for="png"><a class="w4" href="/png-to-webp/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>PNG</b><i></i><b class="to">WebP</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>PNG to WebP</strong>Smaller graphics, transparency kept.</span></span></a></li>
+<li data-k="jpeg convert" data-for="avif"><a class="w6" href="/avif-to-jpg/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>AVIF</b><i></i><b class="to">JPG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>AVIF to JPG</strong>Open new AVIF images anywhere.</span></span></a></li>
+<li data-k="convert" data-for="svg"><a class="w8" href="/svg-to-png/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>SVG</b><i></i><b class="to">PNG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span class="txt"><strong>SVG to PNG</strong>Sharp PNG or JPG at any size.</span></span></a></li>
+</ul>
+</section>
+<section class="cat" id="pdf">
+<div class="cathead"><h2>PDF tools</h2><span class="count">7 tools</span></div>
+<p class="sub">Combine, split, and rearrange pages.</p>
+<ul class="grid">
+<li data-k="join" data-for="pdf"><a class="w5" href="/merge-pdf/"><span class="demo" aria-hidden="true"><span class="page"><span class="pic"></span></span><span class="page"><span class="pic"></span></span><span class="tags"><b>2 files</b><i></i><b class="to">1 PDF</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg><span class="txt"><strong>Merge PDF</strong>Combine PDFs and images into one PDF.</span></span></a></li>
+<li data-k="jpeg photo scan convert" data-for="jpg png webp"><a class="w8" href="/images-to-pdf/"><span class="demo" aria-hidden="true"><span class="pic sq"></span><i></i><span class="page"><span class="pic"></span></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span class="txt"><strong>Images to PDF</strong>JPG, PNG, and WebP to one PDF.</span></span></a></li>
+<li data-k="cut remove" data-for="pdf"><a class="w3" href="/split-pdf/"><span class="demo" aria-hidden="true"><span class="page" data-n="1"><span class="pic"></span></span><span class="cutline"></span><span class="page" data-n="2"><span class="pic"></span></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg><span class="txt"><strong>Split PDF</strong>Extract, delete, or separate pages.</span></span></a></li>
+<li data-k="turn orientation" data-for="pdf"><a class="w6" href="/rotate-pdf/"><span class="demo" aria-hidden="true"><span class="page turn"><span class="pic"></span></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-turn"/></svg><span class="txt"><strong>Rotate PDF</strong>Fix sideways or upside down pages.</span></span></a></li>
+<li data-k="jpeg picture convert" data-for="pdf"><a class="w1" href="/pdf-to-images/"><span class="demo" aria-hidden="true"><span class="page"><span class="pic"></span></span><i></i><span class="pic sq"></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-stack"/></svg><span class="txt"><strong>PDF to images</strong>Save pages as JPG or PNG.</span></span></a></li>
+<li data-k="rearrange sort move" data-for="pdf"><a class="w4" href="/organize-pdf/"><span class="demo" aria-hidden="true"><span class="page" data-n="3"><span class="pic"></span></span><span class="page" data-n="1"><span class="pic"></span></span><span class="page" data-n="2"><span class="pic"></span></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-tiles"/></svg><span class="txt"><strong>Organize PDF</strong>Reorder, remove, or repeat pages.</span></span></a></li>
+<li data-k="add numbering" data-for="pdf"><a class="w7" href="/add-page-numbers/"><span class="demo" aria-hidden="true"><span class="page" data-n="1"><span class="pic"></span></span><span class="page" data-n="2"><span class="pic"></span></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg><span class="txt"><strong>Page numbers</strong>Number the pages of a PDF.</span></span></a></li>
+</ul>
+</section>
+<section class="cat" id="files">
+<div class="cathead"><h2>File tools</h2><span class="count">4 tools</span></div>
+<p class="sub">Pack, unpack, and inspect any file.</p>
+<ul class="grid">
+<li data-k="compress folder" data-for="any"><a class="w4" href="/create-zip/"><span class="demo" aria-hidden="true"><span class="pic sq"></span><span class="pic sq"></span><i></i><span class="zipbox">ZIP</span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span class="txt"><strong>Create ZIP</strong>Pack many files into one archive.</span></span></a></li>
+<li data-k="open unpack archive" data-for="zip"><a class="w7" href="/extract-zip/"><span class="demo" aria-hidden="true"><span class="zipbox">ZIP</span><i></i><span class="pic sq"></span><span class="pic sq"></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-unbox"/></svg><span class="txt"><strong>Extract ZIP</strong>Unzip and download the files inside.</span></span></a></li>
+<li data-k="mime extension identify info" data-for="any"><a class="w2" href="/file-info/"><span class="demo" aria-hidden="true"><span class="pic full"></span><span class="tags"><b>photo.png</b><i></i><b class="to">really a JPG</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span class="txt"><strong>File type checker</strong>Find out what a file really is.</span></span></a></li>
+<li data-k="verify sha256" data-for="any"><a class="w6" href="/file-hash/"><span class="demo" aria-hidden="true"><span class="pic full dim"></span><span class="tags"><b class="to">SHA-256</b><b>9f2c4a71...e1a7</b></span></span><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="txt"><strong>File hash checker</strong>SHA-256, SHA-1, and SHA-512 checksums.</span></span></a></li>
+</ul>
+</section>
+<section class="why">
+<h2>Why no servers?</h2>
+<div class="versus">
+<div class="them">
+<h3>Most online converters</h3>
+<ul>
+<li>Send your file to a computer you cannot see</li>
+<li>Make you wait on an upload, then on a download</li>
+<li>Often set size limits</li>
+<li>Ask you to trust a stranger with your photos and documents</li>
+</ul>
+</div>
+<div class="us">
+<h3>OfflinePixels</h3>
+<ul>
+<li>Your file stays in your browser</li>
+<li>Starts right away, because nothing is transferred</li>
+<li>No sign up, no watermark, no file count limit</li>
+<li>Nothing to trust: there is nowhere to send your file</li>
+</ul>
+</div>
+</div>
+<p>OfflinePixels works the other way around. The tool comes to your file. Your browser downloads a small program, runs it on your device, and saves the result straight to your downloads. Your files are not sent anywhere, because there is nowhere to send them. <a href="/how-it-works/">See how it works and how to check it yourself</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<div class="qa">
+<div><h3>Are my files uploaded?</h3>
+<p>No. There is no server that receives files. Every tool is code that runs inside your browser, on your device, and the results are saved straight back to it.</p></div>
+<div><h3>How can a website work without a server?</h3>
+<p>Modern browsers can decode images, draw, compress, and do cryptography on their own. OfflinePixels sends your browser the page and its code once. From then on, all the work happens on your device.</p></div>
+<div><h3>Is it really free?</h3>
+<p>Yes. There is no sign up, no watermark, and no file count limit.</p></div>
+<div><h3>Is there a file size limit?</h3>
+<p>There is no fixed limit. Since your device does the work, very large files depend on how much memory it has.</p></div>
+<div><h3>Does it work on phones?</h3>
+<p>Yes. The tools are built for current versions of Safari, Chrome, Firefox, and Edge on phones, tablets, and computers. A few browsers cannot save every format, and the tool tells you when that happens.</p></div>
+</div>
+</section>
 </main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initHome.js"></script>
 </body>
 </html>

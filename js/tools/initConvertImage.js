@@ -1,21 +1,26 @@
-// Wires the convert-image page: read each file, re-encode, list download links.
+// Wires the convert-image page and the single format pages (jpg-to-png and so on): re-encode each file, list download links.
 import { loadImage } from '../lib/loadImage.js';
 import { imageToBlob } from '../lib/imageToBlob.js';
+import { extForType } from '../lib/extForType.js';
+import { readQuality } from '../lib/readQuality.js';
 import { renameExt } from '../lib/renameExt.js';
 import { formatBytes } from '../lib/formatBytes.js';
-import { downloadLink } from '../lib/downloadLink.js';
+import { previewPicks } from '../lib/previewPicks.js';
+import { resultItem } from '../lib/resultItem.js';
+import { addDownloadAll } from '../lib/addDownloadAll.js';
 
-const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const $ = id => document.getElementById(id);
+previewPicks($('files'));
 
 $('go').addEventListener('click', async () => {
-  const type = $('format').value, q = Math.min(100, Math.max(1, +$('quality').value || 90)) / 100;
+  const type = $('format').value, q = $('quality') ? readQuality($('quality')) : 0.92;
   const out = $('out'); out.textContent = '';
   for (const file of $('files').files) {
     const li = document.createElement('li'); out.append(li);
     try {
       const blob = await imageToBlob(await loadImage(file), type, q);
-      li.append(downloadLink(blob, renameExt(file.name, EXT[type])), ` ${formatBytes(file.size)} to ${formatBytes(blob.size)}`);
+      resultItem(li, blob, renameExt(file.name, extForType(type)), `${formatBytes(file.size)} to ${formatBytes(blob.size)}`);
     } catch (e) { li.textContent = e.message; }
   }
+  addDownloadAll(out, 'converted-images.zip');
 });

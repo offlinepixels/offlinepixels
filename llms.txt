@@ -1,0 +1,51 @@
+# OfflinePixels
+
+> Free image, PDF, and file tools that run entirely in the web browser. Files are never uploaded: the site has no server that receives files. All processing happens on the user's device, so it is private, has no file size cap, and needs no account.
+
+Key facts:
+- No uploads and no servers. Files stay on the user's device.
+- Free, no sign up, no watermark.
+- Built for current versions of Chrome, Safari, Firefox, and Edge, on phones and computers.
+- Explanation and how to verify: /how-it-works/
+- Built by artivicolab.com (https://artivicolab.com)
+
+## Image tools
+
+- [Convert image](/convert-image/): Convert images between PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, and SVG, in batches. Opens HEIC and PSD too. Runs in your browser, nothing is uploaded.
+- [HEIC to JPG](/heic-to-jpg/): Convert iPhone HEIC and HEIF photos to JPG or PNG for free. The converter runs in your browser, so your photos are never uploaded.
+- [Resize image](/resize-image/): Resize PNG, JPG, and WebP images by pixels or percent for free. Keeps the aspect ratio. Runs in your browser, nothing is uploaded.
+- [Compress image](/compress-image/): Make JPG and WebP images smaller with a quality slider and an optional max width. Free, runs in your browser, nothing is uploaded.
+- [Crop image](/crop-image/): Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.
+- [Rotate and flip image](/rotate-image/): Rotate images 90, 180, or 270 degrees and flip them horizontally or vertically. Free, runs in your browser, nothing is uploaded.
+- [Remove image metadata](/strip-metadata/): Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.
+- [Image to Base64](/image-to-base64/): Convert an image or any file to a Base64 string or data URI for HTML and CSS. Free, runs in your browser, nothing is uploaded.
+- [Favicon generator](/favicon-generator/): Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.
+- [Watermark image](/watermark-image/): Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.
+
+## Image converters
+
+- [JPG to PNG](/jpg-to-png/): Convert JPG images to PNG for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [PNG to JPG](/png-to-jpg/): Convert PNG images to JPG for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [WebP to JPG](/webp-to-jpg/): Convert WebP images to JPG for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [WebP to PNG](/webp-to-png/): Convert WebP images to PNG for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [JPG to WebP](/jpg-to-webp/): Convert JPG images to WebP for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [PNG to WebP](/png-to-webp/): Convert PNG images to WebP for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [AVIF to JPG](/avif-to-jpg/): Convert AVIF images to JPG for free, one or many at once. Runs in your browser with no upload and no server, so your images stay private.
+- [SVG to PNG](/svg-to-png/): Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.
+
+## PDF tools
+
+- [Merge PDF and images](/merge-pdf/): Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.
+- [Images to PDF](/images-to-pdf/): Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.
+- [Split PDF](/split-pdf/): Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.
+- [Rotate PDF](/rotate-pdf/): Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.
+- [PDF to images](/pdf-to-images/): Turn PDF pages into JPG or PNG images at the resolution you choose. Free, runs in your browser, nothing is uploaded.
+- [Organize PDF pages](/organize-pdf/): Rearrange PDF pages, delete pages, reverse the order, or repeat pages, with a preview of every page. Free, runs in your browser, nothing is uploaded.
+- [Add page numbers to PDF](/add-page-numbers/): Number PDF pages as "1", "Page 1", or "Page 1 of 10", at the top or bottom. Free, runs in your browser, nothing is uploaded.
+
+## File tools
+
+- [Create ZIP](/create-zip/): Put many files into one ZIP archive. Free, runs in your browser, so the files are never uploaded.
+- [Extract ZIP](/extract-zip/): Open a ZIP archive and download the files inside, one by one. Free, runs in your browser, nothing is uploaded.
+- [File type checker](/file-info/): Find out what a file really is from its contents, not its name. Shows type, size, dates, and signature bytes. Runs in your browser, nothing is uploaded.
+- [File hash checker](/file-hash/): Calculate SHA-1, SHA-256, SHA-384, and SHA-512 checksums of any file and compare them. Free, runs in your browser, nothing is uploaded.

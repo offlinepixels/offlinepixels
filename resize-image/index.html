@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Resize Image by Pixels or Percent, No Upload | OfflinePixels</title>
+<meta name="description" content="Resize PNG, JPG, and WebP images by pixels or percent for free. Keeps the aspect ratio. Runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Resize Image by Pixels or Percent, No Upload | OfflinePixels">
+<meta property="og:description" content="Resize PNG, JPG, and WebP images by pixels or percent for free. Keeps the aspect ratio. Runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Resize image","description":"Resize PNG, JPG, and WebP images by pixels or percent for free. Keeps the aspect ratio. Runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Resize by pixels or percent","Keeps aspect ratio","Batch resizing","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my image be stretched?","acceptedAnswer":{"@type":"Answer","text":"No. The aspect ratio is always kept. If you enter both a width and a height, the image is scaled to fit inside that box."}},{"@type":"Question","name":"Can I make an image bigger?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter a larger size or a percent above 100. Enlarging cannot add detail, so very large increases look soft."}},{"@type":"Question","name":"Can I resize many images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like. Each one gets its own download link, and you can download all of them as one ZIP."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w3">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Resize image</p>
+<h1>Resize image</h1>
+<p class="lead">Make images smaller or larger by exact pixels or by percent. The aspect ratio is always kept, so nothing gets stretched.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<label><input type="radio" name="mode" value="px" checked> Fit within
+<input type="number" id="maxW" min="1" placeholder="width" size="6"> x
+<input type="number" id="maxH" min="1" placeholder="height" size="6"> pixels</label>
+<label><input type="radio" name="mode" value="pct"> Scale to
+<input type="number" id="percent" min="1" max="1000" value="50" size="4"> percent</label>
+<label>Format
+<select id="format">
+<option value="">Same as original</option>
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select></label>
+<label>Quality (JPG and WebP) <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
+<button id="go">Resize</button>
+</div>
+<ul id="out"></ul>
+<p class="note">Aspect ratio is always kept. Leave width or height blank to size by the other one. JPG has no transparency, so transparent areas become white.</p>
+<!-- /tool -->
+<section>
+<h2>How to resize an image</h2>
+<ol class="steps">
+<li>Choose or drop one or more images.</li>
+<li>Type a width, a height, or both to fit inside a box. Or pick a percent.</li>
+<li>Press Resize, then download each file or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser redraws each image at the new size with its built-in canvas, using high quality smoothing. The pixels never leave your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Will my image be stretched?</h3>
+<p>No. The aspect ratio is always kept. If you enter both a width and a height, the image is scaled to fit inside that box.</p>
+<h3>Can I make an image bigger?</h3>
+<p>Yes. Enter a larger size or a percent above 100. Enlarging cannot add detail, so very large increases look soft.</p>
+<h3>Can I resize many images at once?</h3>
+<p>Yes. Pick as many as you like. Each one gets its own download link, and you can download all of them as one ZIP.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w4" href="/compress-image/">Compress image</a></li>
+<li><a class="w5" href="/crop-image/">Crop image</a></li>
+<li><a class="w1" href="/convert-image/">Convert image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initResizeImage.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

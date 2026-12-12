@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>Rotate PDF Pages Online, No Upload | OfflinePixels</title>
+<meta name="description" content="Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Rotate PDF Pages Online, No Upload | OfflinePixels">
+<meta property="og:description" content="Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Rotate PDF","description":"Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rotate all or chosen pages","No quality loss","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I rotate only some pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the pages, such as \"2, 5-7\". Leave it blank to rotate every page."}},{"@type":"Question","name":"Is the rotation permanent?","acceptedAnswer":{"@type":"Answer","text":"Yes. The downloaded PDF stores the new rotation, so it opens the right way up in every PDF reader."}},{"@type":"Question","name":"Does rotating change the quality?","acceptedAnswer":{"@type":"Answer","text":"No. The page content is not re-encoded. Only the rotation setting of each page changes."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w6">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Rotate PDF</p>
+<h1>Rotate PDF</h1>
+<p class="lead">Fix sideways or upside down pages. Rotate the whole PDF or only the pages you choose.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"></label>
+<label>Rotate
+<select id="deg">
+<option value="90">90 degrees clockwise</option>
+<option value="180">180 degrees</option>
+<option value="270">90 degrees counterclockwise</option>
+</select></label>
+<label>Pages <input type="text" id="pages" placeholder="e.g. 1-3, 5" size="24"> (blank means all)</label>
+<button id="go">Rotate</button>
+</div>
+<p id="out"></p>
+<!-- /tool -->
+<section>
+<h2>How to rotate a PDF</h2>
+<ol class="steps">
+<li>Choose or drop a PDF.</li>
+<li>Pick a rotation. To turn only some pages, type them, for example 1-3, 5.</li>
+<li>Press Rotate and download the fixed PDF.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The PDF is changed by code in your browser and saved straight back to your device. It is never uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Can I rotate only some pages?</h3>
+<p>Yes. Type the pages, such as &quot;2, 5-7&quot;. Leave it blank to rotate every page.</p>
+<h3>Is the rotation permanent?</h3>
+<p>Yes. The downloaded PDF stores the new rotation, so it opens the right way up in every PDF reader.</p>
+<h3>Does rotating change the quality?</h3>
+<p>No. The page content is not re-encoded. Only the rotation setting of each page changes.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w3" href="/split-pdf/">Split PDF</a></li>
+<li><a class="w5" href="/merge-pdf/">Merge PDF</a></li>
+<li><a class="w6" href="/rotate-image/">Rotate and flip image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initRotatePdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

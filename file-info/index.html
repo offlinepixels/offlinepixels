@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>File Type Checker, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Find out what a file really is from its contents, not its name. Shows type, size, dates, and signature bytes. Runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="File Type Checker, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Find out what a file really is from its contents, not its name. Shows type, size, dates, and signature bytes. Runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"File type checker","description":"Find out what a file really is from its contents, not its name. Shows type, size, dates, and signature bytes. Runs in your browser, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Detects type from file signature","Warns when the extension does not match","Shows image dimensions","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can it know the type without the extension?","acceptedAnswer":{"@type":"Answer","text":"Most formats begin with a fixed signature, sometimes called magic bytes. For example, every PNG starts with the same 8 bytes. The tool compares the first bytes with a list of known signatures."}},{"@type":"Question","name":"Which types are recognized?","acceptedAnswer":{"@type":"Answer","text":"About 30 common ones, including PNG, JPG, GIF, WebP, HEIC, AVIF, PDF, ZIP, MP3, MP4, and web fonts."}},{"@type":"Question","name":"Is it safe to check a suspicious file?","acceptedAnswer":{"@type":"Answer","text":"The tool only reads bytes and never runs the file. It tells you the type, not whether a file is harmful, so it is not a virus scanner."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w2">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#files">File tools</a> / File type checker</p>
+<h1>File type checker</h1>
+<p class="lead">Find out what a file really is. The type is read from the first bytes of the file, so a renamed file or one with no extension still shows its true type.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>Files (choose or drop here) <input type="file" id="files" multiple></label>
+</div>
+<div id="out"></div>
+<p class="note">Only the first 512 bytes are read, plus the image itself when showing image dimensions.</p>
+<!-- /tool -->
+<section>
+<h2>How to check a file type</h2>
+<ol class="steps">
+<li>Choose or drop one or more files.</li>
+<li>Read the detected type and whether the extension matches it.</li>
+<li>Check the size, date, and signature bytes if you need more detail.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Only your browser looks at the file. It reads the first 512 bytes on your device, so unknown or sensitive files are not sent anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How can it know the type without the extension?</h3>
+<p>Most formats begin with a fixed signature, sometimes called magic bytes. For example, every PNG starts with the same 8 bytes. The tool compares the first bytes with a list of known signatures.</p>
+<h3>Which types are recognized?</h3>
+<p>About 30 common ones, including PNG, JPG, GIF, WebP, HEIC, AVIF, PDF, ZIP, MP3, MP4, and web fonts.</p>
+<h3>Is it safe to check a suspicious file?</h3>
+<p>The tool only reads bytes and never runs the file. It tells you the type, not whether a file is harmful, so it is not a virus scanner.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w6" href="/file-hash/">File hash checker</a></li>
+<li><a class="w7" href="/extract-zip/">Extract ZIP</a></li>
+<li><a class="w7" href="/strip-metadata/">Remove image metadata</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initFileInfo.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

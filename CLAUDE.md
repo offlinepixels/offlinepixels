@@ -1,4 +1,4 @@
-# FileFormats: AI Instructions
+# OfflinePixels: AI Instructions
 
 Free static tools for working with images and files. Pure HTML/CSS/JS, no framework, no backend, no build step required.
 
@@ -7,7 +7,9 @@ Free static tools for working with images and files. Pure HTML/CSS/JS, no framew
 - **Everything runs in the browser.** Files are never uploaded. Use File, Blob, canvas, and Web APIs only. If a tool cannot work client-side, do not build it.
 - **One tool per folder:** `<tool-slug>/index.html`, a real static page (good for SEO and direct links). Link every tool from the root `index.html`.
 - **One function per file in `js/`.** Shared helpers go in `js/lib/`, each tool's page wiring goes in `js/tools/init<ToolName>.js`. Keep files short, with a one-line comment on why the file exists.
-- **Craigslist-simple UI.** White background, `#06c` links, `#333` header, plain borders. No shadows, rounded cards, animations, or CSS frameworks. One stylesheet: `css/style.css`.
+- **Dark, fast UI.** One dark theme for the whole site: near-black background, light text, one bright green accent (`--accent`) that stands for "private". Each tool has one neon color (classes `w1` to `w8` in the stylesheet) with dark icons on it, so tools are easy to tell apart at a glance. The home page is a file drop sheet in the hero, then folder tab sections of tool cards laid out like a video grid: a thumbnail that shows the tool at work on the sample picture (`img/sample.jpg`), then the tool's color tile, name, and one line. Tool pages use a faint tint of the tool's color on the tool box and on links to the tool. Give a new tool a color its neighbours on the home page do not use. No shadows, animations, web fonts, or CSS frameworks. One stylesheet: `css/style.css`, colors as CSS variables (there is no light mode). Must fit a 360px wide phone with no sideways scroll.
+- **The browser enforces it.** Every page has a `Content-Security-Policy` meta tag (`connect-src 'self' blob: data:`) right after the viewport tag, so page code cannot send anything to another site. Keep it on every new page and never loosen it to allow another host.
+- **Selling point: no uploads, no servers.** Every page says it plainly. Only claim what is true and checkable (do not add claims about cookies or tracking unless they stay true).
 - **No em-dashes or en-dashes** in any rendered text, titles, or meta descriptions. Use commas, periods, colons, or parentheses.
 - **No emojis** in code, content, or commit messages.
 - **Third-party libraries:** only when the browser cannot do it natively (e.g. PDF, HEIC, ZIP). Vendor them into `js/vendor/` rather than loading from a CDN, so the site keeps working without upkeep.
@@ -15,7 +17,10 @@ Free static tools for working with images and files. Pure HTML/CSS/JS, no framew
 ## Layout
 
 ```
-index.html               # tool list
+index.html               # home: tool cards by category
+how-it-works/index.html  # explains the no server claim
+llms.txt                 # plain summary for AI assistants
+js/vendor/               # third-party libraries (see its README.md)
 css/style.css
 js/lib/<helper>.js       # shared helpers, one function each
 js/tools/init<Tool>.js   # page wiring for one tool
@@ -24,7 +29,9 @@ js/tools/init<Tool>.js   # page wiring for one tool
 
 ## Adding a tool
 
-1. Create `<tool-slug>/index.html` (copy `convert-image/index.html` as the template): unique `<title>` and meta description.
-2. Add `js/tools/init<Tool>.js` and any new helpers in `js/lib/`.
-3. Add a link in the root `index.html`.
+1. Create `<tool-slug>/index.html` (copy `resize-image/index.html` as the template). Keep the same parts in the same order:
+   - head: unique `<title>` (60 characters or less, ends with "No Upload | OfflinePixels"), unique meta description (155 characters or less), Open Graph tags, JSON-LD with `WebApplication` and `FAQPage`
+   - body: site header, breadcrumbs, one `<h1>`, lead, the "No upload, no server" line, the tool form (between the `<!-- tool -->` comments), "How to" steps, "Private by design", "Questions" (three FAQs that match the JSON-LD), "Related tools", site footer (with the "Built by artivicolab.com" credit)
+2. Add `js/tools/init<Tool>.js` and any new helpers in `js/lib/`. Image tools call `previewPicks(input)` so picked images show as thumbnails, and fill each result row with `resultItem(li, blob, name, detail)` (thumbnail, details, Download button). The main action button has `id="go"`.
+3. Add a card in the root `index.html` (with the tool's `w` color class) and a line in `llms.txt`. Copy a neighbouring card: tools get an icon from the SVG sprite at the top of the page (add a `<symbol>` if none fits), single format converters get the `pair` format chips instead. Build the card's thumbnail (`.demo`) from the shared pieces in the stylesheet (`pic`, `page`, `tags`, `zipbox`) so it shows what the tool does. On the card's `<li>`, put extra search words in `data-k`, and in `data-for` list the file kinds the tool accepts (`jpg png webp heic avif svg gif tiff bmp pdf zip`, or `any`) so the home page drop box suggests it. End the tool page with the `initHandoff.js` script tag, after the tool's own script, so a file picked on the home page arrives in the tool. The same script adds a "try the example picture" button to tools that accept JPG.
 4. Test with `npm start` and a real file.

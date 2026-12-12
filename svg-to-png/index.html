@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<title>SVG to PNG Converter at Any Size, No Upload | OfflinePixels</title>
+<meta name="description" content="Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="SVG to PNG Converter at Any Size, No Upload | OfflinePixels">
+<meta property="og:description" content="Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SVG to PNG","description":"Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["SVG to PNG or JPG","Any output width","Keeps transparency","Batch conversion","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the PNG be blurry if I make it large?","acceptedAnswer":{"@type":"Answer","text":"No. The SVG is drawn directly at the width you choose, so lines and text stay crisp even at 4000 pixels wide."}},{"@type":"Question","name":"Is the background transparent?","acceptedAnswer":{"@type":"Answer","text":"Yes, for PNG. Areas the SVG leaves empty stay transparent. JPG cannot store transparency, so they become white."}},{"@type":"Question","name":"Why does my SVG look different?","acceptedAnswer":{"@type":"Answer","text":"SVGs that load fonts or pictures from other files or websites cannot be drawn with those parts for security reasons. Convert text to outlines in your design app, or embed the pictures, then try again."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w8">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#convert">Image converters</a> / SVG to PNG</p>
+<h1>SVG to PNG</h1>
+<p class="lead">Turn SVG logos, icons, and drawings into PNG or JPG images. Pick any width and the result stays sharp, because the SVG is drawn fresh at that size.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+<!-- tool -->
+<div class="box">
+<label>SVG files (choose or drop here) <input type="file" id="files" accept="image/svg+xml,.svg" multiple></label>
+<label>Format
+<select id="format">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+</select></label>
+<label>Width in pixels <input type="number" id="width" min="1" max="16000" placeholder="as set in SVG"></label>
+<button id="go">Convert</button>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section>
+<h2>How to convert SVG to PNG</h2>
+<ol class="steps">
+<li>Choose or drop one or more SVG files.</li>
+<li>Type a width in pixels, or leave it blank for the size set in the SVG.</li>
+<li>Press Convert, then download each image or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser draws each SVG at the size you choose and saves the picture with its built-in canvas. Nothing is uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Will the PNG be blurry if I make it large?</h3>
+<p>No. The SVG is drawn directly at the width you choose, so lines and text stay crisp even at 4000 pixels wide.</p>
+<h3>Is the background transparent?</h3>
+<p>Yes, for PNG. Areas the SVG leaves empty stay transparent. JPG cannot store transparency, so they become white.</p>
+<h3>Why does my SVG look different?</h3>
+<p>SVGs that load fonts or pictures from other files or websites cannot be drawn with those parts for security reasons. Convert text to outlines in your design app, or embed the pictures, then try again.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w2" href="/favicon-generator/">Favicon generator</a></li>
+<li><a class="w4" href="/png-to-webp/">PNG to WebP</a></li>
+<li><a class="w1" href="/convert-image/">Convert image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initSvgToPng.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>
