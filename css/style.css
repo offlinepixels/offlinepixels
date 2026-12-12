@@ -1,15 +1,33 @@
-/* One stylesheet for the whole site: quiet, fast, readable, with one green accent that stands for "private". */
-:root{color-scheme:dark;--bg:#0e0e11;--soft:#18181d;--ink:#f2f2f5;--mute:#a3a3b0;--line:#2c2c35;--accent:#3ddc84;--accent-ink:#06130b;--accent-soft:#12251a;--on:#0e0e11}
+/* One stylesheet for the whole site. Dark top, light body: the header, the heading area of each page, the thumbnails
+   and the footer are near-black, everything else sits on warm paper. One green accent stands for "private". */
+:root{color-scheme:light;--bg:#f5f2ea;--soft:#e9e5da;--ink:#16161a;--mute:#5c5c66;--line:#d5d0c3;--accent:#0b8043;--accent-ink:#fff;--accent-soft:#dcefe0;--on:#0e0e11}
+header.site,footer.site,.hero,.head,.demo,.tabbar{color-scheme:dark;--bg:#0e0e11;--soft:#18181d;--ink:#f2f2f5;--mute:#a3a3b0;--line:#2c2c35;--accent:#3ddc84;--accent-ink:#06130b;--accent-soft:#12251a;color:var(--ink)}
+header.site,footer.site{background:var(--bg)}
+/* A dark band as wide as the window behind a block that sits inside the centered column */
+.hero,.head{border-image:conic-gradient(var(--bg) 0 0) fill 0//0 100vw}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0}
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
-/* Tool colors: each tool has one color (w1 to w8), solid on its home card icon and as a faint tint on its tool box and links to it. */
-:root{--wc:13%;--wl:45%}
-.w1{--w:#f062b8}.w2{--w:#ff7a1a}.w3{--w:#f2b705}.w4{--w:#8fd12b}.w5{--w:#4a94ff}.w6{--w:#9b7bff}.w7{--w:#22c7d3}.w8{--w:#ff5c5c}
-.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
+/* Tool colors: each tool has one color (w1 to w12), solid on its home card icon and as a faint tint on its tool box and links to it. */
+:root{--wc:16%;--wl:55%}
+/* Each tool is tied to one of the twelve sample pictures and takes its color from it: red monster, rose goose, green deer,
+   silver rabbit, amber toast, acid sun, cream doll, orange squirrel, blue poodle, tan robot, mint bunny, lilac waves. */
+.w1{--w:#f0483e;--img:url(../img/sample-1.jpg);--pos:50% 30%}
+.w2{--w:#e79c8b;--img:url(../img/sample-2.jpg);--pos:42% 30%}
+.w3{--w:#5fbf73;--img:url(../img/sample-3.jpg);--pos:50% 44%}
+.w4{--w:#d6d9e0;--img:url(../img/sample-4.jpg);--pos:50% 66%}
+.w5{--w:#f6a531;--img:url(../img/sample-5.jpg);--pos:46% 52%}
+.w6{--w:#d2e23c;--img:url(../img/sample-6.jpg);--pos:50% 50%}
+.w7{--w:#f1e3a8;--img:url(../img/sample-7.jpg);--pos:50% 40%}
+.w8{--w:#ec6a25;--img:url(../img/sample-8.jpg);--pos:52% 52%}
+.w9{--w:#86bdea;--img:url(../img/sample-9.jpg);--pos:46% 36%}
+.w10{--w:#c39a6b;--img:url(../img/sample-10.jpg);--pos:50% 28%}
+.w11{--w:#8fd0c4;--img:url(../img/sample-11.jpg);--pos:50% 46%}
+.w12{--w:#c9a4f0;--img:url(../img/sample-12.jpg);--pos:50% 50%}
+.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
 
 /* Site header and footer */
 header.site{border-bottom:1px solid var(--line)}
@@ -21,6 +39,17 @@ header.site nav a:hover{color:var(--accent)}
 footer.site{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 32px;font-size:14px;color:var(--mute)}
 footer.site p{margin:0 0 8px}
 footer.site a{margin-right:16px}
+
+/* Bottom tab bar, fixed like the tab bar of a phone app: three quick tools, the tool list, and a round "open a file" button */
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,92px));justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.tabbar a,.tabbar button{display:grid;justify-items:center;gap:3px;padding:4px 0;border:0;border-radius:8px;background:none;color:var(--mute);font-size:11px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a:hover,.tabbar a[aria-current]{color:var(--ink)}
+.tabbar a[aria-current] svg{stroke:var(--accent)}
+.tabbar .open{color:var(--ink)}
+.tabbar .open:hover{background:none;color:var(--accent)}
+.tabbar .open svg{width:46px;height:46px;padding:11px;margin-top:-22px;border-radius:50%;background:var(--accent);stroke:var(--accent-ink);stroke-width:2.6;outline:4px solid var(--bg)}
 
 /* Headings and text */
 h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
@@ -35,7 +64,7 @@ code{font-size:13px;word-break:break-all}
    sections are folder tabs, and every tool is a sheet with a folded corner in its own color. */
 :root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 .sprite{display:none}
-.hero{padding:40px 20px 8px;margin:0 -20px;overflow-x:clip}
+.hero{padding:40px 20px 36px;margin:0 -20px;overflow-x:clip}
 .hero h1{font-size:clamp(38px,7.4vw,72px);font-weight:800;line-height:1;letter-spacing:-.04em;text-wrap:balance;margin-bottom:20px}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 34%,transparent) 58% 92%,transparent 92%)}
 .hero .lead{font-size:clamp(17px,2vw,20px)}
@@ -83,7 +112,7 @@ code{font-size:13px;word-break:break-all}
 .todo a:hover{background:var(--w);border-color:var(--w);color:var(--on)}.todo a:hover .ic{color:var(--on)}
 #again{align-self:start;font-size:13px;padding:5px 12px}
 
-.tally{display:flex;flex-wrap:wrap;gap:6px 28px;margin:28px 0 0;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font:13px var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.tally{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 0;padding:14px 0;border-bottom:1px solid var(--line);font:13px var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
 .tally b{color:var(--accent);font-size:15px}
 .tally span:first-child b{color:var(--ink)}
 .none{border:1px dashed var(--line);border-radius:8px;padding:20px;margin:32px 0 0;color:var(--mute);text-align:center}
@@ -109,7 +138,7 @@ code{font-size:13px;word-break:break-all}
 .meta{display:flex;gap:10px;margin-top:10px}
 .txt{min-width:0}
 .grid a strong{display:block;font-size:15px;line-height:1.3;color:var(--ink);margin-bottom:2px}
-.grid a:hover strong{color:var(--w)}
+.grid a:hover strong{text-decoration:underline;text-decoration-color:var(--w);text-decoration-thickness:3px;text-underline-offset:3px}
 .grid a:hover .demo,.grid a:focus-visible .demo{outline:2px solid var(--w);outline-offset:2px}
 .grid a:focus-visible{outline:none}
 .related a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -120,7 +149,7 @@ code{font-size:13px;word-break:break-all}
 
 /* Thumbnails: each one shows its tool at work on the same sample picture, built from a few shared pieces */
 .demo{position:relative;display:flex;align-items:center;justify-content:center;gap:5%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--soft)}
-.pic{background:url(../img/sample.jpg) 50% 30%/cover}
+.pic{background:var(--img) var(--pos)/cover no-repeat}
 .pic.full{position:absolute;inset:0}
 .pic.dim{opacity:.28}
 .pic.sq{height:50%;aspect-ratio:1;border-radius:5px}
@@ -145,9 +174,6 @@ code{font-size:13px;word-break:break-all}
 .cutline{height:82%;border-left:2px dashed var(--mute)}
 .demo:has(.page:nth-child(3)) .page{height:56%}
 .demo:has(.zipbox) .pic.sq{height:36%}
-/* Vary the framing so neighbouring thumbnails are not identical */
-.grid li:nth-child(3n+2) .pic.full{background-size:165%;background-position:22% 24%}
-.grid li:nth-child(3n) .pic.full{background-size:175%;background-position:92% 62%}
 .zipbox{display:grid;place-items:center;height:36%;aspect-ratio:1;border-radius:8px;background:var(--w);color:var(--on);font:700 12px/1 var(--mono)}
 
 .why{margin-top:72px}
@@ -171,6 +197,14 @@ code{font-size:13px;word-break:break-all}
 .text{max-width:70ch}
 
 /* Tool pages */
+.head{display:flow-root;padding-bottom:12px;margin-bottom:24px}
+.head::before{content:"";display:block;height:120px;margin-top:16px;border-radius:12px;background:var(--img) var(--pos)/cover no-repeat}
+@media (min-width:900px){.head::before{float:right;width:190px;height:auto;aspect-ratio:16/10;margin:18px 0 12px 28px}}
+main.tool:not([class*=" w"]) .head::before{display:none}
+.head .private,.head .lead{max-width:780px}
+main.tool h1{text-decoration:underline;text-decoration-color:var(--w,var(--accent));text-decoration-thickness:4px;text-underline-offset:7px}
+main.tool #go{background:var(--w,var(--accent));border-bottom-color:color-mix(in srgb,var(--w,var(--accent)) 70%,#000);color:var(--on)}
+main.tool #go:hover{background:color-mix(in srgb,var(--w,var(--accent)) 85%,#fff);color:var(--on)}
 main.tool{max-width:1040px}
 main.tool>section,main.tool>.note,main.tool>.private{max-width:780px}
 main.tool h1{font-size:clamp(26px,4vw,36px)}
@@ -180,11 +214,11 @@ main.tool h1{font-size:clamp(26px,4vw,36px)}
 .box{border:1px solid var(--edge);border-radius:10px;background:var(--wash);padding:8px 16px 16px;margin:16px 0}
 label{display:block;margin:10px 0;font-size:14px;font-weight:600}
 input,select,textarea,button{font:inherit}
-input[type=number],input[type=text],select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:400;max-width:100%}
+input[type=number],input[type=text],select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-weight:400;max-width:100%}
 input[type=number]{width:6.5em}
 input[type=file]{display:block;width:100%;margin-top:6px;padding:26px 16px 26px 58px;border:2px dashed color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:10px;color:var(--mute);font-weight:400;cursor:pointer;
- background:var(--bg) no-repeat 18px 50%/26px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ddc84' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.6'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E")}
-input[type=file]:not([accept*="image"]){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ddc84' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E")}
+ background:var(--bg) no-repeat 18px 50%/26px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b8043' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.6'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E")}
+input[type=file]:not([accept*="image"]){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b8043' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E")}
 input[type=file]:hover,input[type=file].over{border-color:var(--accent);background-color:var(--accent-soft)}
 input[type=file]::file-selector-button{font:inherit;font-weight:700;margin-right:14px;padding:8px 16px;border:1.5px solid var(--accent);border-radius:8px;background:var(--bg);color:var(--accent);cursor:pointer}
 input[type=file]::file-selector-button:hover{background:var(--accent);color:var(--accent-ink)}
@@ -280,7 +314,6 @@ ul#out li.skipped,ul#out li.bad{color:var(--mute)}
 ul#out li.bad{border-color:color-mix(in srgb,#c0392b 50%,var(--line))}
 .result .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .warn{color:#a4540b;font-size:13px}
-.warn{color:#f0a35e}
 .warn button{font-size:12px;padding:3px 9px;margin-left:4px}
 .compare{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .compare figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);min-width:0}

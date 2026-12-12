@@ -3,6 +3,9 @@ import { matchesQuery } from '../lib/matchesQuery.js';
 import { fileKind } from '../lib/fileKind.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { stashFiles } from '../lib/stashFiles.js';
+import { addTabBar } from '../lib/addTabBar.js';
+
+addTabBar();
 
 const $ = id => document.getElementById(id);
 const q = $('q'), none = $('none'), drop = $('drop'), pick = $('pick'), todo = $('todo');

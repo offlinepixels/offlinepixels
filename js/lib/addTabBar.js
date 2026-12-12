@@ -1,0 +1,42 @@
+// Why: a bar fixed to the bottom of every page, like the tab bar of a phone app, puts the most used tools and "open a file" one tap away.
+const icons = {
+  tools: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  convert: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  open: '<path d="M12 5v14M5 12h14"/>',
+  compress: '<path d="M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5"/>',
+  pdf: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/>',
+};
+const tabs = [
+  ['tools', 'Tools', '/'],
+  ['convert', 'Convert', '/convert-image/'],
+  ['open', 'Open file', ''],
+  ['compress', 'Compress', '/compress-image/'],
+  ['pdf', 'Merge PDF', '/merge-pdf/'],
+];
+
+export function addTabBar() {
+  const input = document.querySelector('#pick, input[type=file]');
+  const nav = document.createElement('nav');
+  nav.className = 'tabbar';
+  nav.setAttribute('aria-label', 'Quick tools');
+  for (const [icon, label, href] of tabs) {
+    const tab = document.createElement(href ? 'a' : 'button');
+    if (href) {
+      tab.href = href;
+      if (location.pathname === href) tab.setAttribute('aria-current', 'page');
+    } else {
+      tab.type = 'button';
+      tab.className = 'open';
+      // The picker belongs to the page: the home drop box or this tool's own file input. Pages without one send you home.
+      tab.onclick = () => {
+        if (!input) { location.href = '/'; return; }
+        input.scrollIntoView({ block: 'center' });
+        input.click();
+      };
+    }
+    tab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[icon]}</svg>`;
+    tab.append(label);
+    nav.append(tab);
+  }
+  document.body.append(nav);
+}
