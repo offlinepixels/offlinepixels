@@ -15,18 +15,18 @@ a{color:var(--accent)}
 :root{--wc:16%;--wl:55%}
 /* Each tool is tied to one of the twelve sample pictures and takes its color from it: red monster, rose goose, green deer,
    silver rabbit, amber toast, acid sun, cream doll, orange squirrel, blue poodle, tan robot, mint bunny, lilac waves. */
-.w1{--w:#f0483e;--img:url(../img/sample-1.jpg);--pos:50% 30%}
-.w2{--w:#e79c8b;--img:url(../img/sample-2.jpg);--pos:42% 30%}
-.w3{--w:#5fbf73;--img:url(../img/sample-3.jpg);--pos:50% 44%}
-.w4{--w:#d6d9e0;--img:url(../img/sample-4.jpg);--pos:50% 66%}
-.w5{--w:#f6a531;--img:url(../img/sample-5.jpg);--pos:46% 52%}
-.w6{--w:#d2e23c;--img:url(../img/sample-6.jpg);--pos:50% 50%}
-.w7{--w:#f1e3a8;--img:url(../img/sample-7.jpg);--pos:50% 40%}
-.w8{--w:#ec6a25;--img:url(../img/sample-8.jpg);--pos:52% 52%}
-.w9{--w:#86bdea;--img:url(../img/sample-9.jpg);--pos:46% 36%}
-.w10{--w:#c39a6b;--img:url(../img/sample-10.jpg);--pos:50% 28%}
-.w11{--w:#8fd0c4;--img:url(../img/sample-11.jpg);--pos:50% 46%}
-.w12{--w:#c9a4f0;--img:url(../img/sample-12.jpg);--pos:50% 50%}
+.w1{--w:#f0483e;--img:url(../img/sample-1.webp);--pos:50% 30%}
+.w2{--w:#e79c8b;--img:url(../img/sample-2.webp);--pos:42% 30%}
+.w3{--w:#5fbf73;--img:url(../img/sample-3.webp);--pos:50% 44%}
+.w4{--w:#d6d9e0;--img:url(../img/sample-4.webp);--pos:50% 66%}
+.w5{--w:#f6a531;--img:url(../img/sample-5.webp);--pos:46% 52%}
+.w6{--w:#d2e23c;--img:url(../img/sample-6.webp);--pos:50% 50%}
+.w7{--w:#f1e3a8;--img:url(../img/sample-7.webp);--pos:50% 40%}
+.w8{--w:#ec6a25;--img:url(../img/sample-8.webp);--pos:52% 52%}
+.w9{--w:#86bdea;--img:url(../img/sample-9.webp);--pos:46% 36%}
+.w10{--w:#c39a6b;--img:url(../img/sample-10.webp);--pos:50% 28%}
+.w11{--w:#8fd0c4;--img:url(../img/sample-11.webp);--pos:50% 46%}
+.w12{--w:#c9a4f0;--img:url(../img/sample-12.webp);--pos:50% 50%}
 .w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
 
 /* Site header and footer */
