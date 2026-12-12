@@ -14,6 +14,10 @@ Free static tools for working with images and files. Pure HTML/CSS/JS, no framew
 - **No emojis** in code, content, or commit messages.
 - **Third-party libraries:** only when the browser cannot do it natively (e.g. PDF, HEIC, ZIP). Vendor them into `js/vendor/` rather than loading from a CDN, so the site keeps working without upkeep.
 
+## Beta (until 2026-12-22)
+
+The site is in a ten day beta. Every page shows a `Beta` badge beside the name in the header, and the home page has a scoreboard (`.launch`): a clock counting down to the launch (`js/lib/startLaunchCountdown.js`), a ten day bar, and a quest that counts the different tools a visitor has used (`countToolUse.js` on tool pages, `showBetaQuest.js` on the home page, kept in `localStorage` in the visitor's browser only). New pages need the badge too. Remove the badge and the scoreboard after the launch.
+
 ## Layout
 
 ```
