@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <title>How It Works: No Uploads, No Servers | OfflinePixels</title>
 <meta name="description" content="How OfflinePixels converts and edits files with no uploads and no servers, and how you can verify that your files never leave your device.">
 <meta property="og:type" content="website">
@@ -14,7 +20,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can OfflinePixels see my files?","acceptedAnswer":{"@type":"Answer","text":"No. The site has no server that accepts files, so there is no copy for anyone to see. The only things your browser requests are the pages, the stylesheet, and the code of the tools."}},{"@type":"Question","name":"What happens to my files when I close the tab?","acceptedAnswer":{"@type":"Answer","text":"They are gone from the browser memory. Nothing was stored anywhere else. Only the results you chose to download remain, in your downloads folder."}},{"@type":"Question","name":"Why do other sites upload files?","acceptedAnswer":{"@type":"Answer","text":"Running conversions on a server was the only option before browsers became powerful. Today browsers can do this work themselves, which is faster for you and removes the privacy risk."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can OfflinePixels see my files?","acceptedAnswer":{"@type":"Answer","text":"No. The site has no server that accepts files, so there is no copy for anyone to see. Your browser only loads the pages, the stylesheet, and the code of the tools, and sends visit statistics to Google Analytics. Your files are never part of that."}},{"@type":"Question","name":"What happens to my files when I close the tab?","acceptedAnswer":{"@type":"Answer","text":"They are gone from the browser memory. Nothing was stored anywhere else. Only the results you chose to download remain, in your downloads folder."}},{"@type":"Question","name":"Why do other sites upload files?","acceptedAnswer":{"@type":"Answer","text":"Running conversions on a server was the only option before browsers became powerful. Today browsers can do this work themselves, which is faster for you and removes the privacy risk."}}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -29,7 +35,7 @@
 </div>
 <h2>What happens when you use a tool</h2>
 <ol class="steps">
-<li>Your browser loads the page and the code for the tool. This is the only thing that travels over the internet.</li>
+<li>Your browser loads the page and the code for the tool. Your files are never part of what travels over the internet.</li>
 <li>You choose a file. The browser hands it to the tool directly, in memory. It is not sent anywhere.</li>
 <li>The tool does its work on your device, using features built into the browser such as canvas drawing and cryptography.</li>
 <li>The result is saved from memory straight to your downloads folder.</li>
@@ -46,9 +52,11 @@
 <ol class="steps">
 <li>Open the developer tools of your browser (F12 on most computers) and go to the Network tab.</li>
 <li>Use any tool on this site with a file.</li>
-<li>Watch the list. You will see pages and scripts being loaded, and no request that sends your file out.</li>
+<li>Watch the list. You will see pages and scripts being loaded, and visit statistics going to Google Analytics, but no request that sends your file out.</li>
 </ol>
 <p>You can also load a tool, disconnect from the internet, and then use it. Most tools keep working, because the work happens on your device.</p>
+<h2>Visit statistics</h2>
+<p>To learn which tools people use, every page loads Google Analytics (through Google Tag Manager). It records page visits and general details such as browser, device type, and rough location. It never receives your files, their names, or their contents: the security policy of each page only lets it talk to Google's analytics servers, and the tools never hand files to it. You can block it with any content blocker and every tool keeps working.</p>
 <h2>What the tools are built with</h2>
 <p>Image tools use the canvas that is built into every browser. A few jobs need more than the browser offers, so the site includes these open source libraries, served from this site and not from a third party:</p>
 <ul class="steps">
@@ -63,7 +71,7 @@
 </ul>
 <h2>Questions</h2>
 <h3>Can OfflinePixels see my files?</h3>
-<p>No. The site has no server that accepts files, so there is no copy for anyone to see. The only things your browser requests are the pages, the stylesheet, and the code of the tools.</p>
+<p>No. The site has no server that accepts files, so there is no copy for anyone to see. Your browser only loads the pages, the stylesheet, and the code of the tools, and sends visit statistics to Google Analytics. Your files are never part of that.</p>
 <h3>What happens to my files when I close the tab?</h3>
 <p>They are gone from the browser memory. Nothing was stored anywhere else. Only the results you chose to download remain, in your downloads folder.</p>
 <h3>Why do other sites upload files?</h3>
