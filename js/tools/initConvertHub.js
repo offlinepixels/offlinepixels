@@ -85,7 +85,6 @@ function settings() {
     quality: readQuality($('quality'), 80), colors: +$('colors').value, svgMode: $('svgMode').value,
     bg: bg === 'custom' ? $('bgColor').value : bg, same: $('same').value, multi: $('multi').value,
     svgScale: sc === 'w' ? 1 : +sc, svgWidth: sc === 'w' ? +$('svgWidth').value || 0 : 0,
-    suffix: $('suffix').value.trim().replace(/[\\/:*?"<>|]/g, ''),
   };
 }
 

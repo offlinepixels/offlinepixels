@@ -13,6 +13,8 @@ Copied from npm (checksums verified against the registry) so the site never depe
 | UTIF.js (utif) | 3.1.0 | MIT | convert image: TIFF in and out (uses fflate for zlib) |
 | imagetracerjs | 1.2.6 | Unlicense (public domain) | convert image: SVG tracing |
 | @jsquash/avif | 2.1.1 | Apache-2.0 (libavif, BSD-2-Clause) | convert image: AVIF output, `avif/avif_enc.js` and `avif/avif_enc.wasm` (single-thread build) |
+| qrcode-generator | 2.0.4 | MIT (license in the file header) | send to another device: draws the QR codes, `qrcode.mjs` |
+| jsQR (jsqr) | 1.4.0 | Apache-2.0 | send to another device: reads QR codes with the camera where the browser has no BarcodeDetector, `jsQR.js` |
 
 pdfjs: only build/pdf.min.mjs, build/pdf.worker.min.mjs, cmaps, standard_fonts, iccs and the image decoder wasm files are kept. The QuickJS form scripting engine is left out because pages are only rendered.
 

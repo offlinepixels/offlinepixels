@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script>window.transferCode = location.hash.slice(1); if (window.transferCode) history.replaceState(null, '', location.pathname);</script>
+<title>Share Files Between Devices, No Upload | OfflinePixels</title>
+<meta name="description" content="Like AirDrop for any device: send files, photos, and notes between iPhone, Android, Windows, and Mac, or to a friend. Scan a QR code. No upload, no app.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Share Files Between Devices, No Upload | OfflinePixels">
+<meta property="og:description" content="Like AirDrop for any device: send files, photos, and notes between iPhone, Android, Windows, and Mac, or to a friend. Scan a QR code. No upload, no app.">
+<link rel="canonical" href="https://offlinepixels.com/share-files/">
+<meta property="og:url" content="https://offlinepixels.com/share-files/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Share files between devices","description":"Like AirDrop for any device: send files, photos, and notes between iPhone, Android, Windows, and Mac, or to a friend. Scan a QR code. No upload, no app.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript and WebRTC","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Send any files, photos, or a note","Phone to computer and computer to phone","Direct browser to browser connection, on any network","Scan a QR code, no typing","Files are never uploaded to a server","No app, no sign up"],"url":"https://offlinepixels.com/share-files/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do my files go through a server?","acceptedAnswer":{"@type":"Answer","text":"No. The two browsers connect to each other directly, and the browser encrypts the connection. A Google STUN server only tells each browser its public address. OfflinePixels has no server that could receive the files."}},{"@type":"Question","name":"Do both devices need to be on the same Wi-Fi?","acceptedAnswer":{"@type":"Answer","text":"No. It works across networks too, like a phone on mobile data and a laptop at home, or a friend in another city. A few mobile and office networks block direct connections. If it cannot connect, put both devices on the same Wi-Fi."}},{"@type":"Question","name":"How is this different from AirDrop?","acceptedAnswer":{"@type":"Answer","text":"AirDrop works only between Apple devices that are close to each other. This works between any phones and computers with a browser, such as iPhone to Android or Android to Windows, even on different networks, with no app and no account. AirDrop finds nearby devices by itself. Here you scan two QR codes instead."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"Share files between devices","item":"https://offlinepixels.com/share-files/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w5">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#files">File tools</a> / Share files between devices</p>
+<h1>Share files between devices</h1>
+<p class="lead">Like AirDrop, but for any phone or computer: iPhone to Android, Android to Windows, Mac to anything. Scan a code on each device and the files go straight from one browser to the other, on any network.</p>
+<p class="private"><strong>No upload, no server.</strong> The two browsers talk to each other directly. Your files never pass through anyone else.</p>
+</div>
+<!-- tool -->
+<div class="box" id="sendpart">
+<h2 class="boxh">Send from this device</h2>
+<label>Files (choose or drop here) <input type="file" id="files" accept="*/*" multiple></label>
+<ul id="picks" class="sharepicks"></ul>
+<label>Or a note, link, or text <textarea id="note" rows="3" placeholder="Paste a link or type a message"></textarea></label>
+<button id="go">Send</button>
+<p id="sendstatus" class="note"></p>
+<div id="sendbox" class="sendbox" hidden></div>
+</div>
+<div class="box" id="getpart">
+<h2 class="boxh">Receive on this device</h2>
+<div id="start">
+<p>Scan the code the other device shows, or open its link on this device.</p>
+<button id="scan" type="button">Scan the code with this device</button>
+</div>
+<div class="cam" id="cam" hidden></div>
+<div id="reply" hidden>
+<p><strong>Now scan this code with the other device</strong> (press "Scan the code on the other device" there).</p>
+<div class="qr" id="qr"></div>
+<label>Or copy the code and paste it there (or send it back to the person who sent you the link) <input type="text" id="code" readonly></label>
+<button id="copy" type="button">Copy code</button>
+</div>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p id="status" class="note"></p>
+</div>
+<ul id="out"></ul>
+<p class="note">Keep this page open on both devices until the files arrive. To send to a friend somewhere else, copy the link and send it to them, and they send their code back. You can also send results straight from any tool with the "Send to my phone" button.</p>
+<!-- /tool -->
+<section>
+<h2>How to share files between devices</h2>
+<ol class="steps">
+<li>Open this page on the device that has the files. Choose the files or type a note, then press Send.</li>
+<li>Point the other device's camera at the code and open the link, or send the link to a friend. It shows a code back.</li>
+<li>Press "Scan the code on the other device" and hold that device up to the camera. The files arrive, ready to download.</li>
+</ol>
+</section>
+<section>
+<h2>Compared with AirDrop</h2>
+<div class="versus">
+<div class="us">
+<h3>OfflinePixels share</h3>
+<ul>
+<li>Works between any phones and computers: iPhone, Android, Windows, Mac, Linux, Chromebook</li>
+<li>Nothing to install, no Apple ID or other account</li>
+<li>No Bluetooth needed, and the devices do not have to be near each other or on the same Wi-Fi</li>
+<li>Send the results of any OfflinePixels tool straight from the results</li>
+</ul>
+</div>
+<div class="them">
+<h3>AirDrop</h3>
+<ul>
+<li>Only between Apple devices</li>
+<li>Needs Bluetooth and Wi-Fi turned on, and AirDrop set to receive</li>
+<li>Easier on one point: nearby devices appear by themselves, with no codes to scan</li>
+<li>Only between devices close to each other</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The codes hold only what the browsers need to find each other: network addresses and a key fingerprint. To learn its public address, each browser asks a Google STUN server, which sees that address and nothing else. Once both codes are scanned, the browsers open a direct, encrypted WebRTC connection and the files go from one to the other. No server sees the files. The camera picture is read on the device and never sent. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Do my files go through a server?</h3>
+<p>No. The two browsers connect to each other directly, and the browser encrypts the connection. A Google STUN server only tells each browser its public address. OfflinePixels has no server that could receive the files.</p>
+<h3>Do both devices need to be on the same Wi-Fi?</h3>
+<p>No. It works across networks too, like a phone on mobile data and a laptop at home, or a friend in another city. A few mobile and office networks block direct connections. If it cannot connect, put both devices on the same Wi-Fi.</p>
+<h3>How is this different from AirDrop?</h3>
+<p>AirDrop works only between Apple devices that are close to each other. This works between any phones and computers with a browser, such as iPhone to Android or Android to Windows, even on different networks, with no app and no account. AirDrop finds nearby devices by itself. Here you scan two QR codes instead.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w3" href="/create-zip/">Create ZIP</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+<li><a class="w5" href="/heic-to-jpg/">HEIC to JPG</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initShareFiles.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

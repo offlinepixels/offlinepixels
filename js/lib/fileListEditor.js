@@ -1,5 +1,6 @@
 // Keeps an ordered list of picked files with Up, Down, and Remove buttons, for tools where order matters.
 import { formatBytes } from './formatBytes.js';
+import { keepForTab } from './keepForTab.js';
 
 export function fileListEditor(ol, onChange) {
   const list = [], urls = new WeakMap();
@@ -23,6 +24,7 @@ export function fileListEditor(ol, onChange) {
       }
       ol.append(li);
     });
+    keepForTab('page', list).catch(() => {});
     onChange(list);
   };
   return {

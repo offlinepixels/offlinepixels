@@ -9,7 +9,7 @@ import { encodeTiff } from './encodeTiff.js';
 import { canvasToBlob } from './canvasToBlob.js';
 
 export async function convertFile(file, fmt, s) {
-  const info = formatInfo(fmt), base = file.name.replace(/\.[^.]+$/, '') + (s.suffix || '');
+  const info = formatInfo(fmt), base = file.name.replace(/\.[^.]+$/, '');
   const src = sniffImageType(new Uint8Array(await file.slice(0, 1024).arrayBuffer()), file.name);
   if (src === fmt && s.same !== 'convert' && !(fmt === 'svg')) {
     if (s.same === 'skip') return { skipped: `Already ${info.label}, skipped` };

@@ -6,6 +6,7 @@ export function addDownloadAll(container, zipName) {
   const links = [...container.querySelectorAll('a[download]')];
   if (links.length < 2) return;
   const row = document.createElement(/^[OU]L$/.test(container.tagName) ? 'li' : 'p');
+  row.className = 'ziprow';
   const btn = document.createElement('button'); btn.className = 'zipall';
   btn.textContent = `Download all ${links.length} as ZIP`;
   btn.addEventListener('click', async () => {
