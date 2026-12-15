@@ -1,4 +1,4 @@
-// Why: after a reload, gives back what this tab kept on this page (picked files or results), and deletes anything kept more than 30 minutes ago.
+// Why: after a reload, gives back what this tab kept on this page (picked files, results, or the quick convert sheet's files), and deletes anything kept more than 30 minutes ago.
 import { openHandoffStore } from './openHandoffStore.js';
 import { tabId } from './tabId.js';
 
@@ -14,7 +14,7 @@ export async function takeKept(kind) {
       const c = walk.result;
       if (!c) return done(mine);
       const v = c.value;
-      if (/^(page|out):/.test(c.key) && Date.now() - v.at > KEEP) c.delete();
+      if (/^(page|out|quick):/.test(c.key) && Date.now() - v.at > KEEP) c.delete();
       else if (c.key === key && v.tab === tabId()) mine = v.items;
       c.continue();
     };

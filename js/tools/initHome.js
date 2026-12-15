@@ -4,10 +4,12 @@ import { fileKind } from '../lib/fileKind.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { stashFiles } from '../lib/stashFiles.js';
 import { addTabBar } from '../lib/addTabBar.js';
+import { showVersion } from '../lib/showVersion.js';
 import { startLaunchCountdown } from '../lib/startLaunchCountdown.js';
 import { showBetaQuest } from '../lib/showBetaQuest.js';
 
 addTabBar();
+showVersion();
 startLaunchCountdown(document.getElementById('clock'), document.getElementById('day'), document.getElementById('days'));
 showBetaQuest(document.getElementById('pips'), document.getElementById('quest'));
 // Coming back to the home page with the back button shows the quest as it is now.

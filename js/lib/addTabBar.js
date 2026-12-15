@@ -24,6 +24,10 @@ export function addTabBar() {
     if (href) {
       tab.href = href;
       if (location.pathname === href) tab.setAttribute('aria-current', 'page');
+      // Convert opens a small sheet on top of the page (loaded only when tapped); the link still works without it.
+      else if (icon === 'convert' && window.HTMLDialogElement) {
+        tab.onclick = e => { e.preventDefault(); import('./openQuickConvert.js').then(m => m.openQuickConvert()); };
+      }
     } else {
       tab.type = 'button';
       tab.className = 'open';
@@ -39,4 +43,6 @@ export function addTabBar() {
     nav.append(tab);
   }
   document.body.append(nav);
+  // The quick convert sheet was open before a reload: open it again.
+  if (sessionStorage.getItem('quickOpen') && location.pathname !== '/convert-image/' && window.HTMLDialogElement) import('./openQuickConvert.js').then(m => m.openQuickConvert());
 }

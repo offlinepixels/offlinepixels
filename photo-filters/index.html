@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Black and White Photo Filters, No Upload | OfflinePixels</title>
+<meta name="description" content="Free photo filters: black and white, noir, sepia, vintage, warm, cool, vivid, and more. Preview on your own photo, many images at once, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Black and White Photo Filters, No Upload | OfflinePixels">
+<meta property="og:description" content="Free photo filters: black and white, noir, sepia, vintage, warm, cool, vivid, and more. Preview on your own photo, many images at once, nothing uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/photo-filters/">
+<meta property="og:url" content="https://offlinepixels.com/photo-filters/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo filters","description":"Free photo filters: black and white, noir, sepia, vintage, warm, cool, vivid, and more. Preview on your own photo, many images at once, nothing uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, invert","Preview every look on your own photo","Strength slider","Batch filtering","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/photo-filters/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which filters are there?","acceptedAnswer":{"@type":"Answer","text":"Black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, and invert. Each one shows as a small preview of your own photo, and the strength slider makes it softer or stronger."}},{"@type":"Question","name":"Can I filter many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like. The look you choose is applied to every photo, and you can download them one by one or all as a ZIP."}},{"@type":"Question","name":"Does it lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The pixels are recolored at full size, nothing is resized. Saving as PNG keeps every detail. JPG and WebP use the quality you set."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Photo filters","item":"https://offlinepixels.com/photo-filters/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w4">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Photo filters</p>
+<h1>Photo filters</h1>
+<p class="lead">Turn photos black and white, sepia, vintage, warm, or vivid in one tap. Every look is previewed on your own photo, and one choice applies to all of them.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<div id="looks" class="looks" role="group" aria-label="Look"></div>
+<canvas id="view" class="view" hidden></canvas>
+<label>Strength <input type="range" id="strength" min="0" max="100" value="100"> <output>100</output></label>
+<label>Format
+<select id="format">
+<option value="">Same as original</option>
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select></label>
+<label>Quality (JPG and WebP) <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
+<button id="go">Save filtered images</button>
+</div>
+<ul id="out"></ul>
+<p class="note">The previews use the first image. The look you pick is applied to every image at full size.</p>
+<!-- /tool -->
+<section>
+<h2>How to add a filter to a photo</h2>
+<ol class="steps">
+<li>Choose or drop one or more photos.</li>
+<li>Tap a look: black and white, sepia, vintage, and more. Use Strength to make it softer.</li>
+<li>Press Save filtered images, then download each one or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Each look is a color recipe your browser applies to the pixels on a canvas, right on your device. The photos never leave it. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Which filters are there?</h3>
+<p>Black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, and invert. Each one shows as a small preview of your own photo, and the strength slider makes it softer or stronger.</p>
+<h3>Can I filter many photos at once?</h3>
+<p>Yes. Pick as many as you like. The look you choose is applied to every photo, and you can download them one by one or all as a ZIP.</p>
+<h3>Does it lower the quality?</h3>
+<p>The pixels are recolored at full size, nothing is resized. Saving as PNG keeps every detail. JPG and WebP use the quality you set.</p>
+</section>
+<section>
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w12" href="/adjust-image/">Adjust image</a></li>
+<li><a class="w11" href="/add-border/">Add border to image</a></li>
+<li><a class="w10" href="/watermark-image/">Watermark image</a></li>
+</ul>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initPhotoFilters.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

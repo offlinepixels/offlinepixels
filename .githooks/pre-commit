@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stamps js/version.js with the number this commit will have and the time, so the version mark in the header shows which push a browser is running.
+n=$(( $(git rev-list --count HEAD 2>/dev/null || echo 0) + 1 ))
+at=$(date '+%Y-%m-%d %H:%M')
+printf "// Written by .githooks/pre-commit on every commit; the header shows it so a stale cached copy is easy to spot.\nexport const VERSION = { n: %s, at: '%s' };\n" "$n" "$at" > js/version.js
+git add js/version.js

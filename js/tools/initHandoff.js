@@ -3,6 +3,7 @@ import { takeStashedFiles } from '../lib/takeStashedFiles.js';
 import { setInputFiles } from '../lib/setInputFiles.js';
 import { addExampleButton } from '../lib/addExampleButton.js';
 import { addTabBar } from '../lib/addTabBar.js';
+import { showVersion } from '../lib/showVersion.js';
 import { countToolUse } from '../lib/countToolUse.js';
 import { keepForTab } from '../lib/keepForTab.js';
 import { takeKept } from '../lib/takeKept.js';
@@ -12,6 +13,7 @@ import { addSendToDevice } from '../lib/addSendToDevice.js';
 
 const input = document.querySelector('input[type=file]');
 addTabBar();
+showVersion();
 countToolUse();
 if (input) {
   addExampleButton(input);
