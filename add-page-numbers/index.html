@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add page numbers to PDF","description":"Number PDF pages as \"1\", \"Page 1\", or \"Page 1 of 10\", at the top or bottom. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Six positions","Page, Page of total, and plain number styles","Custom start number","Number only chosen pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/add-page-numbers/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I skip the cover page?","acceptedAnswer":{"@type":"Answer","text":"Type \"2-\" in Pages to number from page 2 to the end. Set Start at to 1 if the second page should be page 1."}},{"@type":"Question","name":"Do the numbers work on sideways pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Numbers are placed by the way each page is shown, so rotated pages get upright numbers in the right corner."}},{"@type":"Question","name":"Can the numbers be removed later?","acceptedAnswer":{"@type":"Answer","text":"They become part of the page, like printed text. Keep your original file if you may need it without numbers."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Add page numbers to PDF","item":"https://offlinepixels.com/add-page-numbers/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add page numbers to PDF","description":"Number PDF pages as \"1\", \"Page 1\", or \"Page 1 of 10\", at the top or bottom. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Six positions","Page, Page of total, and plain number styles","Custom start number","Number only chosen pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/add-page-numbers/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I skip the cover page?","acceptedAnswer":{"@type":"Answer","text":"Press Skip the cover page, or untick page 1. The second page then becomes page 1. To keep counting the cover, set Start at to 2."}},{"@type":"Question","name":"Do the numbers work on sideways pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Numbers are placed by the way each page is shown, so rotated pages get upright numbers in the right corner."}},{"@type":"Question","name":"Can the numbers be removed later?","acceptedAnswer":{"@type":"Answer","text":"They become part of the page, like printed text. Keep your original file if you may need it without numbers."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Add page numbers to PDF","item":"https://offlinepixels.com/add-page-numbers/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -42,7 +42,7 @@
 </div>
 <!-- tool -->
 <div class="box">
-<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"></label>
+<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"> <span id="info"></span></label>
 <label>Style
 <select id="style">
 <option value="{n}">1</option>
@@ -60,11 +60,23 @@
 <option value="top-left">Top left</option>
 </select></label>
 <label>Text size <input type="number" id="size" min="6" max="48" value="11"></label>
+<label>Distance from the edge <input type="number" id="margin" min="0" max="200" value="28"> points (72 is 1 inch)</label>
+<label>Color <input type="color" id="color" value="#1a1a1a"></label>
 <label>Start at <input type="number" id="start" min="0" value="1"></label>
-<label>Pages <input type="text" id="pages" placeholder="e.g. 2-" size="24"> (blank means all)</label>
+<label>Pages <input type="text" id="pages" placeholder="e.g. 2-" size="24"> (blank means all, or tick pages below)</label>
+<div id="numview" hidden>
+<p class="modehelp">Each page shows its number where it will go. Untick pages that should not get one, such as a cover. Tap a page to see it large.</p>
+<div class="bulkrow" role="group" aria-label="Pages to number">
+<button type="button" id="pickall">Number all pages</button>
+<button type="button" id="skipfirst">Skip the cover page</button>
+</div>
+<ol id="pagegrid" class="pagegrid numgrid" aria-label="Pages of your PDF"></ol>
+<div id="pageview" class="mergeview" hidden><canvas class="big" aria-label="The page you tapped, with its number"></canvas><p></p></div>
+<p id="numsum" class="mergesum" aria-live="polite"></p>
+</div>
 <button id="go">Add numbers</button>
 </div>
-<p id="out"></p>
+<ul id="out"></ul>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -78,7 +90,7 @@
 <h2>How to add page numbers to a PDF</h2>
 <ol class="steps">
 <li>Choose or drop a PDF.</li>
-<li>Pick the style, position, size, and first number. Type pages to number if you want to skip some.</li>
+<li>Pick the style, position, size, color, and first number. Each page shows its number as you change them. Untick pages that should not get one, or press Skip the cover page.</li>
 <li>Press Add numbers and download the PDF.</li>
 </ol>
 </section>
@@ -89,7 +101,7 @@
 <section>
 <h2>Questions</h2>
 <h3>How do I skip the cover page?</h3>
-<p>Type &quot;2-&quot; in Pages to number from page 2 to the end. Set Start at to 1 if the second page should be page 1.</p>
+<p>Press Skip the cover page, or untick page 1. The second page then becomes page 1. To keep counting the cover, set Start at to 2.</p>
 <h3>Do the numbers work on sideways pages?</h3>
 <p>Yes. Numbers are placed by the way each page is shown, so rotated pages get upright numbers in the right corner.</p>
 <h3>Can the numbers be removed later?</h3>

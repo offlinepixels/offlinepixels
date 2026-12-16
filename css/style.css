@@ -967,3 +967,6 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .leftout li canvas{opacity:.45}
 .leftout .putback{font-size:12px;padding:4px 10px;min-height:0}
 .lefthead{font-size:14px;margin:12px 0 0}
+/* Page numbers: unticked pages faded, the number each page gets as a chip. */
+.numgrid li.skip canvas{opacity:.4}
+.numgrid .part{background:var(--w,var(--accent));color:#fff}
