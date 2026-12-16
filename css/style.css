@@ -1105,3 +1105,16 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .hexview{margin:0;padding:8px;background:#fff;border:1px solid var(--line);border-radius:6px;font:11px/1.5 var(--mono);overflow-x:auto;white-space:pre}
 @media (max-width:520px){.fcard{flex-direction:column;align-items:stretch}.thumbbtn{width:100%}.fthumb{width:100%;height:160px}}
 .fbody{max-width:100%}
+/* File hash checker: checksum rows with Copy, a match turns the row and the card green. */
+#expect{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:13px/1.5 var(--mono);resize:vertical}
+.hcard.good{border-left-color:var(--accent)}
+.hcard.bad{border-left-color:#c2410c}
+.hashbar{width:100%;height:8px;margin:6px 0}
+.hrows{display:grid;gap:4px;margin-top:6px}
+.hrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.hrow code{font:12px/1.4 var(--mono);word-break:break-all;color:var(--ink)}
+.hrow .halgo{font-size:12px;font-weight:700;color:var(--mute)}
+.hrow.match{border-color:var(--accent);background:var(--accent-soft)}
+.hrow.match .halgo{color:var(--accent)}
+.copybtn{font-size:12px;padding:3px 10px;min-height:0}
+.hashfold{margin-top:6px}
