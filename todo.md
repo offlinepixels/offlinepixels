@@ -58,3 +58,41 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 - [ ] Social share image (`og:image`, 1200 x 630)
 - [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools
 - [ ] Test every tool on mobile Safari and Chrome (Safari cannot save WebP: confirm the error message shows)
+
+## Round 3 (from "Tool Ideas v17", 2026-12-16)
+
+Build order: the top 20 first. No AI where possible; AI tools are optional and last.
+Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and load only on their own page.
+
+- [x] Count tools in code (home total, chips, section headings)
+- [x] 1 Magic resize: one picture plus a headline to every social size, ZIP
+- [ ] 2 Quote and meme card maker
+- [ ] 3 Screenshot markup (arrows, boxes, steps, blur, paste and copy)
+- [ ] 4 Before and after maker (side by side, slider GIF)
+- [ ] 5 Batch editing (chain resize, compress, watermark, convert, rename; recipes)
+- [ ] 6 Compress PDF to a target size (pages to JPG; keep text option)
+- [ ] 7 Video compressor with live size estimate (ffmpeg.wasm)
+- [ ] 8 Video to GIF, MP4 to MP3, trim video
+- [ ] 9 Image to text (OCR, Tesseract.js)
+- [ ] 10 Remove background (AI, optional)
+- [ ] 11 Screen recorder
+- [ ] 12 QR code generator and reader
+- [ ] 13 Add text to image
+- [ ] 14 Passport photo maker (country sizes, print sheet)
+- [ ] 15 Form photo and signature resizer (50 KB, 20 KB pages)
+- [ ] 16 No crop (fit to square, blurred border)
+- [ ] 17 Signature maker (draw or type, transparent PNG)
+- [ ] 18 Protect, unlock, sign PDF
+- [ ] 19 Collage maker
+- [ ] 20 Photo to sketch / cartoon
+
+Later: watermark PDF, fill PDF forms, PDF to text, JPG to PDF page, extract images from PDF, crop and grayscale PDF;
+blur faces and redact, Instagram grid splitter, color picker and palette, upscale, screenshot beautifier, SVG optimizer,
+profile picture maker, pixel art, compare two images, GIF to MP4, extract frames from video, images to video;
+encrypt a file with a password, EXIF viewer, file splitter and joiner; webcam, microphone test, voice recorder;
+audio converter, ringtone maker; document scanner, ID card front and back, photo print layout, product photo on white;
+Base64 text, JSON formatter, color converter, password generator, CSV to JSON, word counter, text compare;
+Canva style: design editor, templates by size, text effects, mockups, styled frames, brand kit, animated text;
+Photoshop style: healing brush, curves and levels, blend modes, perspective fix, effects (tilt shift, duotone, glitch);
+AI (optional, last): magic eraser, background blur, colorize, old photo restore, text behind image, subtitles.
+Whole site: works offline with a service worker.

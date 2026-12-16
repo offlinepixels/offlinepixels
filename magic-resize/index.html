@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Magic Resize for Social Media, No Upload | OfflinePixels</title>
+<meta name="description" content="Turn one photo and a headline into every social media size at once: Instagram, Story, YouTube, X, LinkedIn, Pinterest. Free, and nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Magic Resize for Social Media, No Upload | OfflinePixels">
+<meta property="og:description" content="Turn one photo and a headline into every social media size at once: Instagram, Story, YouTube, X, LinkedIn, Pinterest. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/magic-resize/">
+<meta property="og:url" content="https://offlinepixels.com/magic-resize/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Magic resize","description":"Turn one photo and a headline into every social media size at once: Instagram, Story, YouTube, X, LinkedIn, Pinterest. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One photo to every social media size","Headline kept inside each app's safe margins","Subject kept in frame, or the whole photo over a blurred copy","Move the crop of any one size","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/magic-resize/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sizes does it make?","acceptedAnswer":{"@type":"Answer","text":"Instagram square and tall posts, Stories, Reels, Shorts and WhatsApp status, YouTube thumbnail, X post, LinkedIn post, and Pinterest pin. Tick Facebook cover, X header, or YouTube channel banner too, or add your own size. The sizes were checked against the 2026 guides in December 2026. Apps change them now and then, and guides disagree on some cover sizes, so check the app when it must be exact."}},{"@type":"Question","name":"Will my photo be cut off?","acceptedAnswer":{"@type":"Answer","text":"In Fill the frame, each size is cropped around the subject, which is guessed from the photo. Tap the photo to set it yourself, or drag any one size to move its crop. Choose Show whole photo to keep everything, over a blurred copy of the photo or a plain color."}},{"@type":"Question","name":"Why is the text smaller in some sizes?","acceptedAnswer":{"@type":"Answer","text":"The text stays inside the margins each app covers with its own buttons, such as the top and bottom of a Story or the middle strip of a YouTube banner. Long text is made smaller until it fits."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Social and design","item":"https://offlinepixels.com/#design"},{"@type":"ListItem","position":3,"name":"Magic resize","item":"https://offlinepixels.com/magic-resize/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w23">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#design">Social and design</a> / Magic resize</p>
+<h1>Magic resize</h1>
+<p class="lead">One photo and a headline, made in every social media size at once: Instagram, Stories, YouTube, X, LinkedIn, and Pinterest. The subject stays in frame and the text stays clear of each app's buttons.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Picture (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif"> <span id="info"></span></label>
+<div id="focusview" class="focusview" hidden>
+<p class="focushead"><b>Subject</b> <button type="button" id="guess">Guess again</button></p>
+<div class="focuspic"><canvas id="focuscanvas" aria-label="Your photo. Tap where the subject is."></canvas><span id="focusdot" class="focusdot" aria-hidden="true"></span></div>
+<p id="focusnote" class="focusnote"></p>
+</div>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Text</b><span>Headline, place, font, and colors</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Headline <textarea id="headline" rows="2" autocomplete="off" spellcheck="true" placeholder="e.g. Summer sale, 30% off"></textarea></label>
+<label>Smaller line <input type="text" id="sub" autocomplete="off" placeholder="e.g. This weekend only"></label>
+<div class="row2">
+<label>Place
+<select id="place">
+<option value="bottom">Bottom</option>
+<option value="middle">Middle</option>
+<option value="top">Top</option>
+</select></label>
+<label>Behind the text
+<select id="look">
+<option value="fade">Dark fade</option>
+<option value="band">Solid band</option>
+<option value="none">Nothing</option>
+</select></label>
+</div>
+<div class="row2">
+<label>Font
+<select id="font">
+<option value="sans">Bold</option>
+<option value="poster">Poster</option>
+<option value="serif">Classic</option>
+<option value="type">Typewriter</option>
+</select></label>
+<label>Text size <input type="range" id="tsize" min="50" max="160" value="100"></label>
+</div>
+<div class="row2">
+<label>Text color <input type="color" id="tcolor" value="#ffffff"></label>
+<label>Fade or band <input type="color" id="bcolor" value="#000000"></label>
+</div>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Photo</b><span>Fill the frame or show it whole</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Fit
+<select id="fit">
+<option value="fill">Fill the frame (crops around the subject)</option>
+<option value="whole">Show whole photo (nothing cut off)</option>
+</select></label>
+<div id="bgrow" class="row2" hidden>
+<label>Background
+<select id="bg">
+<option value="blur">Blurred photo</option>
+<option value="color">A color</option>
+</select></label>
+<label hidden>Color <input type="color" id="bgcolor" value="#ffffff"></label>
+</div>
+<label>Zoom <input type="range" id="zoom" min="100" max="250" value="100"></label>
+</details>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Sizes</b><span>Instagram, Story, YouTube, X, LinkedIn, Pinterest</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div id="sizes" class="sizeticks"></div>
+<p class="customsize"><label>Your own size <span><input type="number" id="cw" min="16" max="8000" placeholder="width" aria-label="Width in pixels"> x <input type="number" id="ch" min="16" max="8000" placeholder="height" aria-label="Height in pixels"></span></label> <button type="button" id="addsize">Add</button></p>
+</details>
+<label>Format
+<select id="format">
+<option value="image/jpeg">JPG (smaller, for photos)</option>
+<option value="image/png">PNG (sharpest)</option>
+</select></label>
+<div class="sidego"><button id="go">Make all sizes</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a picture. Every size shows here, ready to download.</p>
+<div id="mrview" hidden>
+<p class="modehelp" id="fithelp"></p>
+<div class="bulkrow"><button type="button" id="undoall" hidden>Undo all moves</button></div>
+<ul id="mrgrid" class="mrgrid" aria-label="Your design in each size"></ul>
+<p id="mrsum" class="mergesum" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">Sizes were checked against the 2026 social media size guides in December 2026. Apps change them now and then, so a size of your own can be added. JPG files are saved at quality 90.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w9" href="/resize-image/">Resize image</a></li>
+<li><a class="w7" href="/crop-image/">Crop image</a></li>
+<li><a class="w10" href="/watermark-image/">Watermark image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to resize one design for every social media size</h2>
+<ol class="steps">
+<li>Choose or drop a photo. The subject is found for you; tap the photo if it picked the wrong spot.</li>
+<li>Type a headline and, if you like, a smaller line. Pick where it goes, the font, and the colors.</li>
+<li>Check each size. Drag any one to move its crop. Tick or untick sizes, or add your own.</li>
+<li>Press Make all sizes, then download each one or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Every size is drawn by your browser's built-in canvas, so your photo and your words stay on your device. Design apps often charge for resizing to every size; here it is free and needs no account. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>What sizes does it make?</h3>
+<p>Instagram square and tall posts, Stories, Reels, Shorts and WhatsApp status, YouTube thumbnail, X post, LinkedIn post, and Pinterest pin. Tick Facebook cover, X header, or YouTube channel banner too, or add your own size. The sizes were checked against the 2026 guides in December 2026. Apps change them now and then, and guides disagree on some cover sizes, so check the app when it must be exact.</p>
+<h3>Will my photo be cut off?</h3>
+<p>In Fill the frame, each size is cropped around the subject, which is guessed from the photo. Tap the photo to set it yourself, or drag any one size to move its crop. Choose Show whole photo to keep everything, over a blurred copy of the photo or a plain color.</p>
+<h3>Why is the text smaller in some sizes?</h3>
+<p>The text stays inside the margins each app covers with its own buttons, such as the top and bottom of a Story or the middle strip of a YouTube banner. Long text is made smaller until it fits.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initMagicResize.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>
