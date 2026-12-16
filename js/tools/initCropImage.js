@@ -1,4 +1,5 @@
 // Wires the crop-image page: one row per picked image with a Crop tick box. Dragging the box (corners, edges, or the whole box) or typing numbers crops the selected image and every ticked one the same way; each image keeps the crop it was given.
+import { track } from '../lib/track.js';
 import { loadImage } from '../lib/loadImage.js';
 import { drawCropPreview } from '../lib/drawCropPreview.js';
 import { cropImageToBlob } from '../lib/cropImageToBlob.js';
@@ -135,6 +136,7 @@ const tiles = cropPresets.map(p => {
     else if (shape() === 'circle') $('shape').value = 'rect';
     markTiles(); applyRatio();
     drawer.close();
+    track('crop_ratio', { ratio: p.name, shape: shape() });
   };
   $('ratiotiles').append(btn);
   return { p, btn };
@@ -155,9 +157,9 @@ function markTiles() {
 // A pull tab on the right edge of the screen: tap it, or drag it to the left, and the drawer slides out.
 const tab = $('ratiobtn'), open = () => { if (!drawer.open) { drawer.showModal(); drawer.querySelector('[aria-pressed=true]')?.focus(); } };
 let pullX = null;
-tab.onclick = open;
+tab.onclick = () => { if (!drawer.open) track('ratio_drawer_open', { how: 'tap' }); open(); };
 tab.addEventListener('pointerdown', e => { pullX = e.clientX; });
-tab.addEventListener('pointermove', e => { if (pullX !== null && pullX - e.clientX > 24) { pullX = null; open(); } });
+tab.addEventListener('pointermove', e => { if (pullX !== null && pullX - e.clientX > 24) { pullX = null; track('ratio_drawer_open', { how: 'drag' }); open(); } });
 addEventListener('pointerup', () => { pullX = null; });
 // The tab shows only while the crop tool is on screen, so it does not follow you into the reading below.
 new IntersectionObserver(([e]) => tab.classList.toggle('away', !e.isIntersecting)).observe(document.querySelector('main.tool .box'));

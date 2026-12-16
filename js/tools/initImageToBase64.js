@@ -2,9 +2,11 @@
 import { fileToDataURL } from '../lib/fileToDataURL.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { wireCopyButtons } from '../lib/wireCopyButtons.js';
+import { addShrinkButtons } from '../lib/addShrinkButtons.js';
 
 const $ = id => document.getElementById(id);
 wireCopyButtons();
+addShrinkButtons($('out'));
 
 $('file').addEventListener('change', async () => {
   const file = $('file').files[0]; if (!file) return;

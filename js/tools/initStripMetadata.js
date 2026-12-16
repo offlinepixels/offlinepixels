@@ -1,4 +1,5 @@
 // Wires the remove-metadata page: shows what each picked image hides, lets people delete single details, edit them, or add new ones, and saves JPG and PNG without touching the pixels. "Remove all" wipes everything personal; each saved file is read again to check.
+import { track } from '../lib/track.js';
 import { loadImage } from '../lib/loadImage.js';
 import { imageToBlob } from '../lib/imageToBlob.js';
 import { outputType } from '../lib/outputType.js';
@@ -43,7 +44,7 @@ function makeRow(st, { label, risk = '', show, edit, kind, info }) {
     x.textContent = row.deleted ? '↺' : '×';
     x.title = x.ariaLabel = `${row.deleted ? 'Keep' : 'Delete'} ${label}`;
   };
-  x.onclick = () => row.toggle();
+  x.onclick = () => { row.toggle(); track('metadata_action', { action: row.deleted ? 'delete_detail' : 'keep_detail', field: row.f?.k || 'other' }); };
   row.nodes = info || !st.meta ? [dt, dd, el('span')] : [dt, dd, x];
   return row;
 }
@@ -88,9 +89,10 @@ async function showFound() {
       pick.onchange = () => {
         const f = exifFields.find(x => x.k === pick.value); pick.value = ''; if (!f) return;
         st.rowFor(f).input.focus();
+        track('metadata_action', { action: 'add_detail', field: f.k });
       };
       const wipe = el('button', { type: 'button', className: 'danger mwipe', textContent: 'Delete all in this image' });
-      wipe.onclick = () => { for (const r of st.rows) if (!r.added) r.toggle(true); };
+      wipe.onclick = () => { for (const r of st.rows) if (!r.added) r.toggle(true); track('metadata_action', { action: 'delete_all_in_image' }); };
       panel.append(el('div', { className: 'mtools' }, pick, wipe));
     } else panel.append(el('p', { className: 'note', textContent: 'Editing works on JPG, PNG, and HEIC with camera details. This file can still have everything removed.' }));
     box.append(panel);
@@ -110,12 +112,14 @@ $('bulkset').onclick = () => {
   const f = bulkField(), v = $('bulkvalue').value.trim(), list = ticked();
   if (!v) { bulkSay(`Type the ${f.label.toLowerCase()} first.`); return; }
   for (const st of list) { const row = st.rowFor(f); row.toggle(false); row.input.value = v; }
+  track('metadata_action', { action: 'bulk_set', field: f.k, images: list.length });
   bulkSay(`${f.label} set on ${list.length} image${list.length === 1 ? '' : 's'}. Press Save my changes to keep it.`);
 };
 $('bulkdel').onclick = () => {
   const f = bulkField(), list = ticked();
   let n = 0;
   for (const st of list) { const row = st.rows.find(r => r.f === f); if (row && !row.added) { row.toggle(true); n++; } }
+  track('metadata_action', { action: 'bulk_delete', field: f.k, images: n });
   bulkSay(n ? `${f.label} marked for deletion in ${n} image${n === 1 ? '' : 's'}. Press Save my changes to keep it.` : `None of the ticked images has a ${f.label.toLowerCase()}.`);
 };
 // Dates are moved as plain clock times, so the photos keep their order and the gaps between them.
@@ -130,6 +134,7 @@ $('bulkshift').onclick = () => {
     r.input.value = new Date(t.getTime() + sign * mins * 60000).toISOString().slice(0, 19);
     n++;
   }
+  track('metadata_action', { action: 'shift_dates', dates: n });
   bulkSay(n ? `${n} date${n === 1 ? '' : 's'} moved. Press Save my changes to keep them.` : 'The ticked images have no dates to move.');
 };
 $('files').addEventListener('change', showFound);

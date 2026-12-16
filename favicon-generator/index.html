@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>Favicon Generator (ICO and PNG), No Upload | OfflinePixels</title>
-<meta name="description" content="Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.">
+<meta name="description" content="Make a full favicon set from one image: favicon.ico, PNG, Apple, Android, and Windows icons, plus manifest.json. Free, and nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="Favicon Generator (ICO and PNG), No Upload | OfflinePixels">
-<meta property="og:description" content="Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:description" content="Make a full favicon set from one image: favicon.ico, PNG, Apple, Android, and Windows icons, plus manifest.json. Free, and nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/favicon-generator/">
 <meta property="og:url" content="https://offlinepixels.com/favicon-generator/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Favicon generator","description":"Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["favicon.ico with 16, 32, 48 pixel sizes","Apple touch icon","192 and 512 pixel PNG icons","HTML snippet","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/favicon-generator/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sizes do I get?","acceptedAnswer":{"@type":"Answer","text":"favicon.ico with 16, 32, and 48 pixel versions, apple-touch-icon.png at 180 pixels, and PNG icons at 192 and 512 pixels for Android and web app manifests."}},{"@type":"Question","name":"What if my image is not square?","acceptedAnswer":{"@type":"Answer","text":"It is centered and padded to a square. Nothing is cropped or stretched."}},{"@type":"Question","name":"Why choose a background color?","acceptedAnswer":{"@type":"Answer","text":"iPhones show transparent icons on a black background. Picking white or black gives you control over how the home screen icon looks."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Favicon generator","item":"https://offlinepixels.com/favicon-generator/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Favicon generator","description":"Make a full favicon set from one image: favicon.ico, PNG, Apple, Android, and Windows icons, plus manifest.json. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["favicon.ico with 16, 32, 48 pixel sizes","27 PNG icons for browsers, iPhone, Android, and Windows","Maskable Android icon","manifest.json and browserconfig.xml","HTML snippet","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/favicon-generator/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sizes do I get?","acceptedAnswer":{"@type":"Answer","text":"favicon.ico (16, 32, and 48 pixels), browser tab PNGs at 16, 32, and 96, Android icons from 36 to 512 plus a maskable one, Apple icons from 57 to 180, Windows tiles at 70, 144, 150, and 310, and the manifest.json and browserconfig.xml files that point to them."}},{"@type":"Question","name":"What if my image is not square?","acceptedAnswer":{"@type":"Answer","text":"It is centered and padded to a square. Nothing is cropped or stretched."}},{"@type":"Question","name":"Why choose a background color?","acceptedAnswer":{"@type":"Answer","text":"Browser tab icons can stay transparent. iPhones fill transparent icons with black, and Android crops app icons to shapes, so those icons get the background you pick (white if you pick Transparent)."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Favicon generator","item":"https://offlinepixels.com/favicon-generator/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -37,7 +37,7 @@
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Favicon generator</p>
 <h1>Favicon generator</h1>
-<p class="lead">Make favicon.ico, apple-touch-icon, and PNG app icons from one image, plus the HTML to add them to your site.</p>
+<p class="lead">Make a full favicon set from one image: favicon.ico, 27 PNG icons for browsers, iPhone, Android, and Windows, plus manifest.json, browserconfig.xml, and the HTML to add them to your site.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
@@ -49,14 +49,16 @@
 <option value="#ffffff">White</option>
 <option value="#000000">Black</option>
 </select></label>
+<label>Site name (for manifest.json) <input type="text" id="name" placeholder="My site" maxlength="60"></label>
+<label>Theme color (browser bar on phones) <input type="color" id="color" value="#333333"></label>
 <button id="go">Generate</button>
 </div>
 <ul id="out"></ul>
 <div id="snippet" hidden>
 <p>Put the files in your site's root folder, then add this to your &lt;head&gt;: <button data-copy="code">Copy</button></p>
-<textarea id="code" rows="4" readonly></textarea>
+<textarea id="code" rows="8" readonly></textarea>
 </div>
-<p class="note">favicon.ico holds 16, 32, and 48 pixel sizes. Images that are not square are centered with padding. iPhones show transparent icons on black, so pick a background for apple-touch-icon.</p>
+<p class="note">favicon.ico holds 16, 32, and 48 pixel sizes. Images that are not square are centered with padding. iPhone icons and the maskable Android icon need a solid background, so they use white when you pick Transparent.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -71,7 +73,7 @@
 <h2>How to make a favicon</h2>
 <ol class="steps">
 <li>Choose or drop a square image, 512 x 512 pixels or larger.</li>
-<li>Pick a background and press Generate.</li>
+<li>Pick a background, type your site name and theme color, and press Generate.</li>
 <li>Download the icons (or all as a ZIP), put them in the root folder of your site, and paste the HTML into the head of your pages.</li>
 </ol>
 </section>
@@ -82,11 +84,11 @@
 <section>
 <h2>Questions</h2>
 <h3>Which sizes do I get?</h3>
-<p>favicon.ico with 16, 32, and 48 pixel versions, apple-touch-icon.png at 180 pixels, and PNG icons at 192 and 512 pixels for Android and web app manifests.</p>
+<p>favicon.ico (16, 32, and 48 pixels), browser tab PNGs at 16, 32, and 96, Android icons from 36 to 512 plus a maskable one, Apple icons from 57 to 180, Windows tiles at 70, 144, 150, and 310, and the manifest.json and browserconfig.xml files that point to them.</p>
 <h3>What if my image is not square?</h3>
 <p>It is centered and padded to a square. Nothing is cropped or stretched.</p>
 <h3>Why choose a background color?</h3>
-<p>iPhones show transparent icons on a black background. Picking white or black gives you control over how the home screen icon looks.</p>
+<p>Browser tab icons can stay transparent. iPhones fill transparent icons with black, and Android crops app icons to shapes, so those icons get the background you pick (white if you pick Transparent).</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">

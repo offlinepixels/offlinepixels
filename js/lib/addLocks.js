@@ -1,4 +1,5 @@
 // Why: quality and output format go back to their defaults on every visit. A lock next to each keeps the visitor's choice for this tool, in this browser, until they unlock it.
+import { track } from './track.js';
 const SHUT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const OPEN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shackle" d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
 
@@ -22,6 +23,7 @@ export function addLocks() {
     btn.onclick = () => {
       set(!el.dataset.locked);
       const on = !!el.dataset.locked;
+      track('lock_toggle', { lock: el.id, on });
       btn.classList.remove('pop', 'unpop'); void btn.offsetWidth; btn.classList.add(on ? 'pop' : 'unpop');
       msg.textContent = on ? 'Locked' : 'Unlocked'; msg.classList.remove('show'); void msg.offsetWidth; msg.classList.add('show');
     };

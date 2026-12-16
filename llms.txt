@@ -17,9 +17,9 @@ Key facts:
 - [Compress image](https://offlinepixels.com/compress-image/): Make JPG and WebP images smaller with a quality slider and an optional max width. Free, runs in your browser, nothing is uploaded.
 - [Crop image](https://offlinepixels.com/crop-image/): Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.
 - [Rotate and flip image](https://offlinepixels.com/rotate-image/): Rotate images 90, 180, or 270 degrees and flip them horizontally or vertically. Free, runs in your browser, nothing is uploaded.
-- [Remove image metadata](https://offlinepixels.com/strip-metadata/): Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.
+- [Photo metadata editor](https://offlinepixels.com/strip-metadata/): See the GPS location, dates, and camera data hidden in photos, then edit, add, or remove them, one photo or many. Free, and nothing is uploaded.
 - [Image to Base64](https://offlinepixels.com/image-to-base64/): Convert an image or any file to a Base64 string or data URI for HTML and CSS. Free, runs in your browser, nothing is uploaded.
-- [Favicon generator](https://offlinepixels.com/favicon-generator/): Make favicon.ico, apple-touch-icon, and PNG app icons from any image. Free, runs in your browser, nothing is uploaded.
+- [Favicon generator](https://offlinepixels.com/favicon-generator/): Make a full favicon set from any image: favicon.ico, Apple, Android, and Windows icons, plus manifest.json and browserconfig.xml. Free, runs in your browser, nothing is uploaded.
 - [Watermark image](https://offlinepixels.com/watermark-image/): Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.
 
 ## Photo editing

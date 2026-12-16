@@ -10,12 +10,12 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<title>Remove EXIF and GPS From Photos, No Upload | OfflinePixels</title>
-<meta name="description" content="Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.">
+<title>Edit or Remove EXIF and GPS, No Upload | OfflinePixels</title>
+<meta name="description" content="See the GPS location, dates, and camera data hidden in photos, then edit, add, or remove them, one photo or many. Free, and nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
-<meta property="og:title" content="Remove EXIF and GPS From Photos, No Upload | OfflinePixels">
-<meta property="og:description" content="Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.">
+<meta property="og:title" content="Edit or Remove EXIF and GPS, No Upload | OfflinePixels">
+<meta property="og:description" content="See the GPS location, dates, and camera data hidden in photos, then edit, add, or remove them, one photo or many. Free, and nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/strip-metadata/">
 <meta property="og:url" content="https://offlinepixels.com/strip-metadata/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Remove image metadata","description":"Strip EXIF data such as GPS location, camera model, and dates from photos. Free, runs in your browser, so the photos are never uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Removes EXIF, GPS, and camera data","Keeps photos upright","Batch processing","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/strip-metadata/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What data is removed?","acceptedAnswer":{"@type":"Answer","text":"Everything that is not the picture itself: EXIF, GPS location, camera and lens details, dates, thumbnails, and editing software tags."}},{"@type":"Question","name":"Will my photo end up sideways?","acceptedAnswer":{"@type":"Answer","text":"No. The rotation stored by the camera is applied before the data is removed, so photos stay upright."}},{"@type":"Question","name":"Does this change the image quality?","acceptedAnswer":{"@type":"Answer","text":"PNG stays lossless. JPG and WebP are saved again at the quality you set. The default of 92 is very close to the original."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Remove image metadata","item":"https://offlinepixels.com/strip-metadata/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo metadata editor","description":"See the GPS location, dates, and camera data hidden in photos, then edit, add, or remove them, one photo or many. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Removes EXIF, GPS, and camera data","Keeps photos upright","Batch processing","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/strip-metadata/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can I see and change?","acceptedAnswer":{"@type":"Answer","text":"The location, dates, camera and lens, owner and serial numbers, software, copyright, and comments, plus XMP and other hidden notes. Delete any detail, edit text, dates, and location, add new ones, or change many photos at once, for example moving every date when a camera clock was wrong."}},{"@type":"Question","name":"Does this change the image quality?","acceptedAnswer":{"@type":"Answer","text":"Not for JPG, PNG, and HEIC: only the details are rewritten, and the picture itself is copied byte for byte. WebP is saved again at the quality you set."}},{"@type":"Question","name":"Will the photo show that it was edited?","acceptedAnswer":{"@type":"Answer","text":"The page adds no mark of its own, and edited photos keep their file name. The details in the file are only the ones you see. Specialist tools could still notice that the camera maker’s private notes and the hidden preview image are gone, since those are always removed."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Photo metadata editor","item":"https://offlinepixels.com/strip-metadata/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -35,9 +35,9 @@
 </div></header>
 <main class="wrap tool w4">
 <div class="head">
-<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Remove image metadata</p>
-<h1>Remove image metadata</h1>
-<p class="lead">Photos often carry hidden data such as the GPS location where they were taken, the camera model, and the date. Get clean copies before you share them.</p>
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Photo metadata editor</p>
+<h1>Photo metadata editor</h1>
+<p class="lead">See what your photos give away, such as the GPS location, the date, and the camera, then delete, edit, or add details, on one photo or many at once.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
@@ -67,25 +67,25 @@
 </ul>
 </section>
 <section>
-<h2>How to remove metadata from a photo</h2>
+<h2>How to view and edit photo metadata</h2>
 <ol class="steps">
-<li>Choose or drop your photos (JPG, PNG, or WebP).</li>
-<li>Set the quality for JPG and WebP, or keep the default.</li>
-<li>Press Remove metadata, then download the clean copies.</li>
+<li>Choose or drop your photos (JPG, PNG, HEIC, or WebP). Each one shows what it hides, the risky details first.</li>
+<li>Delete single details, edit them, or add new ones. With several photos, change all the ticked ones at once.</li>
+<li>Press Save my changes, or Remove all metadata, then download the files.</li>
 </ol>
 </section>
 <section>
 <h2>Private by design</h2>
-<p>A privacy tool should not ask you to upload the very photos you want to protect. Here your browser redraws each image from its pixels alone, which leaves all hidden data behind, and nothing leaves your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+<p>A privacy tool should not ask you to upload the very photos you want to protect. Here your browser reads and rewrites the details itself, and nothing leaves your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
 </section>
 <section>
 <h2>Questions</h2>
-<h3>What data is removed?</h3>
-<p>Everything that is not the picture itself: EXIF, GPS location, camera and lens details, dates, thumbnails, and editing software tags.</p>
-<h3>Will my photo end up sideways?</h3>
-<p>No. The rotation stored by the camera is applied before the data is removed, so photos stay upright.</p>
+<h3>What can I see and change?</h3>
+<p>The location, dates, camera and lens, owner and serial numbers, software, copyright, and comments, plus XMP and other hidden notes. Delete any detail, edit text, dates, and location, add new ones, or change many photos at once, for example moving every date when a camera clock was wrong.</p>
 <h3>Does this change the image quality?</h3>
-<p>PNG stays lossless. JPG and WebP are saved again at the quality you set. The default of 92 is very close to the original.</p>
+<p>Not for JPG, PNG, and HEIC: only the details are rewritten, and the picture itself is copied byte for byte. WebP is saved again at the quality you set.</p>
+<h3>Will the photo show that it was edited?</h3>
+<p>The page adds no mark of its own, and edited photos keep their file name. The details in the file are only the ones you see. Specialist tools could still notice that the camera maker’s private notes and the hidden preview image are gone, since those are always removed.</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">

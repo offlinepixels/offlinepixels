@@ -1,4 +1,5 @@
 // Why: lets a visitor move every finished file to a phone or another computer, straight from browser to browser. The QR code shows by itself beside the button once there are results; closing it keeps it closed until the button is pressed.
+import { track } from './track.js';
 import { startSend } from './startSend.js';
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -22,5 +23,5 @@ export function addSendToDevice(out) {
   };
   new MutationObserver(update).observe(out, { childList: true, subtree: true });
   update();
-  btn.addEventListener('click', () => { closed = false; open(); });
+  btn.addEventListener('click', () => { closed = false; open(); track('send_to_device'); });
 }

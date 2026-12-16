@@ -1,12 +1,14 @@
-// Shows thumbnails of the images a user picked right under the file box, so they can see what they chose before running a tool.
+// Shows the images a user picked right under the file box, as a grid or as a deck of big cards to swipe through (buttons, arrow keys, or a finger), so they can see what they chose before running a tool.
 import { formatBytes } from './formatBytes.js';
 import { isHeic } from './isHeic.js';
 import { decodeHeic } from './decodeHeic.js';
+import { pickDeck } from './pickDeck.js';
 
 export function previewPicks(input) {
   const ul = document.createElement('ul'); ul.className = 'picks';
   let queue = Promise.resolve();
   input.closest('label').after(ul);
+  const deck = pickDeck(ul);
   const over = on => () => input.classList.toggle('over', on);
   input.addEventListener('dragenter', over(true));
   for (const e of ['dragleave', 'drop']) input.addEventListener(e, over(false));
@@ -27,5 +29,6 @@ export function previewPicks(input) {
       li.append(img, name, formatBytes(file.size));
       return li;
     }));
+    deck.update();
   });
 }

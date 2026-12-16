@@ -1,4 +1,5 @@
 // Why: a bar fixed to the bottom of every page, like the tab bar of a phone app, puts the most used tools and "open a file" one tap away.
+import { track } from './track.js';
 const icons = {
   tools: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
   convert: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
@@ -26,6 +27,7 @@ export function addTabBar() {
   nav.append(strip);
   for (const [icon, label, href] of tabs) {
     const tab = document.createElement(href ? 'a' : 'button');
+    tab.addEventListener('click', () => track('tab_bar', { tab: icon }));
     if (href) {
       tab.href = href;
       if (location.pathname === href) tab.setAttribute('aria-current', 'page');
@@ -53,6 +55,7 @@ export function addTabBar() {
   mine.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons.files}</svg>`;
   const badge = Object.assign(document.createElement('b'), { className: 'count' });
   mine.append(badge, 'My files');
+  mine.addEventListener('click', () => track('tab_bar', { tab: 'my_files' }));
   mine.onclick = () => import('./openMyFiles.js').then(m => m.openMyFiles());
   const recount = () => import('./countRecent.js').then(m => m.countRecent()).then(n => { mine.hidden = !n; badge.textContent = n > 99 ? '99+' : n; }, () => {});
   addEventListener('recentchange', recount);
