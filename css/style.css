@@ -690,3 +690,37 @@ header.site,footer.site,.tabbar{background-image:radial-gradient(rgb(255 255 255
 @keyframes pagebob{0%,20%,60%,100%{translate:0}35%{translate:0 -6px}}
 @keyframes intobox{0%,10%{translate:0;opacity:1;scale:1}45%,90%{translate:120% 0;opacity:0;scale:.5}100%{translate:0;opacity:1;scale:1}}
 @keyframes flyacross{0%,10%{translate:0;opacity:1}40%{translate:60% 0;opacity:0}41%{translate:-60% 0;opacity:0}70%,100%{translate:0;opacity:1}}
+/* Rotate image: row thumbnails and the large preview turn to show the result; the turn is animated so you can see which way it goes. */
+.rthumb{flex:none;display:grid;place-items:center;width:56px;height:56px;overflow:hidden}
+.rthumb canvas{width:56px;height:56px;object-fit:contain;background:none!important}
+@media (prefers-reduced-motion:no-preference){.rthumb canvas,.turnview canvas{transition:transform .45s cubic-bezier(.3,.7,.3,1)}}
+.turnview{margin:10px 0}
+.turnview .stage{display:grid;place-items:center;height:260px;max-width:420px;border-radius:10px;background:var(--soft);overflow:hidden}
+.turnview p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+/* Remove metadata: what each picked image hides, risky details first and marked red. */
+.found{display:grid;gap:8px;margin:10px 0}
+.found:empty{display:none}
+.metafile{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
+.metafile summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px}
+.metafile summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.metafile .mcount{color:var(--mute)}
+.metafile .clean{color:var(--accent);font-weight:600}
+.metafile .chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.metafile .chip.high{background:#fde3e1;color:#a1261c}
+.metafile dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:4px 14px;margin:10px 0 2px;font-size:13px}
+.metafile dt{color:var(--mute);margin:0}
+.metafile dd{margin:0;overflow-wrap:anywhere}
+.metafile dt.high,.metafile dd.high{color:#a1261c;font-weight:700}
+.metafile dd.medium{color:var(--ink);font-weight:600}
+.metafile dl{grid-template-columns:minmax(100px,auto) 1fr 32px;align-items:center}
+.metafile dd input{width:100%;max-width:none;font-size:13px;padding:4px 7px}
+.metafile .gone{opacity:.45;text-decoration:line-through}
+.metafile dd.info{color:var(--mute);font-weight:400;font-style:italic}
+.mdel{width:28px;height:28px;padding:0;font-size:16px;line-height:1;border-color:color-mix(in srgb,#b3261e 50%,transparent);color:#b3261e}
+.mdel:hover{background:#b3261e;border-color:#b3261e;color:#fff}
+.mtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.madd{font-size:13px}
+.mwipe{font-size:13px;padding:5px 12px}
+.mactions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.msave{margin-top:10px;padding:11px 22px}
+@media (max-width:480px){.metafile dl{grid-template-columns:1fr 32px}.metafile dt{grid-column:1/-1;margin-top:6px}}

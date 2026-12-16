@@ -1,0 +1,30 @@
+// The photo details people care about, where each lives in EXIF, how risky it is to share, and whether it can be edited or added.
+export const exifFields = [
+  { k: 'owner', label: 'Camera owner', ifd: 'exif', tag: 0xA430, type: 2, risk: 'high', edit: 'text', add: true },
+  { k: 'artist', label: 'Artist', ifd: 'ifd0', tag: 0x013B, type: 2, risk: 'high', edit: 'text', add: true },
+  { k: 'serial', label: 'Camera serial number', ifd: 'exif', tag: 0xA431, type: 2, risk: 'high', edit: 'text' },
+  { k: 'lensserial', label: 'Lens serial number', ifd: 'exif', tag: 0xA435, type: 2, risk: 'high', edit: 'text' },
+  { k: 'location', label: 'Location', ifd: 'gps', risk: 'high', edit: 'gps', add: true },
+  { k: 'altitude', label: 'Altitude (meters)', ifd: 'gps', risk: 'high', edit: 'number', add: true },
+  { k: 'taken', label: 'Taken on', ifd: 'exif', tag: 0x9003, type: 2, risk: 'medium', edit: 'date', add: true },
+  { k: 'saved', label: 'Saved on', ifd: 'exif', tag: 0x9004, type: 2, risk: 'medium', edit: 'date' },
+  { k: 'changed', label: 'Last changed', ifd: 'ifd0', tag: 0x0132, type: 2, risk: 'medium', edit: 'date' },
+  { k: 'tz', label: 'Time zone', ifd: 'exif', tag: 0x9010, type: 2, risk: 'medium', edit: 'text' },
+  { k: 'uid', label: 'Unique image ID', ifd: 'exif', tag: 0xA420, type: 2, risk: 'medium', edit: 'text' },
+  { k: 'desc', label: 'Description', ifd: 'ifd0', tag: 0x010E, type: 2, risk: 'medium', edit: 'text', add: true },
+  { k: 'comment', label: 'Comment', ifd: 'exif', tag: 0x9286, type: 7, risk: 'medium', edit: 'text', add: true },
+  { k: 'copyright', label: 'Copyright', ifd: 'ifd0', tag: 0x8298, type: 2, risk: '', edit: 'text', add: true },
+  { k: 'software', label: 'Software', ifd: 'ifd0', tag: 0x0131, type: 2, risk: 'low', edit: 'text', add: true },
+  { k: 'make', label: 'Camera maker', ifd: 'ifd0', tag: 0x010F, type: 2, risk: '', edit: 'text', add: true },
+  { k: 'model', label: 'Camera model', ifd: 'ifd0', tag: 0x0110, type: 2, risk: '', edit: 'text', add: true },
+  { k: 'lensmake', label: 'Lens maker', ifd: 'exif', tag: 0xA433, type: 2, risk: '' },
+  { k: 'lens', label: 'Lens', ifd: 'exif', tag: 0xA434, type: 2, risk: '', edit: 'text' },
+  { k: 'exposure', label: 'Exposure', ifd: 'exif', tag: 0x829A, type: 5, risk: '' },
+  { k: 'aperture', label: 'Aperture', ifd: 'exif', tag: 0x829D, type: 5, risk: '' },
+  { k: 'iso', label: 'ISO', ifd: 'exif', tag: 0x8827, type: 3, risk: '' },
+  { k: 'focal', label: 'Focal length', ifd: 'exif', tag: 0x920A, type: 5, risk: '' },
+  { k: 'flash', label: 'Flash', ifd: 'exif', tag: 0x9209, type: 3, risk: '' },
+  { k: 'orientation', label: 'Orientation', ifd: 'ifd0', tag: 0x0112, type: 3, risk: '' },
+];
+// Every tag the list above covers, so the rest can be shown as one "other camera data" row.
+export const knownTags = { ifd0: new Set(exifFields.filter(f => f.ifd === 'ifd0').map(f => f.tag)), exif: new Set(exifFields.filter(f => f.ifd === 'exif').map(f => f.tag)) };

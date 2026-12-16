@@ -43,11 +43,12 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/png,image/jpeg,image/webp,.heic,.heif" multiple></label>
-<label>Quality (JPG and WebP) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
-<button id="go">Remove metadata</button>
+<div id="found" class="found" aria-live="polite"></div>
+<label id="qualityRow">Quality (for WebP, which has to be re-saved) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
+<div class="mactions"><button id="go">Remove all metadata</button> <button type="button" id="save" class="msave">Save my changes</button></div>
 </div>
 <ul id="out"></ul>
-<p class="note">Each image is redrawn from its pixels, which drops all metadata. Rotation from the camera is applied first, so photos stay upright. JPG and WebP are re-saved, so keep quality high to avoid visible loss.</p>
+<p class="note">Delete single details with the cross, edit them in their boxes, or add new ones, then press Save my changes. Remove all metadata wipes everything personal. JPG, PNG, and HEIC are saved without touching the picture, so there is no quality loss; the orientation (keeps photos upright) and the color profile (keeps colors right) stay, and neither says anything about you. WebP (and HEIC without camera details) has to be re-saved, which drops everything. Every saved file is read again to check.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
