@@ -51,6 +51,7 @@ Key facts:
 - [Rotate PDF](https://offlinepixels.com/rotate-pdf/): Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.
 - [PDF to images](https://offlinepixels.com/pdf-to-images/): Turn PDF pages into JPG or PNG images at the resolution you choose. Free, runs in your browser, nothing is uploaded.
 - [Organize PDF pages](https://offlinepixels.com/organize-pdf/): Rearrange PDF pages, delete pages, reverse the order, or repeat pages, with a preview of every page. Free, runs in your browser, nothing is uploaded.
+- [Add text to PDF](https://offlinepixels.com/add-text-to-pdf/): Stamp "Exhibit 1", "Exhibit A", Bates numbers, or any text on PDF pages, and drag it where you want. Free, runs in your browser, nothing is uploaded.
 - [Add page numbers to PDF](https://offlinepixels.com/add-page-numbers/): Number PDF pages as "1", "Page 1", or "Page 1 of 10", at the top or bottom. Free, runs in your browser, nothing is uploaded.
 
 ## File tools

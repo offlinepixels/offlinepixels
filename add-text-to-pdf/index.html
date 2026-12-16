@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Add Exhibit Labels or Text to PDF, No Upload | OfflinePixels</title>
+<meta name="description" content="Stamp &quot;Exhibit 1&quot;, &quot;Exhibit A&quot;, Bates numbers, or any text on PDF pages, and drag it where you want. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Add Exhibit Labels or Text to PDF, No Upload | OfflinePixels">
+<meta property="og:description" content="Stamp &quot;Exhibit 1&quot;, &quot;Exhibit A&quot;, Bates numbers, or any text on PDF pages, and drag it where you want. Free, runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/add-text-to-pdf/">
+<meta property="og:url" content="https://offlinepixels.com/add-text-to-pdf/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add text to PDF","description":"Stamp \"Exhibit 1\", \"Exhibit A\", Bates numbers, or any text on PDF pages, and drag it where you want. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Exhibit labels that count up","Numbers, letters, Roman numerals, or zero padded Bates numbers","Drag the label on every page or one page","Own text for a single page","Plain, boxed, or filled labels","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/add-text-to-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I label exhibits 1, 2, 3 or A, B, C?","acceptedAnswer":{"@type":"Answer","text":"Type \"Exhibit {n}\" as the text and pick 1, 2, 3 or A, B, C under Count with. Each ticked page gets the next one. To label only the first page, press First page only."}},{"@type":"Question","name":"Can I move the label on just one page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap the page, choose This page only, then drag the label on the large view or tap where it should go. Choose Every page to move them all at once. Pages moved on their own keep their spot."}},{"@type":"Question","name":"Do labels work on sideways pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Spots are set by the way each page is shown, so labels stay upright where you put them on rotated pages too."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Add text to PDF","item":"https://offlinepixels.com/add-text-to-pdf/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w3">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Add text to PDF</p>
+<h1>Add text to PDF</h1>
+<p class="lead">Stamp &quot;Exhibit 1&quot;, &quot;Exhibit A&quot;, a Bates number, or any words on PDF pages. The count goes up by itself, and you drag the label where you want it, on every page at once or one page at a time.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"> <span id="info"></span></label>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Settings</b><span id="foldnow">Text, count, and look</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Text <input type="text" id="tpl" value="Exhibit {n}" size="28" autocomplete="off" spellcheck="false"> <small>{n} counts up, {total} is the last number, {page} is the page number</small></label>
+<div class="row2">
+<label>Count with
+<select id="count">
+<option value="num">1, 2, 3</option>
+<option value="upper">A, B, C</option>
+<option value="lower">a, b, c</option>
+<option value="roman">I, II, III</option>
+<option value="pad3">001, 002, 003</option>
+<option value="pad6">000001 (Bates)</option>
+</select></label>
+<label>Start at <input type="number" id="start" min="0" value="1"></label>
+</div>
+<div class="row2">
+<label>Position
+<select id="where">
+<option value="bottom-right">Bottom right</option>
+<option value="bottom-center">Bottom center</option>
+<option value="bottom-left">Bottom left</option>
+<option value="top-right">Top right</option>
+<option value="top-center">Top center</option>
+<option value="top-left">Top left</option>
+<option value="center-center">Middle</option>
+</select></label>
+<label>Look
+<select id="box">
+<option value="outline">Boxed, like a sticker</option>
+<option value="solid">Filled with the color</option>
+<option value="none">Text only</option>
+</select></label>
+</div>
+<div class="row2">
+<label>Text size <input type="number" id="size" min="6" max="72" value="14"></label>
+<label>Font
+<select id="font">
+<option value="bold">Bold</option>
+<option value="regular">Regular</option>
+</select></label>
+</div>
+<label>Color <input type="color" id="color" value="#b42318"></label>
+<label>Distance from the edge <input type="number" id="margin" min="0" max="200" value="28"> <small>In points (72 is 1 inch)</small></label>
+<label>Pages <input type="text" id="pages" placeholder="e.g. 1, 4, 9" size="24"> <small>Blank means all, or tick the pages in the preview</small></label>
+</details>
+<div class="sidego"><button id="go">Add text</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a PDF. Its pages show here, with the text where it will go.</p>
+<div id="txtview" hidden>
+<p class="modehelp">Each page shows its text where it will go. Untick pages that should not get it. Tap a page to see it large, then drag the label, or tap where it should go.</p>
+<div class="bulkrow" role="group" aria-label="Pages that get text">
+<button type="button" id="pickall">Every page</button>
+<button type="button" id="firstonly">First page only</button>
+<button type="button" id="resetall">Undo all moves</button>
+</div>
+<ol id="pagegrid" class="pagegrid numgrid txtgrid strip" aria-label="Pages of your PDF"></ol>
+<div id="pageview" class="mergeview txtview" hidden>
+<div class="modechips" id="movemode" role="group" aria-label="What moving the label changes"><span>Moving changes</span> <button type="button" class="modechip" data-mode="all" aria-pressed="true">Every page</button><button type="button" class="modechip" data-mode="one" aria-pressed="false">This page only</button></div>
+<canvas id="bigcanvas" class="big" tabindex="0" aria-label="The page you tapped. Drag the label, tap a spot, or use the arrow keys to move it."></canvas>
+<p id="biginfo"></p>
+<div class="ownrow"><label>Text on this page only <input type="text" id="owntext" size="24" autocomplete="off" spellcheck="false"></label> <button type="button" id="resetone">Undo this page</button></div>
+</div>
+<p id="txtsum" class="mergesum" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w13" href="/add-page-numbers/">Page numbers</a></li>
+<li><a class="w7" href="/organize-pdf/">Organize PDF</a></li>
+<li><a class="w1" href="/merge-pdf/">Merge PDF</a></li>
+</ul>
+</section>
+<section>
+<h2>How to add text or exhibit labels to a PDF</h2>
+<ol class="steps">
+<li>Choose or drop a PDF.</li>
+<li>Type the text, such as &quot;Exhibit {n}&quot;, and pick how it counts, where it goes, and how it looks. Untick pages that should not get it.</li>
+<li>Tap a page and drag its label to move it on every page, or choose This page only to move just that one. You can also give one page its own text.</li>
+<li>Press Add text and download the PDF.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The text is written into the PDF by pdf-lib running in your browser. Court filings, contracts, and evidence stay on your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I label exhibits 1, 2, 3 or A, B, C?</h3>
+<p>Type &quot;Exhibit {n}&quot; as the text and pick 1, 2, 3 or A, B, C under Count with. Each ticked page gets the next one. To label only the first page, press First page only.</p>
+<h3>Can I move the label on just one page?</h3>
+<p>Yes. Tap the page, choose This page only, then drag the label on the large view or tap where it should go. Choose Every page to move them all at once. Pages moved on their own keep their spot.</p>
+<h3>Do labels work on sideways pages?</h3>
+<p>Yes. Spots are set by the way each page is shown, so labels stay upright where you put them on rotated pages too.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initAddTextPdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

@@ -970,3 +970,58 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 /* Page numbers: unticked pages faded, the number each page gets as a chip. */
 .numgrid li.skip canvas{opacity:.4}
 .numgrid .part{background:var(--w,var(--accent));color:#fff}
+/* Add text to PDF: the card's labels slide into place; on the tool, the large view takes drags and pages with their own spot or text are marked. */
+.page .stamp{position:absolute;right:8%;bottom:7%;font:700 6px/1 var(--mono);padding:2px 3px;border:1px solid #b42318;color:#b42318;background:#fff;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+.grid a[href="/add-text-to-pdf/"]:is(:hover,.play) .stamp{animation-name:stampslide}
+.grid a[href="/add-text-to-pdf/"]:is(:hover,.play) .page:nth-child(2) .stamp{animation-delay:calc(var(--off,0s) + .6s)}
+}
+@keyframes stampslide{0%,10%{translate:-30% -300%}35%,100%{translate:0 0}}
+.txtview .big{touch-action:none;cursor:default}
+.txtview .big.canmove{cursor:move}
+.txtview .big:focus-visible{outline:3px solid var(--w,var(--accent));outline-offset:2px}
+.txtview .modechips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.txtview .modechips>span{font-size:13px;color:var(--mute);margin-right:4px}
+.ownrow{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:8px}
+.ownrow label{flex:1 1 200px;margin:0}
+.ownrow input{width:100%}
+.ownrow button{font-size:13px;padding:6px 12px;min-height:0}
+.txtgrid li.mine canvas{outline:3px dashed var(--w,var(--accent));outline-offset:1px}
+/* Side panel layout (Add text to PDF): settings on the left, kept in view with their own scroll; pages and the large view on the right, so the page does not grow with the settings. Phones stack them, and the settings fold away. */
+.sidebox{display:grid;gap:16px}
+.sidebox .side>label:first-child{margin-top:8px}
+.sidebox .side input[type=text],.sidebox .side select{width:100%}
+.sidebox .side small{display:block;font-weight:400;color:var(--mute);margin-top:3px}
+.sidebox .side #go{width:100%;margin-top:10px}
+.sidefold{border-top:1px solid var(--line);margin-top:6px}
+.sidefold summary{cursor:pointer;font-size:14px;font-weight:700;padding:10px 0 2px}
+.sidefold .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.sidefold .row2 label{margin:6px 0}
+.stage{min-width:0}
+.stagehint{display:grid;place-items:center;min-height:220px;margin:8px 0 0;padding:20px;border:2px dashed var(--line);border-radius:10px;color:var(--mute);text-align:center;font-size:14px}
+.txtgrid.strip{display:flex;overflow-x:auto;gap:10px;padding:4px 2px 8px;margin:6px 0;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.txtgrid.strip li{flex:0 0 92px;scroll-snap-align:start}
+@media (min-width:860px){
+.sidebox{grid-template-columns:300px minmax(0,1fr);align-items:start}
+.sidebox .side{position:sticky;top:12px;max-height:calc(100vh - 110px);overflow-y:auto;padding-right:8px;overscroll-behavior:contain}
+.sidebox .sidego{position:sticky;bottom:0;background:var(--wash);padding:4px 0 6px}
+.txtview .big{max-height:calc(100vh - 220px)}
+}
+.sidefold .row2 input[type=number]{width:100%}
+.txtview .modechip{font-size:13px;padding:5px 12px;min-height:0;width:auto}
+/* The settings fold: a full width bar with words, so it is plain that it opens and closes. */
+.sidefold{border-top:0;margin-top:10px}
+.sidefold summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:400}
+.sidefold summary::-webkit-details-marker{display:none}
+.sidefold summary:hover{border-color:var(--w,var(--accent))}
+.sidefold summary:focus-visible{outline:3px solid var(--w,var(--accent));outline-offset:2px}
+.sidefold[open] summary{margin-bottom:4px}
+.foldtitle{display:grid;gap:1px;min-width:0}
+.foldtitle b{font-size:14px}
+.foldtitle span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foldact{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:12px;font-weight:700;color:var(--ink)}
+.foldact::before{content:"Show"}
+.sidefold[open] .foldact::before{content:"Hide"}
+.foldact::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px}
+.sidefold[open] .foldact::after{rotate:225deg;translate:0 2px}
+@media (prefers-reduced-motion:no-preference){.foldact::after{transition:rotate .2s}}
