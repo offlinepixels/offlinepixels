@@ -1,4 +1,6 @@
 // Turns the plain Related tools links into the same picture cards as the home page, copied from the home page itself so they never drift apart. The links stay if anything is missing.
+import { playInView } from './playInView.js';
+
 export async function showRelatedCards() {
   const list = document.querySelector('ul.related');
   if (!list) return;
@@ -21,4 +23,5 @@ export async function showRelatedCards() {
   grid.append(...cards);
   list.replaceWith(grid);
   document.body.append(sprite);
+  playInView(grid);
 }

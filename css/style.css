@@ -5,7 +5,6 @@ header.site,footer.site,.hero,.head,.demo,.tabbar,.launch{color-scheme:dark;--bg
 header.site,footer.site{background:var(--bg)}
 /* A dark band as wide as the window behind a block that sits inside the centered column */
 .hero,.head{border-image:conic-gradient(var(--bg) 0 0) fill 0//0 100vw}
-.hero,.head{border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%230e0e11'/%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") fill 0//0 100vw}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);margin:0}
@@ -543,12 +542,8 @@ dialog.myfiles{width:min(560px,100vw)}
 .allhead{margin:12px 0 4px;font-size:14px;color:var(--mute)}
 .allhead strong{color:var(--ink)}
 
-/* Grain: every surface has a fine paper-like texture instead of a flat fill. Dark specks show on light
-   surfaces, light specks on dark ones, so the same two layers work everywhere. Drawn by the browser from
-   inline SVG noise, no image files. Buttons also get a soft top light so they read as pressable. */
-:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body,header.site,footer.site,.tabbar,.launch,.demo,.box,.private,.related a,dialog.quick,ul#out li,ol#list li,.picks li,.sendbox,.cat h2,.compare figure{background-image:var(--grain)}
-button:not(.tabbar *),.dl,.pick,input[type=file]::file-selector-button{background-image:var(--grain),linear-gradient(rgb(255 255 255/.18),transparent 60%)!important}
+/* Buttons get a soft top light so they read as pressable. */
+button:not(.tabbar *),.dl,.pick,input[type=file]::file-selector-button{background-image:linear-gradient(rgb(255 255 255/.18),transparent 60%)!important}
 .cropinfo{margin:8px 0 4px;font-size:13px;color:var(--mute)}
 .cropinfo:empty{display:none}
 #preview{margin:6px 0 12px}
@@ -596,7 +591,7 @@ main.tool>.relatedtools h2{font-size:18px;margin:0 0 12px}
 .rtlabel{writing-mode:vertical-rl;font-size:13px;letter-spacing:.02em;white-space:nowrap}
 .ratiotab.away{translate:110% 0}
 @media (prefers-reduced-motion:reduce){.ratiotab{transition:none}}
-dialog.drawer{margin:0 0 0 auto;width:min(380px,90vw);max-width:none;height:100dvh;max-height:none;padding:0;border:0;border-left:2px solid var(--line);background-color:var(--bg);background-image:var(--grain);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.drawer{margin:0 0 0 auto;width:min(380px,90vw);max-width:none;height:100dvh;max-height:none;padding:0;border:0;border-left:2px solid var(--line);background-color:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog.drawer[open]{animation:drawin .22s ease-out}
 dialog.drawer::backdrop{background:rgb(14 14 17/.5)}
 @keyframes drawin{from{translate:100% 0}}
@@ -610,3 +605,88 @@ dialog.drawer::backdrop{background:rgb(14 14 17/.5)}
 .xywh label{display:grid;gap:3px;margin:0;font-size:13px}
 .xywh input{width:100%;max-width:none}
 @media (max-width:480px){.xywh{grid-template-columns:1fr 1fr}}
+
+/* Texture: a faint dot grid, like dotted notebook paper. Gray dots on the light page, soft light dots on the dark parts. */
+body{background-image:radial-gradient(rgb(22 22 26/.09) 1px,transparent 1.6px);background-size:22px 22px}
+header.site,footer.site,.tabbar{background-image:radial-gradient(rgb(255 255 255/.07) 1px,transparent 1.6px);background-size:22px 22px}
+.hero,.head{border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='d' width='22' height='22' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='11' cy='11' r='1.1' fill='%23fff' fill-opacity='.07'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%230e0e11'/%3E%3Crect width='100%25' height='100%25' fill='url(%23d)'/%3E%3C/svg%3E") fill 0//0 100vw}
+
+/* Tool cards show what each tool does: the thumbnail moves while the card is hovered or on screen
+   (.play, from playInView.js). Each card gets its own random start (--off) and speed (--dur), so they never move in step. Short loops, and none at all for people who ask for less motion. */
+.demo .b64{bottom:auto}
+@media (prefers-reduced-motion:no-preference){
+.grid a:is(:hover,.play) .demo *{animation-duration:var(--dur,6s);animation-delay:var(--off,0s);animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+/* Any "this becomes that" tag pops in, its arrow nudges */
+.grid a:is(:hover,.play) .tags .to{animation-name:tagpop}
+.grid a:is(:hover,.play) .tags i{animation-name:nudge}
+/* Rotate: the picture turns a quarter at a time */
+.grid a:is(:hover,.play) .pic.sq.turn,.grid a:is(:hover,.play) .page.turn{animation-name:quarter;animation-timing-function:cubic-bezier(.5,0,.3,1.3)}
+/* Resize and DPI: the small copy shrinks out of the big one */
+.grid a:is(:hover,.play) .pic.small{animation-name:shrinkin}
+/* Crop: the box and the kept area move together */
+.grid a:is(:hover,.play) .demo .frame{animation-name:cropbox}
+.grid a:is(:hover,.play) .pic.cut{animation-name:cropcut}
+/* Compress: the picture squeezes */
+.grid a[href="/compress-image/"]:is(:hover,.play) .pic.full{animation-name:squeeze}
+/* Strip metadata: the tags fade away one after another */
+.grid a:is(:hover,.play) .tags .gone{animation-name:fadeaway}
+.grid a:is(:hover,.play) .tags .gone:nth-child(2){animation-delay:calc(var(--off,0s) + .5s)}
+.grid a:is(:hover,.play) .tags .gone:nth-child(3){animation-delay:calc(var(--off,0s) + 1s)}
+/* Base64: the text scrolls */
+.grid a:is(:hover,.play) .b64{animation-name:scrollup;animation-timing-function:linear;animation-duration:10s;animation-direction:alternate}
+/* Favicon: the sizes pop in turn */
+.grid a:is(:hover,.play) .pic.fav{animation-name:popsize}
+.grid a:is(:hover,.play) .f2{animation-delay:calc(var(--off,0s) + .4s)}.grid a:is(:hover,.play) .f3{animation-delay:calc(var(--off,0s) + .8s)}
+/* Watermark: the mark fades in and settles */
+.grid a:is(:hover,.play) .mark{animation-name:markin}
+/* Border: the border grows; Round corners: the corners round off */
+.grid a:is(:hover,.play) .pic.sq.edge{animation-name:bordergrow}
+.grid a:is(:hover,.play) .pic.sq.round{animation-name:roundoff}
+/* Adjust and filters: the edited side sweeps across */
+.grid a:is(:hover,.play) .pic.full.tone{animation-name:sweep}
+.grid a:is(:hover,.play) .pic.full.fx1{animation-name:fxshift}
+.grid a:is(:hover,.play) .pic.full.fx2{animation-name:fxshift2}
+/* Merge PDF: pages slide together; Split: apart; Organize: first and last swap */
+.grid a[href="/merge-pdf/"]:is(:hover,.play) .page:nth-child(1){animation-name:joinr}
+.grid a[href="/merge-pdf/"]:is(:hover,.play) .page:nth-child(2){animation-name:joinl}
+.grid a[href="/split-pdf/"]:is(:hover,.play) .page:nth-child(1){animation-name:partl}
+.grid a[href="/split-pdf/"]:is(:hover,.play) .page:nth-child(3){animation-name:partr}
+.grid a[href="/organize-pdf/"]:is(:hover,.play) .page:nth-child(1){animation-name:swapr}
+.grid a[href="/organize-pdf/"]:is(:hover,.play) .page:nth-child(3){animation-name:swapl}
+.grid a[href="/add-page-numbers/"]:is(:hover,.play) .page{animation-name:pagebob}
+.grid a[href="/add-page-numbers/"]:is(:hover,.play) .page:nth-child(2){animation-delay:calc(var(--off,0s) + .6s)}
+/* Images to PDF, PDF to images, ZIP: the result pops after the arrow */
+.grid a:is(:hover,.play) .demo>i{animation-name:nudge}
+.grid a:is([href="/images-to-pdf/"],[href="/pdf-to-images/"],[href="/extract-zip/"]):is(:hover,.play) .demo>:last-child{animation-name:popsize}
+.grid a[href="/extract-zip/"]:is(:hover,.play) .demo>:nth-last-child(2){animation-name:popsize;animation-delay:calc(var(--off,0s) + .3s)}
+.grid a[href="/create-zip/"]:is(:hover,.play) .pic.sq{animation-name:intobox}
+.grid a[href="/create-zip/"]:is(:hover,.play) .pic.sq:nth-child(2){animation-delay:calc(var(--off,0s) + .4s)}
+.grid a[href="/create-zip/"]:is(:hover,.play) .zipbox{animation-name:popsize;animation-delay:calc(var(--off,0s) + 1.2s)}
+/* Share: the picture flies across */
+.grid a[href="/share-files/"]:is(:hover,.play) .pic.full{animation-name:flyacross}
+}
+@keyframes tagpop{0%,20%{opacity:0;scale:.6}35%{opacity:1;scale:1.12}45%,100%{opacity:1;scale:1}}
+@keyframes nudge{0%,20%,50%,100%{translate:0}30%{translate:4px 0}}
+@keyframes quarter{0%,15%{rotate:0deg}30%,45%{rotate:90deg}60%,75%{rotate:180deg}90%,100%{rotate:270deg}}
+@keyframes shrinkin{0%,10%{scale:2;opacity:.4}45%,85%{scale:1;opacity:1}100%{scale:2;opacity:.4}}
+@keyframes cropbox{0%,15%,100%{inset:10% 38% 16% 8%}45%,65%{inset:22% 8% 10% 40%}}
+@keyframes cropcut{0%,15%,100%{clip-path:inset(10% 38% 16% 8%)}45%,65%{clip-path:inset(22% 8% 10% 40%)}}
+@keyframes squeeze{0%,15%,100%{scale:1}40%,70%{scale:.82}}
+@keyframes fadeaway{0%,20%{opacity:1;translate:0}45%,85%{opacity:0;translate:0 -6px}100%{opacity:1;translate:0}}
+@keyframes scrollup{from{translate:0 0}to{translate:0 -45%}}
+@keyframes popsize{0%,10%{scale:.4;opacity:0}30%{scale:1.1;opacity:1}40%,90%{scale:1;opacity:1}100%{scale:.4;opacity:0}}
+@keyframes markin{0%,10%{opacity:0;scale:1.4}35%,85%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+@keyframes bordergrow{0%,10%,100%{outline-width:0}40%,75%{outline-width:9px}}
+@keyframes roundoff{0%,10%,100%{border-radius:4px}40%,75%{border-radius:50%}}
+@keyframes sweep{0%,100%{clip-path:inset(0 0 0 85%)}50%{clip-path:inset(0 0 0 15%)}}
+@keyframes fxshift{0%,100%{clip-path:inset(0 33.3% 0 33.3%)}50%{clip-path:inset(0 15% 0 10%)}}
+@keyframes fxshift2{0%,100%{clip-path:inset(0 0 0 66.6%)}50%{clip-path:inset(0 0 0 85%)}}
+@keyframes joinr{0%,15%,100%{translate:-14px 0}45%,75%{translate:20px 0}}
+@keyframes joinl{0%,15%,100%{translate:14px 0}45%,75%{translate:-20px 0}}
+@keyframes partl{0%,15%,100%{translate:0}45%,75%{translate:-12px 0}}
+@keyframes partr{0%,15%,100%{translate:0}45%,75%{translate:12px 0}}
+@keyframes swapr{0%,15%,100%{translate:0}45%,75%{translate:200% 0}}
+@keyframes swapl{0%,15%,100%{translate:0}45%,75%{translate:-200% 0}}
+@keyframes pagebob{0%,20%,60%,100%{translate:0}35%{translate:0 -6px}}
+@keyframes intobox{0%,10%{translate:0;opacity:1;scale:1}45%,90%{translate:120% 0;opacity:0;scale:.5}100%{translate:0;opacity:1;scale:1}}
+@keyframes flyacross{0%,10%{translate:0;opacity:1}40%{translate:60% 0;opacity:0}41%{translate:-60% 0;opacity:0}70%,100%{translate:0;opacity:1}}

@@ -1,5 +1,6 @@
 // Wires the home page: the tool search, and the drop box that suggests tools for a picked file and hands the file over.
 import { matchesQuery } from '../lib/matchesQuery.js';
+import { playInView } from '../lib/playInView.js';
 import { fileKind } from '../lib/fileKind.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { stashFiles } from '../lib/stashFiles.js';
@@ -95,3 +96,5 @@ todo.addEventListener('click', async e => {
   await Promise.race([stashFiles(files).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
   location.href = a.href;
 });
+
+playInView();
