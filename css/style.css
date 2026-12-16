@@ -1,7 +1,7 @@
 /* One stylesheet for the whole site. Dark top, light body: the header, the heading area of each page, the thumbnails
    and the footer are near-black, everything else sits on warm paper. One green accent stands for "private". */
 :root{color-scheme:light;--bg:#f5f2ea;--soft:#e9e5da;--ink:#16161a;--mute:#5c5c66;--line:#d5d0c3;--accent:#0b8043;--accent-ink:#fff;--accent-soft:#dcefe0;--on:#0e0e11}
-header.site,footer.site,.hero,.head,.demo,.tabbar,.launch{color-scheme:dark;--bg:#0e0e11;--soft:#18181d;--ink:#f2f2f5;--mute:#a3a3b0;--line:#2c2c35;--accent:#3ddc84;--accent-ink:#06130b;--accent-soft:#12251a;color:var(--ink)}
+header.site,footer.site,.hero,.head,.demo,.tabbar{color-scheme:dark;--bg:#0e0e11;--soft:#18181d;--ink:#f2f2f5;--mute:#a3a3b0;--line:#2c2c35;--accent:#3ddc84;--accent-ink:#06130b;--accent-soft:#12251a;color:var(--ink)}
 header.site,footer.site{background:var(--bg)}
 /* A dark band as wide as the window behind a block that sits inside the centered column */
 .hero,.head{border-image:conic-gradient(var(--bg) 0 0) fill 0//0 100vw}
@@ -129,23 +129,6 @@ code{font-size:13px;word-break:break-all}
 .todo a{display:flex;align-items:center;gap:8px;height:100%;padding:7px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--edge);color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;text-decoration:none}
 .todo a:hover{background:var(--w);border-color:var(--w);color:var(--on)}.todo a:hover .ic{color:var(--on)}
 #again{align-self:start;font-size:13px;padding:5px 12px}
-
-/* Beta: a badge beside the name, and on the home page a scoreboard with the launch clock, a ten day bar, and the beta quest */
-.beta{font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px 3px;border-radius:5px;background:var(--accent);color:var(--accent-ink)}
-.launch{display:grid;gap:20px 36px;margin:24px 0 0;padding:20px 22px;border-radius:14px;background:var(--bg)}
-@media (min-width:860px){.launch{grid-template-columns:auto 1fr 1.1fr;align-items:start}}
-.ltag{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.clock{margin:0;font:800 clamp(28px,7vw,36px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
-.clock i{font-style:normal;font-size:.5em;color:var(--accent);margin-left:1px}
-.days,.pips{display:flex;gap:5px;list-style:none;margin:0;padding:0}
-.days li{flex:1;height:36px;border-radius:5px;background:var(--line)}
-.days .on{background:var(--accent)}
-.days .now{background:var(--accent-soft);border:2px solid var(--accent)}
-.pips{gap:8px}
-.pips li{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);font:700 13px var(--mono);color:var(--mute)}
-.pips .on{border:0;background:var(--w,var(--accent));color:var(--on)}
-.qnote{margin:10px 0 0;font-size:13px;color:var(--mute)}
-.qnote.won{color:var(--accent);font-weight:700}
 
 .tally{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 0;padding:14px 0;border-bottom:1px solid var(--line);font:13px var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
 .tally b{color:var(--accent);font-size:15px}
@@ -1058,9 +1041,9 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .ziplist.zgrid .finfo small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ziplist.zgrid li>button:last-child{align-self:center}
 .zipbig{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.zipbig .bighead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-.zipbig .bighead span{flex:1;min-width:0}
-.zipbig .bighead button{font-size:12px;padding:4px 10px;min-height:0;flex:none}
+.zipbig .bighead,.cmpview .bighead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.zipbig .bighead span,.cmpview .bighead span{flex:1;min-width:0}
+.zipbig .bighead button,.cmpview .bighead button{font-size:12px;padding:4px 10px;min-height:0;flex:none}
 .zipbig .zoombox{margin:0 auto}
 .zipbig .big{display:block;max-width:100%;max-height:480px;margin:0 auto}
 .bigtext{max-height:320px;overflow:auto;margin:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:6px;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -1125,3 +1108,17 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .sharemode[hidden]{display:none}
 .sharelist:empty{display:none}
 .linkbtn{border:0;background:none;padding:0;min-height:0;color:var(--accent);text-decoration:underline;font-size:13px;cursor:pointer}
+/* Compress image: a before and after compare, the line moved with a slider, zoomable. */
+.cmpview{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.cmpbox{--cut:50%}
+.cmpview .zoombox{width:100%}
+.cmpstage{position:relative;width:100%;background:repeating-conic-gradient(#e9ece9 0 25%,#fff 0 50%) 0 0/12px 12px}
+.cmpstage canvas,.cmpstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmpstage img{clip-path:inset(0 0 0 var(--cut))}
+.cmpstage::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;outline:1px solid rgba(0,0,0,.35);pointer-events:none}
+.cmplabels{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--mute)}
+.cmpslide{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:13px;font-weight:400}
+.cmpslide input{flex:1}
+.cmpbtn{font-size:12px;padding:4px 10px;min-height:0}
+.rnote{font-size:12px;color:var(--mute)}
+.rnote.warn{color:#9a3412}

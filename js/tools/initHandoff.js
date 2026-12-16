@@ -6,7 +6,6 @@ import { addExampleButton } from '../lib/addExampleButton.js';
 import { showRelatedCards } from '../lib/showRelatedCards.js';
 import { addTabBar } from '../lib/addTabBar.js';
 import { showVersion } from '../lib/showVersion.js';
-import { countToolUse } from '../lib/countToolUse.js';
 import { keepForTab } from '../lib/keepForTab.js';
 import { takeKept } from '../lib/takeKept.js';
 import { recordResults } from '../lib/recordResults.js';
@@ -21,7 +20,8 @@ const input = document.querySelector('input[type=file]');
 addTabBar();
 showRelatedCards();
 showVersion();
-countToolUse();
+// The beta quest is over; clear its old progress from visitors' browsers.
+try { localStorage.removeItem('quest'); } catch { /* storage is off */ }
 syncQuality();
 addLocks();
 keepFields();

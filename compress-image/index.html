@@ -30,7 +30,7 @@
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
 <nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
 </div></header>
 <main class="wrap tool w1">
@@ -43,17 +43,39 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<label>Format
+<div class="opts">
+<label>Save as
 <select id="format">
-<option value="image/jpeg">JPG (best for photos)</option>
-<option value="image/webp">WebP (smaller, keeps transparency)</option>
+<option value="image/jpeg">JPG (works everywhere)</option>
+<option value="image/webp">WebP (smaller, keeps see-through parts)</option>
+<option value="image/avif">AVIF (smallest, slower)</option>
 </select></label>
-<label>Quality <input type="range" id="quality" min="1" max="100" value="75"> <span id="qv">75</span></label>
+<p id="avifnote" class="note" hidden>AVIF makes the smallest files, but packing them takes a few seconds per picture. Older phones and programs may not open AVIF.</p>
+<label>How to compress
+<select id="mode">
+<option value="quality">By quality</option>
+<option value="target">Aim for a file size (for upload limits)</option>
+</select></label>
+<label id="qualityRow">Quality <input type="range" id="quality" min="1" max="100" value="75"> <output id="qv">75</output></label>
+<div id="targetRow" hidden>
+<label>Each file at most <input type="number" id="target" min="1" value="200" size="6"> <select id="unit" aria-label="Unit"><option value="1024" selected>KB</option><option value="1048576">MB</option></select></label>
+<label class="inline"><input type="checkbox" id="shrink" checked> If needed, also make it smaller in pixels</label>
+</div>
 <label>Max width (optional) <input type="number" id="maxW" min="1" placeholder="pixels" size="6"></label>
+</div>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="cmpview" class="mergeview cmpview" hidden>
+<div class="bighead"><span id="cmpname"></span><button type="button" id="cmpclose">Close compare</button></div>
+<div id="cmpbox" class="cmpbox"><div id="cmpstage" class="cmpstage"><canvas id="cmpbefore" aria-label="Original"></canvas><img id="cmpafter" alt="Compressed"></div></div>
+<div class="cmplabels"><span id="cmpleft"></span><span id="cmpright"></span></div>
+<label class="cmpslide">Move the line <input type="range" id="cmpline" min="0" max="100" value="50"></label>
+</div>
+<p id="csum" class="mergesum" aria-live="polite"></p>
 <button id="go">Compress</button>
 </div>
 <ul id="out"></ul>
-<p class="note">Lower quality means a smaller file. 60 to 80 is a good range for photos. Shrinking the width saves the most.</p>
+<p class="note">Lower quality means a smaller file. 60 to 80 is a good range for photos. Shrinking the width saves the most. Location and camera details are removed. If a picture cannot get smaller, you get the original back.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>

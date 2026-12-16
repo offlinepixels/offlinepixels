@@ -6,15 +6,11 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { stashFiles } from '../lib/stashFiles.js';
 import { addTabBar } from '../lib/addTabBar.js';
 import { showVersion } from '../lib/showVersion.js';
-import { startLaunchCountdown } from '../lib/startLaunchCountdown.js';
-import { showBetaQuest } from '../lib/showBetaQuest.js';
 
 addTabBar();
 showVersion();
-startLaunchCountdown(document.getElementById('clock'), document.getElementById('day'), document.getElementById('days'));
-showBetaQuest(document.getElementById('pips'), document.getElementById('quest'));
-// Coming back to the home page with the back button shows the quest as it is now.
-addEventListener('pageshow', () => showBetaQuest(document.getElementById('pips'), document.getElementById('quest')));
+// The beta quest is over; clear its old progress from visitors' browsers.
+try { localStorage.removeItem('quest'); } catch { /* storage is off */ }
 
 const $ = id => document.getElementById(id);
 const q = $('q'), none = $('none'), drop = $('drop'), pick = $('pick'), todo = $('todo');
