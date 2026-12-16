@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>Images to PDF: Convert JPG or PNG, No Upload | OfflinePixels</title>
-<meta name="description" content="Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.">
+<meta name="description" content="Turn each photo or scan (JPG, PNG, WebP) into its own PDF, in a batch, each with its own name. Free, runs in your browser, nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="Images to PDF: Convert JPG or PNG, No Upload | OfflinePixels">
-<meta property="og:description" content="Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:description" content="Turn each photo or scan (JPG, PNG, WebP) into its own PDF, in a batch, each with its own name. Free, runs in your browser, nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/images-to-pdf/">
 <meta property="og:url" content="https://offlinepixels.com/images-to-pdf/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Images to PDF","description":"Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One image per page","Reorder pages","Page count and size of each file","Size of the new PDF before you save","Preview of every page with zoom","Optional JPG pictures for a smaller file, compared side by side","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/images-to-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which image types work?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP, and any other image your browser can display."}},{"@type":"Question","name":"How do I set the page order?","acceptedAnswer":{"@type":"Answer","text":"Use the Up and Down buttons next to each file, or Sort by name to order them by file name."}},{"@type":"Question","name":"What page size is used?","acceptedAnswer":{"@type":"Answer","text":"A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Images to PDF","item":"https://offlinepixels.com/images-to-pdf/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Images to PDF","description":"Turn each photo or scan (JPG, PNG, WebP) into its own PDF, in a batch, each with its own name. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One PDF per image, in a batch","Rename each PDF before you download","Page count and size of each file","Preview of every page with zoom","Optional JPG pictures for smaller files, compared side by side","A4, US Letter, or image size pages","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/images-to-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which image types work?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP, and any other image your browser can display."}},{"@type":"Question","name":"Can I combine the images into one PDF?","acceptedAnswer":{"@type":"Answer","text":"Not here. This tool makes a separate PDF for each image. To put several images into one PDF, use Merge PDF, which takes images and PDFs together."}},{"@type":"Question","name":"What page size is used?","acceptedAnswer":{"@type":"Answer","text":"A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Images to PDF","item":"https://offlinepixels.com/images-to-pdf/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -37,7 +37,7 @@
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Images to PDF</p>
 <h1>Images to PDF</h1>
-<p class="lead">Turn photos and scans into one PDF, one image per page, in the order you choose.</p>
+<p class="lead">Turn each photo or scan into its own PDF. Add as many as you like, rename each one, and download them one by one or as a ZIP. To combine images into one PDF, use <a href="/merge-pdf/">Merge PDF</a>.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
@@ -67,10 +67,11 @@
 </select></label>
 </div>
 <p id="shrinkWarn" hidden></p>
-<label>Name of the new PDF <span class="pdfname"><input type="text" id="pdfname" maxlength="120" autocomplete="off" spellcheck="false" placeholder="combined"><span>.pdf</span></span></label>
-<button id="go" disabled>Make PDF</button>
+<input type="hidden" id="outmode" value="each">
+<p class="note">Each image becomes its own PDF. This tool does not combine them: to put several images into one PDF, use <a href="/merge-pdf/">Merge PDF</a>.</p>
+<button id="go" disabled>Make PDFs</button>
 </div>
-<p id="out"></p>
+<ul id="out"></ul>
 <p class="note">Each image becomes one page, turned to landscape when the image is wide. With A4 or Letter, images are centered with a half inch margin.</p>
 <!-- /tool -->
 <section class="relatedtools">
@@ -85,10 +86,9 @@
 <h2>How to convert images to PDF</h2>
 <ol class="steps">
 <li>Add your images. You can add more at any time.</li>
-<li>Set the order with Up, Down, or Sort by name, and pick a page size.</li>
-<li>Check the pages and the size of the new PDF in the preview. Tap a page to see it large, and zoom in to read it.</li>
-<li>For a smaller file, pick Pictures as JPG under Make the PDF smaller. Both versions show side by side with their sizes.</li>
-<li>Type a name for the new PDF if you like, then press Make PDF and download it.</li>
+<li>Pick a page size. The preview shows every page, and the summary shows how big the PDFs will be.</li>
+<li>For smaller files, pick Pictures as JPG under Make the PDF smaller.</li>
+<li>Press Make PDFs. Each image gets its own PDF: rename any of them, then download them one by one or all as a ZIP.</li>
 </ol>
 </section>
 <section>
@@ -99,8 +99,8 @@
 <h2>Questions</h2>
 <h3>Which image types work?</h3>
 <p>JPG, PNG, WebP, and any other image your browser can display.</p>
-<h3>How do I set the page order?</h3>
-<p>Use the Up and Down buttons next to each file, or Sort by name to order them by file name.</p>
+<h3>Can I combine the images into one PDF?</h3>
+<p>Not here. This tool makes a separate PDF for each image. To put several images into one PDF, use Merge PDF, which takes images and PDFs together.</p>
 <h3>What page size is used?</h3>
 <p>A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page.</p>
 </section>
