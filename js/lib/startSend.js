@@ -9,6 +9,7 @@ import { waitForOpen } from './waitForOpen.js';
 import { sendFiles } from './sendFiles.js';
 import { formatBytes } from './formatBytes.js';
 import { cameraAllowed } from './cameraAllowed.js';
+import { rateText } from './rateText.js';
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 let current = null;
@@ -64,7 +65,8 @@ export function startSend(box, getFiles, { onClose } = {}) {
     const bar = el('progress', { max: 1, value: 0 });
     body.replaceChildren(bar);
     const ack = new Promise(r => ch.addEventListener('message', r, { once: true }));
-    await sendFiles(ch, files, (s, t) => { bar.value = t ? s / t : 1; status.textContent = `Sending ${formatBytes(s)} of ${formatBytes(t)}...`; });
+    const speed = rateText();
+    await sendFiles(ch, files, (s, t, name, i, n) => { bar.value = t ? s / t : 1; status.textContent = `Sending ${n > 1 ? `${name} (${i} of ${n})` : name}: ${formatBytes(s)} of ${formatBytes(t)}. ${speed(s, t)}`; });
     await Promise.race([ack, new Promise(r => setTimeout(r, 60000))]);
     const again = el('button', { type: 'button', textContent: 'Send to another device' });
     again.onclick = () => startSend(box, getFiles, { onClose });

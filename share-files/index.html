@@ -42,24 +42,24 @@
 <p class="private"><strong>No upload, no server.</strong> The two browsers talk to each other directly. Your files never pass through anyone else.</p>
 </div>
 <!-- tool -->
+<div class="sharemode" id="sharemode" role="group" aria-label="What this device does"><button type="button" data-mode="send" aria-pressed="true">Send from this device</button><button type="button" data-mode="get" aria-pressed="false">Receive on this device</button></div>
 <div class="box" id="sendpart">
-<h2 class="boxh">Send from this device</h2>
-<label>Files (choose or drop here) <input type="file" id="files" accept="*/*" multiple></label>
-<ul id="picks" class="sharepicks"></ul>
-<label>Or a note, link, or text <textarea id="note" rows="3" placeholder="Paste a link or type a message"></textarea></label>
+<label>Files (choose or drop here, pick again to add more) <input type="file" id="files" accept="*/*" multiple></label>
+<ol id="picks" class="ziplist sharelist"></ol>
+<p class="picksum"><span id="picksum"></span> <button type="button" id="clearpicks" class="linkbtn" hidden>Remove all</button></p>
+<label>Add a note, link, or text (optional) <textarea id="note" rows="3" placeholder="Paste a link or type a message"></textarea></label>
 <button id="go">Send</button>
 <p id="sendstatus" class="note"></p>
 <div id="sendbox" class="sendbox" hidden></div>
 </div>
-<div class="box" id="getpart">
-<h2 class="boxh">Receive on this device</h2>
+<div class="box" id="getpart" hidden>
 <div id="start">
 <p>Scan the code the other device shows, or open its link on this device.</p>
 <button id="scan" type="button">Scan the code with this device</button>
 </div>
 <div class="cam" id="cam" hidden></div>
 <div id="reply" hidden>
-<p><strong>Now scan this code with the other device</strong> (press "Scan the code on the other device" there).</p>
+<p><strong>Now scan this code with the other device</strong> (press "Scan its code" there).</p>
 <div class="qr" id="qr"></div>
 <label>Or copy the code and paste it there (or send it back to the person who sent you the link) <input type="text" id="code" readonly></label>
 <button id="copy" type="button">Copy code</button>
@@ -81,9 +81,9 @@
 <section>
 <h2>How to share files between devices</h2>
 <ol class="steps">
-<li>Open this page on the device that has the files. Choose the files or type a note, then press Send.</li>
+<li>Open this page on the device that has the files. Choose the files (pick again to add more) or type a note, then press Send.</li>
 <li>Point the other device's camera at the code and open the link, or send the link to a friend. It shows a code back.</li>
-<li>Press "Scan the code on the other device" and hold that device up to the camera. The files arrive, ready to download.</li>
+<li>Press "Scan its code" and hold that device up to the camera. The files arrive one by one, with the speed and time left, ready to download.</li>
 </ol>
 </section>
 <section>
