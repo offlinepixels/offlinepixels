@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Images to PDF","description":"Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One image per page","Reorder pages","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/images-to-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which image types work?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP, and any other image your browser can display."}},{"@type":"Question","name":"How do I set the page order?","acceptedAnswer":{"@type":"Answer","text":"Use the Up and Down buttons next to each file, or Sort by name to order them by file name."}},{"@type":"Question","name":"What page size is used?","acceptedAnswer":{"@type":"Answer","text":"A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Images to PDF","item":"https://offlinepixels.com/images-to-pdf/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Images to PDF","description":"Turn photos and scans (JPG, PNG, WebP) into one PDF, one image per page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["One image per page","Reorder pages","Page count and size of each file","Size of the new PDF before you save","Preview of every page with zoom","Optional JPG pictures for a smaller file, compared side by side","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/images-to-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which image types work?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP, and any other image your browser can display."}},{"@type":"Question","name":"How do I set the page order?","acceptedAnswer":{"@type":"Answer","text":"Use the Up and Down buttons next to each file, or Sort by name to order them by file name."}},{"@type":"Question","name":"What page size is used?","acceptedAnswer":{"@type":"Answer","text":"A4 by default. You can switch to US Letter or make each page the same size as its image. Wide images get a landscape page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Images to PDF","item":"https://offlinepixels.com/images-to-pdf/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -51,6 +51,23 @@
 <option value="letter">US Letter</option>
 <option value="fit">Same as image</option>
 </select></label>
+<label>Make the PDF smaller
+<select id="shrink">
+<option value="keep">Keep as is</option>
+<option value="pics">Pictures as JPG (smaller, shrunk to the page)</option>
+</select></label>
+<div id="shrinkOpts" hidden>
+<label>JPG quality <input type="range" id="jq" min="30" max="95" value="75"> <output>75</output></label>
+<label>Sharpness
+<select id="dpi">
+<option value="100">100 DPI (screens, smallest)</option>
+<option value="150" selected>150 DPI (good for reading)</option>
+<option value="200">200 DPI (small print stays crisp)</option>
+<option value="300">300 DPI (printing)</option>
+</select></label>
+</div>
+<p id="shrinkWarn" hidden></p>
+<label>Name of the new PDF <span class="pdfname"><input type="text" id="pdfname" maxlength="120" autocomplete="off" spellcheck="false" placeholder="combined"><span>.pdf</span></span></label>
 <button id="go" disabled>Make PDF</button>
 </div>
 <p id="out"></p>
@@ -69,7 +86,9 @@
 <ol class="steps">
 <li>Add your images. You can add more at any time.</li>
 <li>Set the order with Up, Down, or Sort by name, and pick a page size.</li>
-<li>Press Make PDF and download combined.pdf.</li>
+<li>Check the pages and the size of the new PDF in the preview. Tap a page to see it large, and zoom in to read it.</li>
+<li>For a smaller file, pick Pictures as JPG under Make the PDF smaller. Both versions show side by side with their sizes.</li>
+<li>Type a name for the new PDF if you like, then press Make PDF and download it.</li>
 </ol>
 </section>
 <section>

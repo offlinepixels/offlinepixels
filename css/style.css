@@ -858,3 +858,38 @@ dialog.ask{text-align:left}
 .svgshow button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #svgview .tracing{position:absolute;left:10px;top:52px;display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
 #colorsRow .hint{display:block;font-weight:400;flex-basis:100%;font-size:13px;color:var(--mute);margin-top:2px}
+/* Merge PDF: each file's name with its kind, pages, and size below, and a totals line under the list. */
+ol#list li{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+ol#list{counter-reset:fl}
+ol#list li{counter-increment:fl}
+ol#list li::before{content:counter(fl) ".";min-width:1.4em;font-weight:700;color:var(--mute)}
+#list .finfo{display:grid;flex:1;min-width:140px}
+#list .finfo small{color:var(--mute);font-size:13px}
+#list .mini{margin-right:4px}
+.mergesum{font-size:14px;margin:4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+/* Merge PDF preview: the selected page large (zoomable), then a strip of every page with its number and source file. */
+.mergeview{margin:4px 0 14px}
+.mergeview .big{display:block;max-width:100%;max-height:520px;margin:0 auto;background:#fff;outline:1px solid var(--line);border-radius:4px}
+.mergeview .zoombox{width:100%;background:var(--soft);border-radius:8px}
+.mergeview>p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.pagestrip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;margin:0;list-style:none;scrollbar-width:thin}
+.pagestrip li{flex:none;width:76px;text-align:center;font-size:11px;color:var(--mute);cursor:pointer}
+.pagestrip canvas,.pagestrip .ph{display:block;width:76px;height:96px;object-fit:contain;background:#fff;outline:1px solid var(--line);border-radius:3px;margin-bottom:3px}
+.pagestrip li.on canvas,.pagestrip li.on .ph{outline:2px solid var(--w,var(--accent))}
+.pagestrip li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .fbtns{display:flex;gap:6px;margin-left:auto}
+/* Name box for the new PDF, with the .pdf ending shown after it. */
+.pdfname{display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:400}
+.pdfname input{flex:1;min-width:0}
+.pdfname span{color:var(--mute)}
+/* Merge PDF compare: as is and as JPG side by side, zoomed together. */
+.pagepair{display:grid;gap:8px;padding:8px}
+.pagepair.two{grid-template-columns:1fr 1fr}
+.pagepair figure{margin:0;min-width:0}
+.pagepair figure[hidden]{display:none}
+.pagepair figcaption{font-size:12px;font-weight:700;text-align:center;color:var(--mute);margin-bottom:4px}
+.pagepair:not(.two) figcaption{display:none}
+.mergeview .pagepair .big{max-height:none;width:100%;height:auto}
+.mergeview .zoombox:has(.pagepair:not(.two)) .big{max-height:520px;width:auto}
+.warnnote{font-size:13px;font-weight:400;line-height:1.45;margin:6px 0 12px;padding:10px 12px;border-radius:6px;background:#fff4e0;border:1px solid #f0c46b;color:#5a3d00}
+.mergehint{flex-basis:100%;font-size:13px;color:#8a4b00}

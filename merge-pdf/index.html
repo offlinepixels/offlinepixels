@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Merge PDF and images","description":"Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Merge PDFs and images together","Reorder before merging","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/merge-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I mix PDFs and images?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each image becomes one page. You can choose A4, US Letter, or the size of the image itself for those pages."}},{"@type":"Question","name":"Is there a limit on files or size?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Because the work happens on your device, very large files depend on how much memory your device has."}},{"@type":"Question","name":"Can I merge a password protected PDF?","acceptedAnswer":{"@type":"Answer","text":"No. Locked PDFs must be unlocked first. Remove the password in a PDF reader, then merge."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Merge PDF and images","item":"https://offlinepixels.com/merge-pdf/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Merge PDF and images","description":"Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Merge PDFs and images together","Reorder before merging","Page count and size of each file","Size of the new PDF before you save","Preview of every page with zoom","Optional JPG pages for a smaller file, compared side by side","A4, US Letter, or image size pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/merge-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I mix PDFs and images?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each image becomes one page. You can choose A4, US Letter, or the size of the image itself for those pages."}},{"@type":"Question","name":"Is there a limit on files or size?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Because the work happens on your device, very large files depend on how much memory your device has."}},{"@type":"Question","name":"Can I merge a password protected PDF?","acceptedAnswer":{"@type":"Answer","text":"No. Locked PDFs must be unlocked first. Remove the password in a PDF reader, then merge."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Merge PDF and images","item":"https://offlinepixels.com/merge-pdf/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -51,6 +51,24 @@
 <option value="letter">US Letter</option>
 <option value="fit">Same as image</option>
 </select></label>
+<label>Make the PDF smaller
+<select id="shrink">
+<option value="keep">Keep as is</option>
+<option value="pics">Pictures as JPG (text in PDFs stays copyable)</option>
+<option value="pages">Every page as JPG (smallest, text becomes a picture)</option>
+</select></label>
+<div id="shrinkOpts" hidden>
+<label>JPG quality <input type="range" id="jq" min="30" max="95" value="75"> <output>75</output></label>
+<label>Sharpness
+<select id="dpi">
+<option value="100">100 DPI (screens, smallest)</option>
+<option value="150" selected>150 DPI (good for reading)</option>
+<option value="200">200 DPI (small print stays crisp)</option>
+<option value="300">300 DPI (printing)</option>
+</select></label>
+</div>
+<p id="shrinkWarn" class="warnnote" hidden><strong>Every page becomes a picture.</strong> Text in your PDFs can no longer be selected, copied, or searched, links stop working, and screen readers cannot read it. The preview shows both versions side by side so you can compare. Keep your original files if you need the text.</p>
+<label>Name of the new PDF <span class="pdfname"><input type="text" id="pdfname" maxlength="120" autocomplete="off" spellcheck="false" placeholder="combined"><span>.pdf</span></span></label>
 <button id="go" disabled>Make PDF</button>
 </div>
 <p id="out"></p>
@@ -70,7 +88,9 @@
 <ol class="steps">
 <li>Add PDFs and images. You can add more at any time.</li>
 <li>Use Up, Down, or Sort by name to set the order.</li>
-<li>Press Make PDF and download combined.pdf.</li>
+<li>Check the pages and the size of the new PDF in the preview. Tap a page to see it large, and zoom in to read it.</li>
+<li>For a smaller file, pick a JPG option under Make the PDF smaller. Both versions show side by side with their sizes, so you can compare before you save.</li>
+<li>Type a name for the new PDF if you like, then press Make PDF and download it.</li>
 </ol>
 </section>
 <section>
