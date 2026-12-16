@@ -44,6 +44,13 @@
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/png,image/jpeg,image/webp,.heic,.heif" multiple></label>
 <div id="found" class="found" aria-live="polite"></div>
+<div id="bulk" class="bulk" hidden>
+<p class="bulkhead"><strong>Change the ticked images at once</strong></p>
+<div class="bulkrow"><select id="bulkfield" aria-label="Detail to change"></select><input id="bulkvalue" aria-label="New value"><button type="button" id="bulkset">Set for all</button><button type="button" id="bulkdel" class="danger">Delete from all</button></div>
+<div class="bulkrow"><span>Move every date</span><select id="shiftdir" aria-label="Direction"><option value="forward">forward</option><option value="back">back</option></select>
+<label>by <input type="number" id="shiftdays" min="0" placeholder="0" inputmode="numeric"> days</label><label><input type="number" id="shifthours" min="0" placeholder="0" inputmode="numeric"> hours</label><label><input type="number" id="shiftmins" min="0" placeholder="0" inputmode="numeric"> minutes</label><button type="button" id="bulkshift">Move dates</button></div>
+<p id="bulknote" class="bulknote" aria-live="polite"></p>
+</div>
 <label id="qualityRow">Quality (for WebP, which has to be re-saved) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
 <div class="mactions"><button id="go">Remove all metadata</button> <button type="button" id="save" class="msave">Save my changes</button></div>
 </div>

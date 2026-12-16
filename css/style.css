@@ -724,3 +724,14 @@ header.site,footer.site,.tabbar{background-image:radial-gradient(rgb(255 255 255
 .mactions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .msave{margin-top:10px;padding:11px 22px}
 @media (max-width:480px){.metafile dl{grid-template-columns:1fr 32px}.metafile dt{grid-column:1/-1;margin-top:6px}}
+/* Remove metadata: changes to all ticked images at once */
+.bulk{margin:4px 0 12px;padding:12px 14px;border:1.5px dashed var(--edge,var(--line));border-radius:10px;background:var(--bg)}
+.bulkhead{margin:0 0 8px;font-size:14px}
+.bulkrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bulkrow label{display:inline-flex;align-items:center;gap:5px;margin:0;font-weight:400}
+.bulkrow input[type=number]{width:64px}
+.bulkrow #bulkvalue{flex:1 1 180px;min-width:0;max-width:none}
+.bulkrow button{font-size:13px;padding:5px 12px}
+.bulknote{margin:6px 0 0;font-size:13px;color:var(--accent);font-weight:600}
+.bulknote:empty{display:none}
+.mtick{display:inline-flex;margin:0}

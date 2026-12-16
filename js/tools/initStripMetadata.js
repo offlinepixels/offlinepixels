@@ -69,7 +69,8 @@ async function showFound() {
     for (const s of specs) { const row = Object.assign(makeRow(st, s), { f: s.f, other: s.other, block: s.block }); st.rows.push(row); dl.append(...row.nodes); }
     const count = specs.filter(s => !s.info && personal(s)).length, where = specs.some(s => s.f?.k === 'location');
     const risky = specs.filter(s => s.risk === 'high').length;
-    const sum = el('summary', {}, el('b', { textContent: file.name }), ' ',
+    st.tick = el('input', { type: 'checkbox', checked: true, title: 'Include in changes to all ticked images' });
+    const sum = el('summary', {}, ...(files.length > 1 ? [el('label', { className: 'mtick' }, st.tick)] : []), el('b', { textContent: file.name }), ' ',
       count ? el('span', { className: 'mcount' }, `${count} hidden detail${count > 1 ? 's' : ''}`) : el('span', { className: 'clean' }, 'No hidden details found'),
       ...(where ? [' ', el('span', { className: 'chip high' }, 'includes location')] : risky ? [' ', el('span', { className: 'chip high' }, `${risky} personal`)] : []));
     const panel = el('details', { className: 'metafile', open: i < 3 }, sum, dl);
@@ -78,10 +79,15 @@ async function showFound() {
       const pick = el('select', { className: 'madd' }, el('option', { value: '', textContent: '+ Add a detail' }));
       const refresh = () => { pick.replaceChildren(pick.firstChild, ...exifFields.filter(f => f.add && !st.rows.some(r => r.f === f)).map(f => el('option', { value: f.k, textContent: f.label }))); };
       refresh();
+      // Finds this image's row for a detail, adding an empty one if the image does not have it yet.
+      st.rowFor = f => {
+        let row = st.rows.find(r => r.f === f);
+        if (!row) { row = Object.assign(makeRow(st, { label: f.label, risk: f.risk, edit: '', kind: f.edit }), { f, added: true }); st.rows.push(row); dl.append(...row.nodes); refresh(); }
+        return row;
+      };
       pick.onchange = () => {
         const f = exifFields.find(x => x.k === pick.value); pick.value = ''; if (!f) return;
-        const row = Object.assign(makeRow(st, { label: f.label, risk: f.risk, edit: '', kind: f.edit }), { f, added: true });
-        st.rows.push(row); dl.append(...row.nodes); row.input.focus(); refresh();
+        st.rowFor(f).input.focus();
       };
       const wipe = el('button', { type: 'button', className: 'danger mwipe', textContent: 'Delete all in this image' });
       wipe.onclick = () => { for (const r of st.rows) if (!r.added) r.toggle(true); };
@@ -90,7 +96,42 @@ async function showFound() {
     box.append(panel);
   }
   $('qualityRow').hidden = states.length > 0 && states.every(s => s.meta);
+  $('bulk').hidden = states.filter(s => s.meta).length < 2;
 }
+
+// Changes to all ticked images at once: set or delete one detail everywhere, or move every date by the same amount.
+const ticked = () => states.filter(s => s.meta && s.tick.checked);
+const bulkField = () => exifFields.find(f => f.k === $('bulkfield').value);
+$('bulkfield').append(...exifFields.filter(f => f.edit).map(f => el('option', { value: f.k, textContent: f.label })));
+const bulkKind = () => { const f = bulkField(); $('bulkvalue').type = INPUT[f.edit]; $('bulkvalue').step = f.edit === 'date' ? 1 : ''; $('bulkvalue').placeholder = f.edit === 'gps' ? 'latitude, longitude' : ''; $('bulkvalue').value = ''; };
+$('bulkfield').addEventListener('change', bulkKind); bulkKind();
+const bulkSay = text => { $('bulknote').textContent = text; };
+$('bulkset').onclick = () => {
+  const f = bulkField(), v = $('bulkvalue').value.trim(), list = ticked();
+  if (!v) { bulkSay(`Type the ${f.label.toLowerCase()} first.`); return; }
+  for (const st of list) { const row = st.rowFor(f); row.toggle(false); row.input.value = v; }
+  bulkSay(`${f.label} set on ${list.length} image${list.length === 1 ? '' : 's'}. Press Save my changes to keep it.`);
+};
+$('bulkdel').onclick = () => {
+  const f = bulkField(), list = ticked();
+  let n = 0;
+  for (const st of list) { const row = st.rows.find(r => r.f === f); if (row && !row.added) { row.toggle(true); n++; } }
+  bulkSay(n ? `${f.label} marked for deletion in ${n} image${n === 1 ? '' : 's'}. Press Save my changes to keep it.` : `None of the ticked images has a ${f.label.toLowerCase()}.`);
+};
+// Dates are moved as plain clock times, so the photos keep their order and the gaps between them.
+$('bulkshift').onclick = () => {
+  const mins = (+$('shiftdays').value || 0) * 1440 + (+$('shifthours').value || 0) * 60 + (+$('shiftmins').value || 0), sign = $('shiftdir').value === 'back' ? -1 : 1;
+  if (!mins) { bulkSay('Type how many days, hours, or minutes to move the dates.'); return; }
+  let n = 0;
+  for (const st of ticked()) for (const r of st.rows) {
+    if (r.f?.edit !== 'date' || r.deleted || !r.input.value) continue;
+    const t = new Date(r.input.value.length === 16 ? `${r.input.value}:00Z` : `${r.input.value}Z`);
+    if (isNaN(t)) continue;
+    r.input.value = new Date(t.getTime() + sign * mins * 60000).toISOString().slice(0, 19);
+    n++;
+  }
+  bulkSay(n ? `${n} date${n === 1 ? '' : 's'} moved. Press Save my changes to keep them.` : 'The ticked images have no dates to move.');
+};
 $('files').addEventListener('change', showFound);
 
 // Applies one image's deletions and edits to a copy of its details, then writes the file.
@@ -125,7 +166,8 @@ async function run(mode) {
       // Read the saved file again, so the result is checked rather than promised.
       const left = (await readMetadata(blob).catch(() => [])).filter(personal).length;
       const said = mode === 'save' ? `changes saved, ${left} detail${left === 1 ? '' : 's'} kept` : left ? `${left} hidden detail${left > 1 ? 's' : ''} left` : 'everything personal removed, checked';
-      const name = file.name.replace(/(\.[^.]+)?$/, mode === 'save' ? '-edited$1' : '-clean$1').replace(/\.(heic|heif)$/i, st.meta ? '.$1' : '.jpg');
+      // Edited files keep their own name, so nothing about the name says they were changed.
+      const name = mode === 'save' ? file.name : file.name.replace(/(\.[^.]+)?$/, '-clean$1').replace(/\.(heic|heif)$/i, st.meta ? '.$1' : '.jpg');
       resultItem(li, blob, name, `${said}, ${how}, ${formatBytes(blob.size)}`, { from: file.size });
     } catch (e) { li.textContent = `${file.name}: ${e.message}`; }
   }
