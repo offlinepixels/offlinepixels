@@ -332,10 +332,6 @@ td,th{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-alig
 .related a{display:block;border:1px solid var(--edge);border-radius:6px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--wash)}
 .related a:hover{border-color:var(--w)}
 #preview[width="0"]{display:none}
-.thumbs{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:12px 0}
-.thumbs:empty{display:none}
-.thumbs li{width:88px;text-align:center;font-size:13px;color:var(--mute)}
-.thumbs canvas{display:block;max-width:100%;height:auto;margin:0 auto 4px;border:1px solid var(--line);background:#fff}
 input[type=range]{width:min(260px,60%);vertical-align:middle;accent-color:var(--accent)}
 label output{display:inline-block;min-width:2.5em;font-weight:700}
 .namerow{display:flex;flex-wrap:wrap;align-items:center;gap:2px;color:var(--ink);font-weight:600;margin-bottom:4px}
@@ -947,3 +943,27 @@ ol#list li::before{content:counter(fl) ".";min-width:1.4em;font-weight:700;color
 .rotgrid .turnrow{display:grid;grid-template-columns:repeat(2,34px);gap:4px;justify-content:center}
 .rotgrid .turnbtn{width:34px;height:28px}
 .rotgrid .part{font-size:10px;line-height:1.25;text-align:center;border-radius:8px;padding:2px 6px;max-width:100%}
+/* PDF to images: picked pages outlined in the tool color, the rest faded. */
+.imggrid li.chosen canvas{outline:3px solid var(--w,var(--accent))}
+.imggrid li.skip canvas{opacity:.4}
+.progress{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:13px}
+.progress progress{flex:1;min-width:140px;margin:0}
+.progress button{font-size:13px;padding:5px 12px;min-height:0}
+/* Long results: a plain list of links under the ZIP button. */
+ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
+.imglist{list-style:none;padding:0;margin:0;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.imglist li{padding:6px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.imglist small{color:var(--mute)}
+/* PDF to images: the before and after line sits on its own row. */
+.compare{display:block;margin-top:4px;font-weight:400}
+/* Organize PDF: moved or copied pages outlined in the tool color, a drop target while dragging, and the left out pages faded with a Put back button. */
+.orggrid li{cursor:grab}
+.orggrid li.moved .turnbox canvas{outline:3px solid var(--w,var(--accent))}
+.orggrid li.moved .part{background:var(--w,var(--accent));color:#111}
+.orggrid li.dragging{opacity:.4}
+.orggrid li.dropat .turnbox{outline:2px dashed var(--ink);outline-offset:2px;border-radius:4px}
+.orggrid .turnbtn.cut{color:#b42318}
+.leftout li{cursor:default}
+.leftout li canvas{opacity:.45}
+.leftout .putback{font-size:12px;padding:4px 10px;min-height:0}
+.lefthead{font-size:14px;margin:12px 0 0}

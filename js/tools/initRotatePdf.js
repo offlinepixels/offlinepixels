@@ -69,12 +69,13 @@ async function showBig() {
 
 $('file').addEventListener('change', async () => {
   $('out').textContent = ''; grid.textContent = ''; sum.textContent = ''; cards = []; extra = [];
-  view.hidden = true; $('rotview').hidden = true; close(pdf); pdf = null;
+  view.hidden = true; $('rotview').hidden = true; $('info').textContent = ''; close(pdf); pdf = null;
   file = $('file').files[0]; if (!file) return;
   const mine = file;
   let n;
   try { n = (await loadPdf(file)).getPageCount(); } catch (e) { sum.textContent = e.message; $('rotview').hidden = false; return; }
   if (file !== mine) return;
+  $('info').textContent = `${n} page${n === 1 ? '' : 's'}, ${formatBytes(file.size)}`;
   const kept = savedTurns(file, n);
   extra = kept?.extra || Array(n).fill(0); fh = kept?.fh || Array(n).fill(false); fv = kept?.fv || Array(n).fill(false);
   cards = [...Array(n).keys()].map(i => {

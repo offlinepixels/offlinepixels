@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Organize PDF pages","description":"Rearrange PDF pages, delete pages, reverse the order, or repeat pages, with a preview of every page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Page previews","Reorder pages","Delete pages","Reverse page order","Duplicate pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/organize-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I delete a page?","acceptedAnswer":{"@type":"Answer","text":"Leave it out of the order. For a 10 page file, \"1-4, 6-10\" removes page 5."}},{"@type":"Question","name":"How do I reverse the page order?","acceptedAnswer":{"@type":"Answer","text":"Press Reverse, or type the range backwards, such as \"10-1\"."}},{"@type":"Question","name":"Can I copy a page?","acceptedAnswer":{"@type":"Answer","text":"Yes. List it more than once, for example \"1, 1, 2-5\" puts page 1 in twice."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Organize PDF pages","item":"https://offlinepixels.com/organize-pdf/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Organize PDF pages","description":"Rearrange PDF pages, delete pages, reverse the order, or repeat pages, with a preview of every page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Page previews","Reorder pages","Delete pages","Reverse page order","Duplicate pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/organize-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I delete a page?","acceptedAnswer":{"@type":"Answer","text":"Press the cross under it, or leave it out of the typed order. For a 10 page file, \"1-4, 6-10\" removes page 5. Left out pages wait below the others, with a Put back button."}},{"@type":"Question","name":"How do I reverse the page order?","acceptedAnswer":{"@type":"Answer","text":"Press Reverse, or type the range backwards, such as \"10-1\"."}},{"@type":"Question","name":"Can I copy a page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press the copy button under it, or list it more than once, for example \"1, 1, 2-5\" puts page 1 in twice."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Organize PDF pages","item":"https://offlinepixels.com/organize-pdf/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -37,18 +37,28 @@
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Organize PDF pages</p>
 <h1>Organize PDF pages</h1>
-<p class="lead">See every page of a PDF, then type the order you want. Leave pages out to delete them, list a page twice to repeat it, or reverse the whole file.</p>
+<p class="lead">See every page of a PDF and put them in the order you want. Move pages with a button or by dragging, leave pages out to delete them, copy a page to repeat it, or reverse the whole file.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
 <div class="box">
-<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"></label>
-<ol class="thumbs" id="thumbs"></ol>
-<label>New page order <input type="text" id="order" size="28" placeholder="e.g. 3, 1, 2, 4-10"></label>
-<button id="reverse" type="button">Reverse</button> <button id="reset" type="button">Reset</button>
+<label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"> <span id="info"></span></label>
+<div id="orgview" hidden>
+<p class="modehelp">The pages show in the order of the new PDF. Move, copy, or leave out a page with the buttons under it, or drag it to a new place. Tap a page to see it large.</p>
+<div class="bulkrow" role="group" aria-label="All pages">
+<button type="button" id="reverse">Reverse</button>
+<button type="button" id="oddeven">Odd pages first</button>
+<button type="button" id="reset">Undo all</button>
+</div>
+<ol id="pagegrid" class="pagegrid rotgrid orggrid" aria-label="Pages of the new PDF"></ol>
+<div id="leftwrap" hidden><h3 class="lefthead">Left out</h3><ol id="leftout" class="pagegrid rotgrid orggrid leftout" aria-label="Pages left out"></ol></div>
+<div id="pageview" class="mergeview" hidden><canvas class="big" aria-label="The page you tapped"></canvas><p></p></div>
+<label>New page order <input type="text" id="order" size="28" placeholder="e.g. 3, 1, 2, 4-10"> (or type it)</label>
+<p id="orgsum" class="mergesum" aria-live="polite"></p>
+</div>
 <button id="go">Make PDF</button>
 </div>
-<p id="out"></p>
+<ul id="out"></ul>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -61,9 +71,9 @@
 <section>
 <h2>How to reorder PDF pages</h2>
 <ol class="steps">
-<li>Choose or drop a PDF and check the page previews.</li>
-<li>Type the new page order, such as &quot;1, 3, 2, 4-10&quot;, or press Reverse.</li>
-<li>Press Make PDF and download it.</li>
+<li>Choose or drop a PDF. Every page shows in order.</li>
+<li>Move, copy, or leave out pages with the buttons under each one, drag them, press Reverse, or type an order such as &quot;1, 3, 2, 4-10&quot;.</li>
+<li>Check the size of the new PDF, press Make PDF, and download it.</li>
 </ol>
 </section>
 <section>
@@ -73,11 +83,11 @@
 <section>
 <h2>Questions</h2>
 <h3>How do I delete a page?</h3>
-<p>Leave it out of the order. For a 10 page file, &quot;1-4, 6-10&quot; removes page 5.</p>
+<p>Press the cross under it, or leave it out of the typed order. For a 10 page file, &quot;1-4, 6-10&quot; removes page 5. Left out pages wait below the others, with a Put back button.</p>
 <h3>How do I reverse the page order?</h3>
 <p>Press Reverse, or type the range backwards, such as &quot;10-1&quot;.</p>
 <h3>Can I copy a page?</h3>
-<p>Yes. List it more than once, for example &quot;1, 1, 2-5&quot; puts page 1 in twice.</p>
+<p>Yes. Press the copy button under it, or list it more than once, for example &quot;1, 1, 2-5&quot; puts page 1 in twice.</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">
