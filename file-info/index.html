@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"File type checker","description":"Find out what a file really is from its contents, not its name. Shows type, size, dates, and signature bytes. Runs in your browser, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Detects type from file signature","Warns when the extension does not match","Shows image dimensions","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/file-info/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can it know the type without the extension?","acceptedAnswer":{"@type":"Answer","text":"Most formats begin with a fixed signature, sometimes called magic bytes. For example, every PNG starts with the same 8 bytes. The tool compares the first bytes with a list of known signatures."}},{"@type":"Question","name":"Which types are recognized?","acceptedAnswer":{"@type":"Answer","text":"About 30 common ones, including PNG, JPG, GIF, WebP, HEIC, AVIF, PDF, ZIP, MP3, MP4, and web fonts."}},{"@type":"Question","name":"Is it safe to check a suspicious file?","acceptedAnswer":{"@type":"Answer","text":"The tool only reads bytes and never runs the file. It tells you the type, not whether a file is harmful, so it is not a virus scanner."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"File type checker","item":"https://offlinepixels.com/file-info/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"File type checker","description":"Find out what a file really is from its contents, not its name. Shows type, size, dates, and signature bytes. Runs in your browser, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Detects type from file signature","Warns when the extension does not match","Shows image dimensions","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/file-info/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can it know the type without the extension?","acceptedAnswer":{"@type":"Answer","text":"Most formats begin with a fixed signature, sometimes called magic bytes. For example, every PNG starts with the same 8 bytes. The tool compares the first bytes with a list of known signatures."}},{"@type":"Question","name":"Which types are recognized?","acceptedAnswer":{"@type":"Answer","text":"About 60, including PNG, JPG, GIF, WebP, HEIC, AVIF, PSD, PDF, Word, Excel, PowerPoint, EPUB, ZIP, RAR, MP3, MP4, WebM, fonts, and text kinds such as JSON, CSV, HTML, and XML."}},{"@type":"Question","name":"Is it safe to check a suspicious file?","acceptedAnswer":{"@type":"Answer","text":"The tool only reads bytes and never runs the file. It tells you the type, not whether a file is harmful, so it is not a virus scanner."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"File type checker","item":"https://offlinepixels.com/file-info/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -43,9 +43,11 @@
 <!-- tool -->
 <div class="box">
 <label>Files (choose or drop here) <input type="file" id="files" multiple></label>
+<p id="infosum" class="mergesum" aria-live="polite"></p>
+<label class="inline" id="badonly" hidden><input type="checkbox"> Show only files with the wrong extension</label>
 </div>
-<div id="out"></div>
-<p class="note">Only the first 512 bytes are read, plus the image itself when showing image dimensions.</p>
+<ol id="out" class="fcards"></ol>
+<p class="note">Only the first bytes are read to find the type. Pictures, PDFs, and sound or video files are also opened, only to show a preview and their size or length.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -59,8 +61,8 @@
 <h2>How to check a file type</h2>
 <ol class="steps">
 <li>Choose or drop one or more files.</li>
-<li>Read the detected type and whether the extension matches it.</li>
-<li>Check the size, date, and signature bytes if you need more detail.</li>
+<li>Each file shows its real type and a plain answer on whether its name fits. Tap the picture to see it large.</li>
+<li>Download a copy with the right extension, open the file in a tool that can use it, or open Details for dates and the first bytes.</li>
 </ol>
 </section>
 <section>
@@ -72,7 +74,7 @@
 <h3>How can it know the type without the extension?</h3>
 <p>Most formats begin with a fixed signature, sometimes called magic bytes. For example, every PNG starts with the same 8 bytes. The tool compares the first bytes with a list of known signatures.</p>
 <h3>Which types are recognized?</h3>
-<p>About 30 common ones, including PNG, JPG, GIF, WebP, HEIC, AVIF, PDF, ZIP, MP3, MP4, and web fonts.</p>
+<p>About 60, including PNG, JPG, GIF, WebP, HEIC, AVIF, PSD, PDF, Word, Excel, PowerPoint, EPUB, ZIP, RAR, MP3, MP4, WebM, fonts, and text kinds such as JSON, CSV, HTML, and XML.</p>
 <h3>Is it safe to check a suspicious file?</h3>
 <p>The tool only reads bytes and never runs the file. It tells you the type, not whether a file is harmful, so it is not a virus scanner.</p>
 </section>

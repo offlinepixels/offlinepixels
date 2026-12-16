@@ -1078,3 +1078,30 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .gorow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .gorow .ghostbtn{font-size:14px;padding:8px 16px;min-height:0}
 .savedmsg{font-weight:600}
+/* File type checker: one card per file with a preview, a verdict chip, and the details behind a fold. */
+.fcards{list-style:none;padding:0;margin:12px 0}
+.fcard{display:flex;gap:14px;align-items:flex-start;padding:12px;margin:8px 0;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;background:var(--bg)}
+.fcard.ok,.fcard.free{border-left-color:var(--accent)}
+.fcard.bad{border-left-color:#c2410c}
+.fcards.badonly .fcard:not(.bad){display:none}
+.thumbbtn{flex:none;padding:0;margin:0;border:0;background:none;cursor:zoom-in;min-height:0}
+.fthumb{display:grid;place-items:center;width:96px;height:96px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(#e9ece9 0 25%,#fff 0 50%) 0 0/10px 10px}
+.fthumb.badge{background:var(--soft);color:var(--mute);font:700 15px/1 var(--mono)}
+.fbody{flex:1;min-width:0}
+.fname{display:block;overflow-wrap:anywhere}
+.fline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0;font-size:13px;color:var(--mute)}
+.verdict{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.verdict.ok,.verdict.free{background:var(--accent-soft);color:var(--accent)}
+.verdict.bad{background:#fdebdc;color:#9a3412}
+.verdict.unknown{background:var(--soft);color:var(--ink)}
+.fsay{margin:4px 0 8px;font-size:14px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts .dl.small,.facts .opentool{font-size:13px;padding:6px 12px;min-height:0;width:auto}
+.factfold{margin-top:8px}
+.facttable{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.facttable td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.facttable td:first-child{color:var(--mute);width:38%}
+.hexcap{font-size:12px;color:var(--mute);margin:8px 0 4px}
+.hexview{margin:0;padding:8px;background:#fff;border:1px solid var(--line);border-radius:6px;font:11px/1.5 var(--mono);overflow-x:auto;white-space:pre}
+@media (max-width:520px){.fcard{flex-direction:column;align-items:stretch}.thumbbtn{width:100%}.fthumb{width:100%;height:160px}}
+.fbody{max-width:100%}
