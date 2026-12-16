@@ -772,3 +772,19 @@ ul#out .fgroup .result .dl{width:auto;flex:none;padding:7px 12px}
 .markview{margin:10px 0}
 .markview canvas{display:block;max-width:100%;max-height:480px;border-radius:10px;background:repeating-conic-gradient(#e9ece9 0 25%,#fff 0 50%) 0 0/14px 14px}
 .markview p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.ratiotab.off{display:none}
+.fonttab .fontaa{font-size:22px;line-height:1;font-weight:700}
+.fontstyle{display:flex;gap:8px;padding:12px 16px 0}
+.fontstyle button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:10px;border-color:var(--line);color:var(--ink);font-weight:600}
+.fontstyle button b,.fontstyle button i{font-family:Georgia,serif;font-size:18px}
+.fontstyle button[aria-pressed=true]{background:#fff;border-color:var(--w,var(--accent));outline:2px solid var(--w,var(--accent))}
+.fonttiles{display:grid;gap:6px;padding:12px 16px}
+.ftile{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border-color:var(--line);color:var(--ink);font-weight:400}
+.ftile:hover{background:#fff;color:var(--ink);border-color:var(--ink)}
+.ftile[aria-pressed=true]{background:#fff;border-color:var(--w,var(--accent));outline:2px solid var(--w,var(--accent))}
+.ftile .fsample{font-size:24px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftile small{font-size:12px;color:var(--mute)}
+.fontnote{margin:0;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.markview canvas{cursor:grab;touch-action:none;user-select:none}
+.markview canvas.dragging{cursor:grabbing}
+.markview .draghint{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--ink)}

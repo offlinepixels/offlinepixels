@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>Add a Watermark to Photos, Free, No Upload | OfflinePixels</title>
-<meta name="description" content="Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.">
+<meta name="description" content="Add a text or logo watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="Add a Watermark to Photos, Free, No Upload | OfflinePixels">
-<meta property="og:description" content="Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:description" content="Add a text or logo watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/watermark-image/">
 <meta property="og:url" content="https://offlinepixels.com/watermark-image/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Watermark image","description":"Add a text watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Text watermark","Corner, center, or tiled placement","Opacity and size controls","Live preview","Batch processing with tick boxes","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/watermark-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop someone reusing a copy of my ID?","acceptedAnswer":{"@type":"Answer","text":"Add a tiled watermark that says who the copy is for and why, for example \"For ACME rental application only\". It is much harder to crop out than a corner mark."}},{"@type":"Question","name":"Does the watermark change the original file?","acceptedAnswer":{"@type":"Answer","text":"No. Your original stays as it is. The tool makes a new copy with the watermark that you download."}},{"@type":"Question","name":"Which format is the result?","acceptedAnswer":{"@type":"Answer","text":"The same as the original: JPG stays JPG, PNG stays PNG, and WebP stays WebP. Other formats are saved as PNG."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Watermark image","item":"https://offlinepixels.com/watermark-image/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Watermark image","description":"Add a text or logo watermark to JPG, PNG, and WebP images, in a corner, centered, or tiled across. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Text watermark","16 free fonts with bold and italic","Logo watermark from your own picture","Corner, center, or tiled placement","Drag the watermark anywhere on the preview","Opacity and size controls","Save as PNG, JPG, WebP, AVIF, GIF, BMP, or TIFF","Live preview","Batch processing with tick boxes","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/watermark-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop someone reusing a copy of my ID?","acceptedAnswer":{"@type":"Answer","text":"Add a tiled watermark that says who the copy is for and why, for example \"For ACME rental application only\". It is much harder to crop out than a corner mark."}},{"@type":"Question","name":"Does the watermark change the original file?","acceptedAnswer":{"@type":"Answer","text":"No. Your original stays as it is. The tool makes a new copy with the watermark that you download."}},{"@type":"Question","name":"Which format is the result?","acceptedAnswer":{"@type":"Answer","text":"You choose under Save as: PNG, JPG, WebP, AVIF, GIF, BMP, or TIFF. Same as original keeps JPG as JPG, PNG as PNG, and WebP as WebP; other formats are saved as PNG."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Watermark image","item":"https://offlinepixels.com/watermark-image/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -37,7 +37,7 @@
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Watermark image</p>
 <h1>Watermark image</h1>
-<p class="lead">Put your name, website, or a notice such as &quot;Copy&quot; on your photos. Place it in a corner, in the center, or repeat it across the whole image.</p>
+<p class="lead">Put your name, website, logo, or a notice such as &quot;Copy&quot; on your photos. Place it in a corner, in the center, or repeat it across the whole image.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
@@ -45,9 +45,28 @@
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
 <div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
 <ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
-<div id="markview" class="markview" hidden><canvas aria-label="Preview of the watermarked image"></canvas><p></p><div class="weight" aria-live="polite"></div></div>
+<div id="markview" class="markview" hidden><canvas aria-label="Preview of the watermarked image. Drag the watermark to move it."></canvas><p class="draghint">Drag the watermark with your mouse or finger to move it.</p><p></p><div class="weight" aria-live="polite"></div></div>
 <p id="allhead" class="allhead" hidden><strong>The settings go on the selected image and the ticked ones.</strong> Each image keeps its own watermark, so you can untick some and give them different text or a different spot.</p>
-<label>Text <input type="text" id="text" size="28" value="" placeholder="e.g. your name or website"></label>
+<label>Watermark
+<select id="kind">
+<option value="text">Text</option>
+<option value="logo">Logo (a picture)</option>
+</select></label>
+<label id="logoRow" hidden>Logo (a PNG with a see-through background works best) <input type="file" id="logo" accept="image/*"></label>
+<p id="logoErr" class="note" hidden>Could not read that logo picture.</p>
+<label id="textRow">Text <input type="text" id="text" size="28" value="" placeholder="e.g. your name or website"></label>
+<button type="button" id="fontbtn" class="ratiotab fonttab" aria-haspopup="dialog" aria-controls="fontdrawer"></button>
+<input type="hidden" id="font" value="System" data-keep>
+<input type="hidden" id="posx" value="0.5" data-keep>
+<input type="hidden" id="posy" value="0.5" data-keep>
+<input type="hidden" id="bold" value="1" data-keep>
+<input type="hidden" id="italic" value="0" data-keep>
+<dialog id="fontdrawer" class="drawer" aria-labelledby="fonthead">
+<div class="drawerhead"><h2 id="fonthead">Font</h2><button type="button" class="drawerclose" aria-label="Close">&times;</button></div>
+<div class="fontstyle" role="group" aria-label="Style"><button type="button" id="boldbtn" aria-pressed="true"><b>B</b> Bold</button><button type="button" id="italicbtn" aria-pressed="false"><i>I</i> Italic</button></div>
+<div id="fonttiles" class="fonttiles"></div>
+<p class="note fontnote">Free fonts (SIL Open Font License and Apache), served from this site. Your text stays on your device.</p>
+</dialog>
 <label>Position
 <select id="where">
 <option value="bottom-right">Bottom right</option>
@@ -56,15 +75,27 @@
 <option value="top-left">Top left</option>
 <option value="middle-center">Center</option>
 <option value="tile">Repeat across the image</option>
+<option value="custom">Where I drag it</option>
 </select></label>
-<label>Size (percent of image) <input type="number" id="size" min="1" max="40" value="5"></label>
+<label><span id="sizeLabel">Size (percent of image)</span> <input type="number" id="size" min="1" max="100" value="5"></label>
 <label>Opacity (percent) <input type="number" id="opacity" min="5" max="100" value="50"></label>
-<label>Color
+<label id="colorRow">Color
 <select id="color">
 <option value="#ffffff">White</option>
 <option value="#000000">Black</option>
 </select></label>
-<label id="qualityRow">Quality (JPG and WebP) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
+<label>Save as
+<select id="format">
+<option value="">Same as original</option>
+<option value="png">PNG</option>
+<option value="jpeg">JPG</option>
+<option value="webp">WebP</option>
+<option value="avif">AVIF</option>
+<option value="gif">GIF</option>
+<option value="bmp">BMP</option>
+<option value="tiff">TIFF</option>
+</select></label>
+<label id="qualityRow">Quality (JPG, WebP, and AVIF) <input type="range" id="quality" min="1" max="100" value="92" oninput="this.nextElementSibling.value=this.value"> <output>92</output></label>
 <button id="go">Add watermark</button>
 </div>
 <ul id="out"></ul>
@@ -81,7 +112,7 @@
 <h2>How to add a watermark to a photo</h2>
 <ol class="steps">
 <li>Choose or drop one or more images.</li>
-<li>Type the text and pick where it goes, how big, and how see-through. The preview shows the result as you type.</li>
+<li>Type the text and pick a font, bold, or italic from the Font tab on the right edge of the screen, or switch to Logo and pick your logo picture. Then pick where it goes (or drag it on the preview), how big, and how see-through. The preview shows the result as you type.</li>
 <li>To give some images different text, untick the others, then change the settings.</li>
 <li>Press Add watermark, then download each image or all of them as a ZIP.</li>
 </ol>
@@ -97,7 +128,7 @@
 <h3>Does the watermark change the original file?</h3>
 <p>No. Your original stays as it is. The tool makes a new copy with the watermark that you download.</p>
 <h3>Which format is the result?</h3>
-<p>The same as the original: JPG stays JPG, PNG stays PNG, and WebP stays WebP. Other formats are saved as PNG.</p>
+<p>You choose under Save as: PNG, JPG, WebP, AVIF, GIF, BMP, or TIFF. Same as original keeps JPG as JPG, PNG as PNG, and WebP as WebP; other formats are saved as PNG.</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">

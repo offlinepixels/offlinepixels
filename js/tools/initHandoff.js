@@ -14,6 +14,7 @@ import { showRecent } from '../lib/showRecent.js';
 import { addSendToDevice } from '../lib/addSendToDevice.js';
 import { addStartOver } from '../lib/addStartOver.js';
 import { addLocks } from '../lib/addLocks.js';
+import { keepFields } from '../lib/keepFields.js';
 import { syncQuality } from '../lib/syncQuality.js';
 
 const input = document.querySelector('input[type=file]');
@@ -23,6 +24,7 @@ showVersion();
 countToolUse();
 syncQuality();
 addLocks();
+keepFields();
 if (input) {
   addExampleButton(input);
   addStartOver(input, document.getElementById('out'));
