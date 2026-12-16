@@ -47,7 +47,7 @@ Key facts:
 
 - [Merge PDF and images](https://offlinepixels.com/merge-pdf/): Combine multiple PDF files, JPG, and PNG images into a single PDF in any order. Free, runs in your browser, nothing is uploaded.
 - [Images to PDF](https://offlinepixels.com/images-to-pdf/): Turn each photo or scan (JPG, PNG, WebP) into its own PDF, in a batch, each with its own name. To combine images into one PDF, use Merge PDF. Free, runs in your browser, nothing is uploaded.
-- [Split PDF](https://offlinepixels.com/split-pdf/): Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.
+- [Split PDF](https://offlinepixels.com/split-pdf/): Pull out pages, delete pages, or split a PDF into batches: every N pages, your own groups, or one per page. Free, runs in your browser, no upload.
 - [Rotate PDF](https://offlinepixels.com/rotate-pdf/): Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.
 - [PDF to images](https://offlinepixels.com/pdf-to-images/): Turn PDF pages into JPG or PNG images at the resolution you choose. Free, runs in your browser, nothing is uploaded.
 - [Organize PDF pages](https://offlinepixels.com/organize-pdf/): Rearrange PDF pages, delete pages, reverse the order, or repeat pages, with a preview of every page. Free, runs in your browser, nothing is uploaded.

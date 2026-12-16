@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Rotate PDF","description":"Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rotate all or chosen pages","No quality loss","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/rotate-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I rotate only some pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the pages, such as \"2, 5-7\". Leave it blank to rotate every page."}},{"@type":"Question","name":"Is the rotation permanent?","acceptedAnswer":{"@type":"Answer","text":"Yes. The downloaded PDF stores the new rotation, so it opens the right way up in every PDF reader."}},{"@type":"Question","name":"Does rotating change the quality?","acceptedAnswer":{"@type":"Answer","text":"No. The page content is not re-encoded. Only the rotation setting of each page changes."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Rotate PDF","item":"https://offlinepixels.com/rotate-pdf/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Rotate PDF","description":"Rotate all pages or chosen pages of a PDF by 90, 180, or 270 degrees and save it. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rotate all or chosen pages","Turn all pages or single pages with buttons","Flip pages left-right or top-bottom, text stays selectable","Live page preview that turns as you choose","Large view with zoom","No quality loss","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/rotate-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I rotate only some pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the pages, such as \"2, 5-7\". Leave it blank to rotate every page."}},{"@type":"Question","name":"Is the rotation permanent?","acceptedAnswer":{"@type":"Answer","text":"Yes. The downloaded PDF stores the new rotation, so it opens the right way up in every PDF reader."}},{"@type":"Question","name":"Does rotating change the quality?","acceptedAnswer":{"@type":"Answer","text":"No. The page content is not re-encoded. Only the rotation setting of each page changes."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Rotate PDF","item":"https://offlinepixels.com/rotate-pdf/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -45,14 +45,28 @@
 <label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"></label>
 <label>Rotate
 <select id="deg">
+<option value="0">Do not turn (use the buttons)</option>
 <option value="90">90 degrees clockwise</option>
 <option value="180">180 degrees</option>
 <option value="270">90 degrees counterclockwise</option>
 </select></label>
 <label>Pages <input type="text" id="pages" placeholder="e.g. 1-3, 5" size="24"> (blank means all)</label>
+<div id="rotview" hidden>
+<p class="modehelp">Turn or flip every page with the buttons below, or single pages with the buttons under each one. The Rotate setting also turns the pages in the Pages box. Tap a page to see it large.</p>
+<div class="bulkrow" role="group" aria-label="All pages">
+<button type="button" id="allleft">Turn all left</button>
+<button type="button" id="allright">Turn all right</button>
+<button type="button" id="allfliph">Flip all left-right</button>
+<button type="button" id="allflipv">Flip all top-bottom</button>
+<button type="button" id="reset">Undo all</button>
+</div>
+<ol id="pagegrid" class="pagegrid rotgrid" aria-label="Pages of your PDF"></ol>
+<div id="pageview" class="mergeview" hidden><canvas class="big" aria-label="The page you tapped, turned"></canvas><p></p></div>
+<p id="rotsum" class="mergesum" aria-live="polite"></p>
+</div>
 <button id="go">Rotate</button>
 </div>
-<p id="out"></p>
+<ul id="out"></ul>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -66,8 +80,9 @@
 <h2>How to rotate a PDF</h2>
 <ol class="steps">
 <li>Choose or drop a PDF.</li>
-<li>Pick a rotation. To turn only some pages, type them, for example 1-3, 5.</li>
-<li>Press Rotate and download the fixed PDF.</li>
+<li>Every page shows as a thumbnail. Turn or flip all pages with the buttons above them, fix single pages with the buttons under each one, or pick a rotation for the pages you type (like 1-3, 5).</li>
+<li>Check the preview: turned pages are outlined and marked. Tap a page to see it large.</li>
+<li>Press Rotate, rename the file if you like, and download the fixed PDF.</li>
 </ol>
 </section>
 <section>

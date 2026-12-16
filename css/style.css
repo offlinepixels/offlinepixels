@@ -893,3 +893,57 @@ ol#list li::before{content:counter(fl) ".";min-width:1.4em;font-weight:700;color
 .mergeview .zoombox:has(.pagepair:not(.two)) .big{max-height:520px;width:auto}
 .warnnote{font-size:13px;font-weight:400;line-height:1.45;margin:6px 0 12px;padding:10px 12px;border-radius:6px;background:#fff4e0;border:1px solid #f0c46b;color:#5a3d00}
 .mergehint{flex-basis:100%;font-size:13px;color:#8a4b00}
+/* Split PDF: every page with its number and a tick box; pages left out of the result are dimmed and crossed. */
+.pagegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;list-style:none;padding:0;margin:10px 0}
+.pagegrid li{display:grid;justify-items:center;gap:4px;font-size:12px}
+.pagegrid .pg{display:grid;justify-items:center;gap:3px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;min-height:0;width:100%}
+.pagegrid canvas{width:100%;height:118px;object-fit:contain;background:#fff;outline:1px solid var(--line);border-radius:3px}
+.pagegrid li.on canvas{outline:2px solid var(--w,var(--accent))}
+.pagegrid li.gone canvas{opacity:.35}
+.pagegrid li.gone .pg{position:relative}
+.pagegrid li.gone .pg::after{content:"";position:absolute;inset:0 0 18px;background:linear-gradient(to top right,transparent calc(50% - 1px),#c0392b 50%,transparent calc(50% + 1px))}
+.pagegrid .pgtick{display:flex;align-items:center;gap:4px;margin:0;font-size:12px;font-weight:600;cursor:pointer}
+#outstrip li{cursor:pointer}
+#outstrip li canvas{width:76px;height:96px}
+.pagegrid .part{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.pagegrid .pgtick[hidden]{display:none}
+/* Split PDF colors: every page wears the color of the new PDF it goes into, and the parts list uses the same colors. */
+.pagegrid li.inpart canvas{outline:3px solid var(--pc)}
+.pagegrid li.inpart.on canvas{outline-width:4px;outline-offset:2px}
+.pagegrid li.inpart .part{background:var(--pc);color:#fff}
+.pagegrid li.inpart.lightpc .part{color:#111}
+.partlist{list-style:none;padding:0;margin:4px 0 12px;display:grid;gap:6px;max-height:260px;overflow:auto}
+.partlist li{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:13px;cursor:pointer}
+.partlist i{flex:none;width:14px;height:14px;border-radius:4px}
+.partlist small{margin-left:auto;color:var(--mute)}
+/* Split PDF choices as buttons: what each one does, at a glance. */
+.choosehead{margin:12px 0 6px;font-size:14px;font-weight:600}
+.modechips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px}
+.modechip{display:grid;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:0;font:inherit}
+.modechip b{font-size:14px}
+.modechip small{font-size:12px;color:var(--mute);font-weight:400}
+.modechip[aria-pressed=true]{border:2px solid var(--w,var(--accent));background:color-mix(in srgb,var(--w,var(--accent)) 14%,var(--bg));padding:9px 11px}
+.modehelp{font-size:13px;color:var(--mute);margin:4px 0 10px}
+/* My own groups: one row per new PDF, in its color; the chosen row is the one ticks add to. */
+.grouplist{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.grouplist li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.grouplist li.on{border:2px solid var(--ink);padding:5px 7px}
+.grouplist i{flex:none;width:16px;height:16px;border-radius:4px}
+.grouplist .gname{font-size:13px;padding:4px 10px;min-height:0}
+.grouplist .gname[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grouplist input{flex:1;min-width:0;width:auto}
+.grouplist .gdel{font-size:12px;padding:3px 9px;min-height:0}
+.grouplist li{min-width:0}
+/* Rotate PDF: thumbnails turn in place; turned pages are outlined in the tool color with a badge. */
+.rotgrid .turnbox{display:grid;place-items:center;width:100%;height:118px;overflow:hidden}
+.rotgrid .turnbox canvas{width:auto;height:auto;max-width:100%;max-height:118px;outline:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.rotgrid .turnbox canvas{transition:transform .3s ease}}
+.rotgrid li.turned .turnbox canvas{outline:3px solid var(--w,var(--accent))}
+.rotgrid li.turned .part{background:var(--w,var(--accent));color:#111}
+.turnrow{display:flex;gap:6px}
+.turnbtn{display:grid;place-items:center;width:34px;height:30px;padding:0;min-height:0}
+.bulkrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.bulkrow button{font-size:13px;padding:6px 12px;min-height:0}
+.rotgrid .turnrow{display:grid;grid-template-columns:repeat(2,34px);gap:4px;justify-content:center}
+.rotgrid .turnbtn{width:34px;height:28px}
+.rotgrid .part{font-size:10px;line-height:1.25;text-align:center;border-radius:8px;padding:2px 6px;max-width:100%}

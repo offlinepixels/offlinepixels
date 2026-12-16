@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>Split PDF: Keep or Delete Pages, No Upload | OfflinePixels</title>
-<meta name="description" content="Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.">
+<meta name="description" content="Pull out pages, delete pages, or split a PDF into batches: every N pages, your own groups, or one per page. Free, runs in your browser, no upload.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="Split PDF: Keep or Delete Pages, No Upload | OfflinePixels">
-<meta property="og:description" content="Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:description" content="Pull out pages, delete pages, or split a PDF into batches: every N pages, your own groups, or one per page. Free, runs in your browser, no upload.">
 <link rel="canonical" href="https://offlinepixels.com/split-pdf/">
 <meta property="og:url" content="https://offlinepixels.com/split-pdf/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Split PDF","description":"Pull out pages, delete pages, or split a PDF into one file per page. Free, runs in your browser, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Extract pages","Delete pages","One PDF per page","Reorder pages","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/split-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I type page ranges?","acceptedAnswer":{"@type":"Answer","text":"Use commas and hyphens. \"1-3, 5\" means pages 1, 2, 3, and 5. \"8-\" means page 8 to the end. Leave it blank for all pages."}},{"@type":"Question","name":"Can I reorder pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. With \"Keep only these pages\", pages come out in the order you type them, so \"3, 1, 2\" reorders the first three pages."}},{"@type":"Question","name":"Can I save each page as a separate file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose \"Save each page as its own PDF\". You can download them one by one or all as a ZIP."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Split PDF","item":"https://offlinepixels.com/split-pdf/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Split PDF","description":"Pull out pages, delete pages, or split a PDF into batches: every N pages, your own groups, or one per page. Free, runs in your browser, no upload.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Extract pages","Delete pages","One PDF per page","Split every N pages","Your own groups of pages, like pages 1 and 5 together","Reorder pages","Page preview with zoom and tick boxes","Result pages and size before you split","Rename each file","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/split-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I type page ranges?","acceptedAnswer":{"@type":"Answer","text":"Use commas and hyphens. \"1-3, 5\" means pages 1, 2, 3, and 5. \"8-\" means page 8 to the end. Leave it blank for all pages."}},{"@type":"Question","name":"Can I reorder pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. With \"Keep only these pages\", pages come out in the order you type them, so \"3, 1, 2\" reorders the first three pages."}},{"@type":"Question","name":"Can I save each page as a separate file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose \"Save each page as its own PDF\". You can download them one by one or all as a ZIP."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Split PDF","item":"https://offlinepixels.com/split-pdf/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -43,17 +43,34 @@
 <!-- tool -->
 <div class="box">
 <label>PDF (choose or drop here) <input type="file" id="file" accept="application/pdf,.pdf"> <span id="info"></span></label>
-<label>Action
+<p class="choosehead">What do you want?</p>
+<div id="modechips" class="modechips" role="group" aria-label="How to split"></div>
+<label id="modeRow" hidden>What do you want?
 <select id="mode">
-<option value="keep">Keep only these pages (extract)</option>
-<option value="remove">Remove these pages (delete)</option>
-<option value="each">Save each page as its own PDF</option>
+<option value="keep">Keep only some pages, in one PDF</option>
+<option value="remove">Remove some pages, keep the rest in one PDF</option>
+<option value="each">Every page as its own PDF (1, 2, 3...)</option>
+<option value="every">Batches of N pages (1-2, 3-4, 5-6...)</option>
+<option value="groups">My own groups (like pages 1 and 5 together)</option>
 </select></label>
-<label>Pages <input type="text" id="pages" placeholder="e.g. 1-3, 5, 8-" size="24"> (blank means all)</label>
+<p id="modehelp" class="modehelp" aria-live="polite"></p>
+<label id="everyRow" hidden>Pages per PDF <input type="number" id="every" min="1" max="999" value="2"></label>
+<div id="groupsRow" hidden>
+<ol id="grouplist" class="grouplist" aria-label="Your new PDFs"></ol>
+<button type="button" id="addgroup">Add another PDF</button>
+</div>
+<label id="pagesRow">Pages <input type="text" id="pages" placeholder="e.g. 1-3, 5, 8-" size="24"> (blank means all, or tick pages below)</label>
+<div id="splitview" hidden>
+<ol id="pagegrid" class="pagegrid" aria-label="Pages of your PDF"></ol>
+<div id="pageview" class="mergeview" hidden><canvas class="big" aria-label="The page you tapped"></canvas><p></p></div>
+<p id="splitsum" class="mergesum" aria-live="polite"></p>
+<ol id="partlist" class="partlist" aria-label="The new PDFs" hidden></ol>
+<ol id="outstrip" class="pagestrip" aria-label="Pages of the new PDF, in order" hidden></ol>
+</div>
 <button id="go">Split</button>
 </div>
 <ul id="out"></ul>
-<p class="note">"8-" means page 8 to the end. With "Keep only", pages come out in the order you type them, so "3, 1, 2" also reorders.</p>
+<p class="note">Tap a page to see it large, tick pages to pick them, or type them. "8-" means page 8 to the end. With "Keep only" and "My own groups", pages come out in the order you type them, so "3, 1, 2" also reorders.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -68,8 +85,10 @@
 <h2>How to split a PDF</h2>
 <ol class="steps">
 <li>Choose or drop a PDF.</li>
-<li>Pick an action and type the pages, for example 1-3, 5.</li>
-<li>Press Split and download the result.</li>
+<li>Pick an action, then tick the pages in the preview or type them, for example 1-3, 5. Tap a page to see it large.</li>
+<li>Check the result under the pages: how many PDFs, their pages in order, and the size.</li>
+<li>To split into batches, pick Batches of N pages and set how many pages go in each PDF. To decide yourself, pick My own groups: tap PDF 1 and tick its pages, add another PDF and tick its pages, and so on. Each page shows the color of the PDF it goes into.</li>
+<li>Press Split, rename any file if you like, and download them one by one or all as a ZIP.</li>
 </ol>
 </section>
 <section>
