@@ -1025,3 +1025,43 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .foldact::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px}
 .sidefold[open] .foldact::after{rotate:225deg;translate:0 2px}
 @media (prefers-reduced-motion:no-preference){.foldact::after{transition:rotate .2s}}
+/* Create ZIP: what goes inside, by folder; files already compressed are marked. */
+.zipdrop .folderpick{font-weight:400;font-size:13px;color:var(--mute)}
+.zipdrop .folderpick input{padding:10px 12px;background-image:none}
+.ziplist{list-style:none;padding:0;margin:6px 0;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.ziplist li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.ziplist li:last-child{border-bottom:0}
+.ziplist .zdir{background:var(--soft)}
+.ziplist .zdir b{flex:1;min-width:0}
+.ziplist .zfile.indent{padding-left:26px}
+.ziplist .finfo{display:grid;flex:1;min-width:0}
+.ziplist small{color:var(--mute);font-size:12px}
+.ziplist button{font-size:12px;padding:3px 10px;min-height:0;flex:none}
+.ziplist .zmore{color:var(--mute);font-size:13px}
+.ziplist .mini{width:38px;height:38px;margin:0;flex:none;font-size:9px}
+/* Create ZIP previews: thumbnails in the list, a picture grid, and a large view. */
+.ziplist .zopen{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0;margin:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;min-height:0;font:inherit}
+.ziplist img.mini{object-fit:cover}
+.ziplist li.on{background:color-mix(in srgb,var(--w,var(--accent)) 14%,var(--bg))}
+.ziphead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ziphead .lefthead{margin:0}
+.ziplook{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.ziplook button{border:0;border-radius:0;background:var(--bg);font-size:13px;padding:5px 14px;min-height:0;color:var(--ink)}
+.ziplook button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ziplist.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:8px}
+.ziplist.zgrid li{border:0;padding:0;flex-direction:column;align-items:stretch;gap:4px}
+.ziplist.zgrid li.zdir,.ziplist.zgrid li.zmore{grid-column:1/-1;flex-direction:row;align-items:center;padding:6px 8px;border-radius:6px}
+.ziplist.zgrid .zfile.indent{padding-left:0}
+.ziplist.zgrid .zopen{flex-direction:column;align-items:stretch;gap:3px}
+.ziplist.zgrid .mini{width:100%;height:auto;aspect-ratio:1;font-size:12px}
+.ziplist.zgrid .finfo b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ziplist.zgrid .finfo small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ziplist.zgrid li>button:last-child{align-self:center}
+.zipbig{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.zipbig .bighead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.zipbig .bighead span{flex:1;min-width:0}
+.zipbig .bighead button{font-size:12px;padding:4px 10px;min-height:0;flex:none}
+.zipbig .zoombox{margin:0 auto}
+.zipbig .big{display:block;max-width:100%;max-height:480px;margin:0 auto}
+.bigtext{max-height:320px;overflow:auto;margin:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:6px;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.zipbig .zoombox[hidden]{display:none}

@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Create ZIP","description":"Put many files into one ZIP archive. Free, runs in your browser, so the files are never uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Any file type","Three compression levels","Custom archive name","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/create-zip/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. The archive is built in memory, so very large sets of files depend on how much memory your device has."}},{"@type":"Question","name":"Will zipping make my photos smaller?","acceptedAnswer":{"@type":"Answer","text":"Hardly. Photos, videos, and other compressed files are stored as they are. Text, documents, and code shrink the most."}},{"@type":"Question","name":"Can I add a password?","acceptedAnswer":{"@type":"Answer","text":"No. Password protected ZIPs are not supported."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"Create ZIP","item":"https://offlinepixels.com/create-zip/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Create ZIP","description":"Put many files into one ZIP archive. Free, runs in your browser, so the files are never uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Any file type","Three compression levels","Custom archive name","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/create-zip/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. The archive is built in memory, so very large sets of files depend on how much memory your device has."}},{"@type":"Question","name":"Will zipping make my photos smaller?","acceptedAnswer":{"@type":"Answer","text":"Hardly. Photos, videos, and other compressed files are stored as they are, and the page says so before you make the ZIP. Text, documents, and code shrink the most. To make photos smaller, use Compress image first."}},{"@type":"Question","name":"Can I add a password?","acceptedAnswer":{"@type":"Answer","text":"No. Password protected ZIPs are not supported."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"Create ZIP","item":"https://offlinepixels.com/create-zip/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -42,20 +42,34 @@
 </div>
 <!-- tool -->
 <div class="box">
-<label>Add files (choose or drop here) <input type="file" id="files" multiple></label>
-<ol id="list"></ol>
-<p><button id="clear">Clear all</button></p>
-<label>ZIP name <input type="text" id="name" value="archive" size="20">.zip</label>
+<div class="zipdrop">
+<label>Add files (choose or drop files or folders here) <input type="file" id="files" multiple></label>
+<label class="folderpick">Or add a whole folder <input type="file" id="folder" webkitdirectory multiple></label>
+</div>
+<div id="zipview" hidden>
+<div class="ziphead"><h3 class="lefthead">Inside the ZIP</h3><span class="ziplook" id="ziplook" role="group" aria-label="Show as"><button type="button" data-look="list" aria-pressed="true">List</button><button type="button" data-look="grid" aria-pressed="false">Pictures</button></span></div>
+<div id="zipbig" class="mergeview zipbig" hidden>
+<div class="bighead"><span id="bigname"></span><button type="button" id="bigclose">Close preview</button></div>
+<img id="bigimg" class="big" alt="Preview of the file you tapped">
+<canvas id="bigpdf" class="big" hidden aria-label="First page of the PDF you tapped"></canvas>
+<pre id="bigtext" class="bigtext" hidden></pre>
+<p id="bignone" hidden></p>
+</div>
+<ol id="ziplist" class="ziplist"></ol>
+<p><button type="button" id="clear" hidden>Remove all</button></p>
+</div>
 <label>Compression
 <select id="level">
 <option value="6">Normal</option>
 <option value="9">Smallest (slower)</option>
 <option value="0">None (fastest)</option>
 </select></label>
+<p id="zipsum" class="mergesum" aria-live="polite"></p>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
 <button id="go" disabled>Create ZIP</button>
 </div>
-<p id="out"></p>
-<p class="note">Photos, videos, and files that are already compressed are stored as is, since zipping them again saves almost nothing.</p>
+<ul id="out"></ul>
+<p class="note">Text, documents, and data files get smaller in a ZIP. Photos, videos, music, and other ZIPs are already compressed, so they are stored as they are: zipping them again saves almost nothing. To make photos smaller, use <a href="/compress-image/">Compress image</a>.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -68,9 +82,9 @@
 <section>
 <h2>How to create a ZIP file</h2>
 <ol class="steps">
-<li>Add files. You can add more at any time.</li>
-<li>Name the ZIP and pick a compression level.</li>
-<li>Press Create ZIP and download it.</li>
+<li>Add files or whole folders, by picking or dropping them. You can add more at any time.</li>
+<li>Check what will be inside and how big the ZIP will be, and pick a compression level.</li>
+<li>Press Create ZIP, name it, and download it.</li>
 </ol>
 </section>
 <section>
@@ -82,7 +96,7 @@
 <h3>Is there a size limit?</h3>
 <p>There is no fixed limit. The archive is built in memory, so very large sets of files depend on how much memory your device has.</p>
 <h3>Will zipping make my photos smaller?</h3>
-<p>Hardly. Photos, videos, and other compressed files are stored as they are. Text, documents, and code shrink the most.</p>
+<p>Hardly. Photos, videos, and other compressed files are stored as they are, and the page says so before you make the ZIP. Text, documents, and code shrink the most. To make photos smaller, use Compress image first.</p>
 <h3>Can I add a password?</h3>
 <p>No. Password protected ZIPs are not supported.</p>
 </section>
