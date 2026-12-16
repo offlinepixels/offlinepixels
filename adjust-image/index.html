@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>Adjust Brightness and Contrast, No Upload | OfflinePixels</title>
-<meta name="description" content="Change the brightness, contrast, and saturation of photos with a live preview, or make them black and white. Nothing is uploaded.">
+<meta name="description" content="Tap a look like Vivid, Noir, or black and white, then fine tune brightness, contrast, saturation, and warmth with a live preview. Nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="Adjust Brightness and Contrast, No Upload | OfflinePixels">
-<meta property="og:description" content="Change the brightness, contrast, and saturation of photos with a live preview, or make them black and white. Nothing is uploaded.">
+<meta property="og:description" content="Tap a look like Vivid, Noir, or black and white, then fine tune brightness, contrast, saturation, and warmth with a live preview. Nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/adjust-image/">
 <meta property="og:url" content="https://offlinepixels.com/adjust-image/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Adjust image","description":"Change the brightness, contrast, and saturation of photos with a live preview, or make them black and white. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Brightness, contrast, and saturation sliders","Live preview","Black and white conversion","Batch processing with the same settings","PNG, JPG, and WebP output","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/adjust-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a photo black and white?","acceptedAnswer":{"@type":"Answer","text":"Slide Saturation down to -100. All color is removed and the brightness of each pixel is kept."}},{"@type":"Question","name":"Can I apply the same look to many photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick all of them. The preview shows the first one and the settings are applied to every photo when you save."}},{"@type":"Question","name":"Does this lower the quality?","acceptedAnswer":{"@type":"Answer","text":"PNG output is lossless. JPG and WebP are re-saved at the quality you choose, 90 by default, which is hard to tell from the original."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Adjust image","item":"https://offlinepixels.com/adjust-image/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Adjust image","description":"Tap a look like Vivid, Noir, or black and white, then fine tune brightness, contrast, saturation, and warmth with a live preview. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Phone style looks: Vivid, Dramatic, warm and cool versions, Mono, Silvertone, Noir, Sepia, Fade, and more","Brightness, contrast, saturation, and warmth sliders","Live preview","Black and white conversion","Batch processing with tick boxes","PNG, JPG, and WebP output","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/adjust-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a photo black and white?","acceptedAnswer":{"@type":"Answer","text":"Tap Black and white, Mono, Silvertone, or Noir, or slide Saturation down to -100. All color is removed and the brightness of each pixel is kept."}},{"@type":"Question","name":"Can I apply the same look to many photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick all of them: the settings go to every ticked photo. To give some photos a different look, untick the others first. Click a photo in the list to preview it."}},{"@type":"Question","name":"Does this lower the quality?","acceptedAnswer":{"@type":"Answer","text":"PNG output is lossless. JPG and WebP are re-saved at the quality you choose, 90 by default, which is hard to tell from the original."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Adjust image","item":"https://offlinepixels.com/adjust-image/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -43,10 +43,17 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<canvas id="view" class="view" hidden></canvas>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="adjview" class="bordview" hidden><canvas aria-label="Preview of the adjusted image"></canvas><p></p><div class="weight" aria-live="polite"></div></div>
+<p id="allhead" class="allhead" hidden><strong>The settings go to the selected image and the ticked ones.</strong> Each image keeps its own look, so you can untick some and give them another.</p>
+<p class="lookhead"><strong>Looks</strong> (tap one, then fine tune with the sliders)</p>
+<div id="looks" class="looks strip" role="group" aria-label="Looks"></div>
+<input type="hidden" id="look" value="original" data-keep>
 <label>Brightness <input type="range" id="brightness" min="-100" max="100" value="0"> <output>0</output></label>
 <label>Contrast <input type="range" id="contrast" min="-100" max="100" value="0"> <output>0</output></label>
 <label>Saturation <input type="range" id="saturation" min="-100" max="100" value="0"> <output>0</output></label>
+<label>Warmth <input type="range" id="warmth" min="-100" max="100" value="0"> <output>0</output></label>
 <button type="button" id="reset">Reset</button>
 <label>Format
 <select id="format">
@@ -59,7 +66,7 @@
 <button id="go">Save adjusted images</button>
 </div>
 <ul id="out"></ul>
-<p class="note">The preview shows the first image. The same settings are applied to every image you picked. For black and white, slide Saturation all the way down to -100.</p>
+<p class="note">Click an image in the list to preview it and see its own settings. For black and white, tap Black and white, Mono, Silvertone, or Noir, or slide Saturation all the way down.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -73,7 +80,8 @@
 <h2>How to adjust brightness and contrast</h2>
 <ol class="steps">
 <li>Choose or drop one or more photos.</li>
-<li>Move the sliders and watch the preview.</li>
+<li>Tap a look, like Vivid, Dramatic, or Black and white, then fine tune it with the sliders while you watch the preview.</li>
+<li>To give some photos a different look, untick the others, then change the settings.</li>
 <li>Press Save adjusted images, then download.</li>
 </ol>
 </section>
@@ -84,9 +92,9 @@
 <section>
 <h2>Questions</h2>
 <h3>How do I make a photo black and white?</h3>
-<p>Slide Saturation down to -100. All color is removed and the brightness of each pixel is kept.</p>
+<p>Tap Black and white, Mono, Silvertone, or Noir, or slide Saturation down to -100. All color is removed and the brightness of each pixel is kept.</p>
 <h3>Can I apply the same look to many photos?</h3>
-<p>Yes. Pick all of them. The preview shows the first one and the settings are applied to every photo when you save.</p>
+<p>Yes. Pick all of them: the settings go to every ticked photo. To give some photos a different look, untick the others first. Click a photo in the list to preview it.</p>
 <h3>Does this lower the quality?</h3>
 <p>PNG output is lossless. JPG and WebP are re-saved at the quality you choose, 90 by default, which is hard to tell from the original.</p>
 </section>

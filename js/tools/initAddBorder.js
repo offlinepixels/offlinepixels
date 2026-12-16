@@ -10,6 +10,7 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { addDownloadAll } from '../lib/addDownloadAll.js';
 import { sizeChange } from '../lib/sizeChange.js';
+import { addZoom } from '../lib/addZoom.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -60,7 +61,11 @@ $('tickall').addEventListener('change', () => { for (const r of rows) { r.tick.c
 
 // The selected image shows large, and its settings fill the controls.
 const view = $('bordview'), big = view.querySelector('canvas'), info = view.querySelector('p'), weight = view.querySelector('.weight');
+// Zooming in redraws the preview sharper, up to the photo's full size, so details can be checked up close.
+let detail = 900;
+const zoom = addZoom(big, { onDetail: z => { const d = Math.min(4000, Math.round(900 * z)); if (d !== detail) { detail = d; showBig(); } } });
 function select(r) {
+  if (r !== sel) zoom.reset();
   sel = r;
   for (const x of rows) x.li.classList.toggle('on', x === r);
   view.hidden = !r;
@@ -69,9 +74,10 @@ function select(r) {
   syncView();
   showBig();
 }
-function showBig() {
+// fast: while a slider moves, draw at the normal size so it keeps up.
+function showBig(fast) {
   if (!sel) return;
-  paint(big, sel, 900);
+  paint(big, sel, fast ? 900 : detail);
   info.textContent = `${said(sel)[0].toUpperCase() + said(sel).slice(1)}${rows.length > 1 ? `, image ${rows.indexOf(sel) + 1} of ${rows.length}` : ''}`;
   weight.replaceChildren(...(sel.size ? [`File size: ${formatBytes(sel.file.size)} to ${formatBytes(sel.size)} `, sizeChange(sel.file.size, sel.size)] : ['Working out the file size...']));
 }

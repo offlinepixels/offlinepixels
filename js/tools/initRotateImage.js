@@ -12,6 +12,7 @@ import { newCanvas } from '../lib/newCanvas.js';
 import { fitSize } from '../lib/fitSize.js';
 import { turnThumb } from '../lib/turnThumb.js';
 import { readQuality } from '../lib/readQuality.js';
+import { addZoom } from '../lib/addZoom.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -42,18 +43,23 @@ $('tickall').addEventListener('change', () => { for (const r of rows) { r.tick.c
 
 // The selected image shows larger, and its settings fill the controls.
 const view = $('turnview'), big = view.querySelector('canvas'), info = view.querySelector('p'), weight = view.querySelector('.weight');
-function select(r) {
+// Zoom wraps the whole preview frame, so a turned picture is never cut off; zooming in redraws it sharper.
+let detail = 640;
+const zoom = addZoom(view.querySelector('.stage'), { onDetail: z => { const d = Math.min(4000, Math.round(640 * z)); if (d !== detail) { detail = d; if (sel) select(sel, true); } } });
+function select(r, keepZoom) {
+  if (r !== sel && !keepZoom) zoom.reset();
   sel = r;
   for (const x of rows) x.li.classList.toggle('on', x === r);
   view.hidden = !r;
   if (!r) return;
   $('deg').value = r.t.deg; $('flipH').checked = r.t.flipH; $('flipV').checked = r.t.flipV;
   const { width, height } = fitSize(r.img.naturalWidth, r.img.naturalHeight, { maxW: 640, maxH: 640 });
-  big.width = width; big.height = height; delete big.dataset.angle; big.style.transition = 'none';
+  const sharp = fitSize(r.img.naturalWidth, r.img.naturalHeight, { maxW: detail, maxH: detail });
+  big.width = Math.min(sharp.width, r.img.naturalWidth); big.height = Math.min(sharp.height, r.img.naturalHeight); delete big.dataset.angle; big.style.transition = 'none';
   // Shown at a size that fits the preview box, so it never gets cut off.
   const stage = view.querySelector('.stage'), k = Math.min((stage.clientWidth - 24) / width, (stage.clientHeight - 24) / height);
   big.style.width = `${Math.round(width * k)}px`; big.style.height = `${Math.round(height * k)}px`;
-  big.getContext('2d').drawImage(r.img, 0, 0, width, height);
+  big.getContext('2d').drawImage(r.img, 0, 0, big.width, big.height);
   showBig(); big.offsetWidth; big.style.transition = '';
 }
 function showBig() {

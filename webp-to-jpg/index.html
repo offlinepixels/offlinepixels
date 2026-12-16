@@ -33,7 +33,7 @@
 <a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
 <nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
 </div></header>
-<main class="wrap tool w9">
+<main class="wrap tool w15">
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#convert">Image converters</a> / WebP to JPG</p>
 <h1>WebP to JPG</h1>
@@ -43,6 +43,8 @@
 <!-- tool -->
 <div class="box">
 <label>WebP images (choose or drop here) <input type="file" id="files" accept="image/webp,.webp" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
 <input type="hidden" id="format" value="image/jpeg">
 <label>Quality <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
 <button id="go">Convert to JPG</button>
@@ -61,6 +63,7 @@
 <h2>How to convert WebP to JPG</h2>
 <ol class="steps">
 <li>Choose or drop one or more WebP images.</li>
+<li>Each image gets a row with its new file size. Untick any you want to skip.</li>
 <li>Set the quality if you like, then press Convert.</li>
 <li>Download each JPG file or all of them as a ZIP.</li>
 </ol>

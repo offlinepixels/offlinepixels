@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>Round Image Corners or Circle, No Upload | OfflinePixels</title>
-<meta name="description" content="Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.">
+<meta name="description" content="Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG or WebP with see-through corners. Nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="Round Image Corners or Circle, No Upload | OfflinePixels">
-<meta property="og:description" content="Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.">
+<meta property="og:description" content="Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG or WebP with see-through corners. Nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/round-corners/">
 <meta property="og:url" content="https://offlinepixels.com/round-corners/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,14 +26,14 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Round image corners","description":"Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG with transparent corners. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rounded corners or a full circle","Transparent corners","Batch processing","PNG output","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/round-corners/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a circle profile picture?","acceptedAnswer":{"@type":"Answer","text":"Crop the photo to a square first, then set Roundness to 50 percent here. The result is a circle with a transparent background."}},{"@type":"Question","name":"Why is the result always a PNG?","acceptedAnswer":{"@type":"Answer","text":"The cut corners must be transparent, and JPG cannot store transparency. PNG keeps the corners clear on any background."}},{"@type":"Question","name":"Will the corners look jagged?","acceptedAnswer":{"@type":"Answer","text":"No. The edge is smoothed (anti-aliased) by the browser, so curves look clean at any size."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Round image corners","item":"https://offlinepixels.com/round-corners/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Round image corners","description":"Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG or WebP with see-through corners. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Rounded corners or a perfect circle from the middle","Transparent corners","Optional border along the rounded edge: one color, a gradient, or each corner its own color, blended smoothly","Zoomable live preview","Batch processing with tick boxes","PNG or WebP output","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/round-corners/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a circle profile picture?","acceptedAnswer":{"@type":"Answer","text":"Pick Perfect circle as the shape. It cuts the largest circle from the middle of the photo, so you do not need to crop it first. The result has a see-through background."}},{"@type":"Question","name":"Why PNG or WebP and not JPG?","acceptedAnswer":{"@type":"Answer","text":"The cut corners must be see-through, and JPG cannot store that. PNG and WebP keep the corners clear on any background. WebP files are usually smaller."}},{"@type":"Question","name":"Will the corners look jagged?","acceptedAnswer":{"@type":"Answer","text":"No. The edge is smoothed (anti-aliased) by the browser, so curves look clean at any size."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Round image corners","item":"https://offlinepixels.com/round-corners/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
 <nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
 </div></header>
-<main class="wrap tool w9">
+<main class="wrap tool w19">
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Round image corners</p>
 <h1>Round image corners</h1>
@@ -43,11 +43,50 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<label>Roundness <input type="range" id="radius" min="0" max="50" value="12" oninput="this.nextElementSibling.value=this.value"> <output>12</output> percent</label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="roundview" class="bordview" hidden><canvas aria-label="Preview of the rounded image"></canvas><p></p><div class="weight" aria-live="polite"></div></div>
+<p id="allhead" class="allhead" hidden><strong>The shape goes on the selected image and the ticked ones.</strong> Each image keeps its own, so you can untick some and give them another.</p>
+<label>Shape
+<select id="shape">
+<option value="rounded">Rounded corners</option>
+<option value="circle">Perfect circle (from the middle of the picture)</option>
+</select></label>
+<label id="radiusRow">Roundness <input type="range" id="radius" min="0" max="50" value="12"> <output>12</output> percent</label>
+<label>Border <input type="range" id="border" min="0" max="10" step="0.5" value="0"> <output>0</output> percent</label>
+<label id="bfillRow" hidden>Border fill
+<select id="fill">
+<option value="solid">One color</option>
+<option value="gradient">Gradient</option>
+<option value="corners">Each corner its own color</option>
+</select></label>
+<label id="bcolorRow" hidden><span id="bcolorLabel">Border color</span> <input type="color" id="bcolor" value="#ffffff"></label>
+<label id="bcolor2Row" hidden>To <input type="color" id="bcolor2" value="#3b5bdb"></label>
+<label id="dirRow" hidden>Direction
+<select id="dir">
+<option value="down">Top to bottom</option>
+<option value="right">Left to right</option>
+<option value="diag">Top left to bottom right</option>
+<option value="diag2">Bottom left to top right</option>
+<option value="radial">From the center out</option>
+</select></label>
+<div id="cornerRow" class="sidegrid" hidden>
+<label>Top left <input type="color" id="ctl" value="#ff5f6d" aria-label="Top left color"></label>
+<label>Top right <input type="color" id="ctr" value="#ffc371" aria-label="Top right color"></label>
+<label>Bottom right <input type="color" id="cbr" value="#47c7a8" aria-label="Bottom right color"></label>
+<label>Bottom left <input type="color" id="cbl" value="#5b6cf2" aria-label="Bottom left color"></label>
+<label class="blendrow"><input type="checkbox" id="blend" checked> Blend the colors smoothly around the ring</label>
+</div>
+<label>Save as
+<select id="format">
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP (smaller)</option>
+</select></label>
+<label id="qualityRow" hidden>Quality <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
 <button id="go">Round corners</button>
 </div>
 <ul id="out"></ul>
-<p class="note">50 percent gives a circle on a square image and an oval on other shapes. For a perfect circle, crop the image to a square first. The result is always a PNG, because JPG cannot store transparent corners.</p>
+<p class="note">50 percent gives a circle on a square image and an oval on other shapes. Perfect circle cuts the largest circle from the middle of any picture. A border follows the rounded edge and sits inside it, so the image keeps its size. The result is a PNG or WebP, because JPG cannot store see-through corners.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -61,8 +100,10 @@
 <h2>How to round the corners of an image</h2>
 <ol class="steps">
 <li>Choose or drop one or more images.</li>
-<li>Slide Roundness. 50 percent makes a circle.</li>
-<li>Press Round corners and download the PNG files.</li>
+<li>Pick Rounded corners and slide Roundness, or pick Perfect circle. The preview shows the selected image, and you can zoom in to check the edges.</li>
+<li>Slide Border to add a ring along the edge, then pick one color, a gradient, or a color for each corner.</li>
+<li>To give some images another shape, untick the others, then change the settings.</li>
+<li>Press Round corners and download the PNG or WebP files.</li>
 </ol>
 </section>
 <section>
@@ -72,9 +113,9 @@
 <section>
 <h2>Questions</h2>
 <h3>How do I make a circle profile picture?</h3>
-<p>Crop the photo to a square first, then set Roundness to 50 percent here. The result is a circle with a transparent background.</p>
-<h3>Why is the result always a PNG?</h3>
-<p>The cut corners must be transparent, and JPG cannot store transparency. PNG keeps the corners clear on any background.</p>
+<p>Pick Perfect circle as the shape. It cuts the largest circle from the middle of the photo, so you do not need to crop it first. The result has a see-through background.</p>
+<h3>Why PNG or WebP and not JPG?</h3>
+<p>The cut corners must be see-through, and JPG cannot store that. PNG and WebP keep the corners clear on any background. WebP files are usually smaller.</p>
 <h3>Will the corners look jagged?</h3>
 <p>No. The edge is smoothed (anti-aliased) by the browser, so curves look clean at any size.</p>
 </section>

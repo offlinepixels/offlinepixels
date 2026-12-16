@@ -6,7 +6,7 @@ export function countToolUse() {
   go.addEventListener('click', () => {
     try {
       const used = JSON.parse(localStorage.getItem('quest') || '{}');
-      // Remember the tool's color class (w1 to w12) so its quest badge shows in that color.
+      // Remember the tool's color class (w1 to w20) so its quest badge shows in that color.
       used[tool] = (document.querySelector('main').className.match(/\bw\d+\b/) || [''])[0];
       localStorage.setItem('quest', JSON.stringify(used));
     } catch { /* storage is off (private mode): the quest just does not count */ }

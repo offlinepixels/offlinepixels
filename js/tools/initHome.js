@@ -29,6 +29,8 @@ q.placeholder = `Search all ${cards.length} tools`;
 q.form.hidden = false;
 // Search and the category chips work together: a tool shows when it matches the words and sits in the chosen category.
 const chips = [...$('chips').children];
+// Each section heading counts its own cards, so the number is right when tools are added.
+for (const g of groups) { const c = g.querySelector('.count'), n = g.querySelectorAll('.grid li').length; if (c) c.textContent = `${n} ${n === 1 ? 'tool' : 'tools'}`; }
 // Each chip shows how many tools its category holds, counted from the cards so the numbers never go stale.
 for (const b of chips) { const n = b.querySelector('b'); if (n) n.textContent = b.dataset.cat ? document.querySelectorAll(`#${b.dataset.cat} .grid li`).length : cards.length; }
 let cat = '';

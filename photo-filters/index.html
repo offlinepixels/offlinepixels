@@ -26,14 +26,14 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo filters","description":"Free photo filters: black and white, noir, sepia, vintage, warm, cool, vivid, and more. Preview on your own photo, many images at once, nothing uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, invert","Preview every look on your own photo","Strength slider","Batch filtering","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/photo-filters/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which filters are there?","acceptedAnswer":{"@type":"Answer","text":"Black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, and invert. Each one shows as a small preview of your own photo, and the strength slider makes it softer or stronger."}},{"@type":"Question","name":"Can I filter many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like. The look you choose is applied to every photo, and you can download them one by one or all as a ZIP."}},{"@type":"Question","name":"Does it lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The pixels are recolored at full size, nothing is resized. Saving as PNG keeps every detail. JPG and WebP use the quality you set."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Photo filters","item":"https://offlinepixels.com/photo-filters/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo filters","description":"Free photo filters: black and white, noir, sepia, vintage, warm, cool, vivid, and more. Preview on your own photo, many images at once, nothing uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Black and white, mono, silvertone, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, invert","Preview every look on your own photo","Zoomable live preview","Strength slider","Batch filtering with tick boxes","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/photo-filters/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which filters are there?","acceptedAnswer":{"@type":"Answer","text":"Black and white, mono, silvertone, noir, sepia, vintage, warm, cool, vivid (also warm and cool), fade, dramatic (also warm and cool), and invert. Each one shows as a small preview of your own photo, and the strength slider makes it softer or stronger."}},{"@type":"Question","name":"Can I filter many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick as many as you like: the look goes on every ticked photo. To give some photos a different look, untick the others first. Download them one by one or all as a ZIP."}},{"@type":"Question","name":"Does it lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The pixels are recolored at full size, nothing is resized. Saving as PNG keeps every detail. JPG and WebP use the quality you set."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Photo filters","item":"https://offlinepixels.com/photo-filters/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
 <nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
 </div></header>
-<main class="wrap tool w4">
+<main class="wrap tool w16">
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Photo filters</p>
 <h1>Photo filters</h1>
@@ -43,8 +43,13 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<div id="looks" class="looks" role="group" aria-label="Look"></div>
-<canvas id="view" class="view" hidden></canvas>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="filterview" class="bordview" hidden><canvas aria-label="Preview of the filtered image"></canvas><p></p><div class="weight" aria-live="polite"></div></div>
+<p id="allhead" class="allhead" hidden><strong>The look goes on the selected image and the ticked ones.</strong> Each image keeps its own look, so you can untick some and give them another.</p>
+<p class="lookhead"><strong>Looks</strong> (tap one to try it on the selected photo)</p>
+<div id="looks" class="looks strip" role="group" aria-label="Look"></div>
+<input type="hidden" id="look" value="bw" data-keep>
 <label>Strength <input type="range" id="strength" min="0" max="100" value="100"> <output>100</output></label>
 <label>Format
 <select id="format">
@@ -57,7 +62,7 @@
 <button id="go">Save filtered images</button>
 </div>
 <ul id="out"></ul>
-<p class="note">The previews use the first image. The look you pick is applied to every image at full size.</p>
+<p class="note">Click an image in the list to preview it and see its own look. Pinch or use the zoom buttons to check details up close. Each look is applied at full size when you save.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -71,7 +76,8 @@
 <h2>How to add a filter to a photo</h2>
 <ol class="steps">
 <li>Choose or drop one or more photos.</li>
-<li>Tap a look: black and white, sepia, vintage, and more. Use Strength to make it softer.</li>
+<li>Tap a look: black and white, mono, sepia, vintage, vivid, dramatic, and more. Use Strength to make it softer, and pinch or zoom the preview to check details.</li>
+<li>To give some photos a different look, untick the others, then pick another look.</li>
 <li>Press Save filtered images, then download each one or all of them as a ZIP.</li>
 </ol>
 </section>
@@ -82,9 +88,9 @@
 <section>
 <h2>Questions</h2>
 <h3>Which filters are there?</h3>
-<p>Black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, and invert. Each one shows as a small preview of your own photo, and the strength slider makes it softer or stronger.</p>
+<p>Black and white, mono, silvertone, noir, sepia, vintage, warm, cool, vivid (also warm and cool), fade, dramatic (also warm and cool), and invert. Each one shows as a small preview of your own photo, and the strength slider makes it softer or stronger.</p>
 <h3>Can I filter many photos at once?</h3>
-<p>Yes. Pick as many as you like. The look you choose is applied to every photo, and you can download them one by one or all as a ZIP.</p>
+<p>Yes. Pick as many as you like: the look goes on every ticked photo. To give some photos a different look, untick the others first. Download them one by one or all as a ZIP.</p>
 <h3>Does it lower the quality?</h3>
 <p>The pixels are recolored at full size, nothing is resized. Saving as PNG keeps every detail. JPG and WebP use the quality you set.</p>
 </section>

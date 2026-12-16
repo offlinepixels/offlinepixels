@@ -11,7 +11,7 @@ body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sa
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
-/* Tool colors: each tool has one color (w1 to w12), solid on its home card icon and as a faint tint on its tool box and links to it. */
+/* Tool colors: each tool has one color (w1 to w20), solid on its home card icon and as a faint tint on its tool box and links to it. */
 :root{--wc:16%;--wl:55%}
 /* Each tool is tied to one of the twelve sample pictures and takes its color from it: red monster, rose goose, green deer,
    silver rabbit, amber toast, acid sun, cream doll, orange squirrel, blue poodle, tan robot, mint bunny, lilac waves. */
@@ -27,7 +27,15 @@ a{color:var(--accent)}
 .w10{--w:#c39a6b;--img:url(../img/sample-10.webp);--pos:50% 28%}
 .w11{--w:#8fd0c4;--img:url(../img/sample-11.webp);--pos:50% 46%}
 .w12{--w:#c9a4f0;--img:url(../img/sample-12.webp);--pos:50% 50%}
-.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
+.w13{--w:#2f7dbb;--img:url(../img/sample-13.webp);--pos:50% 40%}
+.w14{--w:#ec5f8a;--img:url(../img/sample-14.webp);--pos:50% 36%}
+.w15{--w:#6f7cf2;--img:url(../img/sample-15.webp);--pos:50% 42%}
+.w16{--w:#a77fe0;--img:url(../img/sample-16.webp);--pos:50% 50%}
+.w17{--w:#9ccf5f;--img:url(../img/sample-17.webp);--pos:50% 34%}
+.w18{--w:#3aa58c;--img:url(../img/sample-18.webp);--pos:50% 34%}
+.w19{--w:#f59fb0;--img:url(../img/sample-19.webp);--pos:50% 32%}
+.w20{--w:#c97a3d;--img:url(../img/sample-20.webp);--pos:55% 52%}
+.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12,.w13,.w14,.w15,.w16,.w17,.w18,.w19,.w20{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
 
 /* Site header and footer */
 header.site{border-bottom:1px solid var(--line)}
@@ -818,3 +826,34 @@ dialog.ask{text-align:left}
 .gaprow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .gaprow label{margin:6px 0}
 .sidegrid .blendrow{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px}
+.looks.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:6px 0 10px;scrollbar-width:thin}
+.looks.strip .look{flex:none;width:84px;scroll-snap-align:start}
+.looks.strip:not(.ready) .look{width:auto}
+.lookhead{margin:12px 0 0;font-size:14px}
+.zoombox{position:relative;width:fit-content;max-width:100%;overflow:hidden;border-radius:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.zoombox.zoomed{touch-action:none;cursor:grab}
+.zoombox.zoomed:active{cursor:grabbing}
+.zoominner{transform-origin:0 0}
+.zoominner>canvas{display:block;margin:0}
+.zoombar{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgb(22 22 26/.78);color:#f2f2f5}
+.zoombar button{min-width:32px;height:32px;padding:0 10px;border:0;border-radius:999px;background:none!important;color:#f2f2f5;font-weight:700;font-size:16px;line-height:1}
+.zoombar button:hover{background:rgb(255 255 255/.16)!important;color:#fff}
+.zoombar button[data-z=fit]{font-size:13px}
+.zoomlevel{min-width:44px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.turnview .zoombox{width:100%;max-width:420px;border-radius:10px}
+.zoombox:has(#preview){margin:6px 0 12px}
+.zoominner>#preview{margin:0}
+/* Busy spinner: a turning ring for work that takes a while (AVIF saving and so on). The text beside it says what is happening, so it can stand still under reduced motion. */
+.spin{display:inline-block;width:.9em;height:.9em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-.12em;margin-right:6px;opacity:.75;flex:none}
+@media (prefers-reduced-motion:no-preference){.spin{animation:spin .8s linear infinite}}
+@keyframes spin{to{rotate:360deg}}
+#out li.busy{display:flex;align-items:center;gap:2px;padding:12px;color:var(--mute)}
+/* PNG to SVG preview: SVG or original, over a checkerboard so see-through parts show. */
+.bordview img{display:block;max-width:100%;max-height:480px;border-radius:6px;background:repeating-conic-gradient(#e9ece9 0 25%,#fff 0 50%) 0 0/14px 14px;outline:1px solid var(--line)}
+#svgview{position:relative}
+#svgview .zoombox{width:100%}
+#svgview img{width:100%;height:auto;object-fit:contain;aspect-ratio:var(--ar,auto)}
+.svgshow{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.svgshow button{background:none;color:inherit;border:0;border-radius:0;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:0}
+.svgshow button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#svgview .tracing{position:absolute;left:10px;top:52px;display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}

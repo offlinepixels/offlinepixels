@@ -11,11 +11,11 @@
   gtag('js', new Date());
 </script>
 <title>SVG to PNG Converter at Any Size, No Upload | OfflinePixels</title>
-<meta name="description" content="Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.">
+<meta name="description" content="Convert SVG files to sharp PNG, JPG, or WebP images at any width you choose. Free, runs in your browser, nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OfflinePixels">
 <meta property="og:title" content="SVG to PNG Converter at Any Size, No Upload | OfflinePixels">
-<meta property="og:description" content="Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:description" content="Convert SVG files to sharp PNG, JPG, or WebP images at any width you choose. Free, runs in your browser, nothing is uploaded.">
 <link rel="canonical" href="https://offlinepixels.com/svg-to-png/">
 <meta property="og:url" content="https://offlinepixels.com/svg-to-png/">
 <meta property="og:image" content="https://offlinepixels.com/img/og.png">
@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SVG to PNG","description":"Convert SVG files to sharp PNG or JPG images at any width you choose. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["SVG to PNG or JPG","Any output width","Keeps transparency","Batch conversion","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/svg-to-png/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the PNG be blurry if I make it large?","acceptedAnswer":{"@type":"Answer","text":"No. The SVG is drawn directly at the width you choose, so lines and text stay crisp even at 4000 pixels wide."}},{"@type":"Question","name":"Is the background transparent?","acceptedAnswer":{"@type":"Answer","text":"Yes, for PNG. Areas the SVG leaves empty stay transparent. JPG cannot store transparency, so they become white."}},{"@type":"Question","name":"Why does my SVG look different?","acceptedAnswer":{"@type":"Answer","text":"SVGs that load fonts or pictures from other files or websites cannot be drawn with those parts for security reasons. Convert text to outlines in your design app, or embed the pictures, then try again."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image converters","item":"https://offlinepixels.com/#convert"},{"@type":"ListItem","position":3,"name":"SVG to PNG","item":"https://offlinepixels.com/svg-to-png/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SVG to PNG","description":"Convert SVG files to sharp PNG, JPG, or WebP images at any width you choose. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Convert SVG to PNG, JPG, or WebP","Size as set, 2x, 4x, or any width","Sharp at any size","Zoomable live preview","Batch conversion with tick boxes","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/svg-to-png/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the PNG be blurry if I make it large?","acceptedAnswer":{"@type":"Answer","text":"No. The SVG is drawn directly at the width you choose, so lines and text stay crisp even at 4000 pixels wide."}},{"@type":"Question","name":"Is the background transparent?","acceptedAnswer":{"@type":"Answer","text":"Yes, for PNG. Areas the SVG leaves empty stay transparent. JPG cannot store transparency, so they get the background color you pick (white unless you change it). WebP keeps them transparent too."}},{"@type":"Question","name":"Why does my SVG look different?","acceptedAnswer":{"@type":"Answer","text":"SVGs that load fonts or pictures from other files or websites cannot be drawn with those parts for security reasons. Convert text to outlines in your design app, or embed the pictures, then try again."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image converters","item":"https://offlinepixels.com/#convert"},{"@type":"ListItem","position":3,"name":"SVG to PNG","item":"https://offlinepixels.com/svg-to-png/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -37,18 +37,31 @@
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#convert">Image converters</a> / SVG to PNG</p>
 <h1>SVG to PNG</h1>
-<p class="lead">Turn SVG logos, icons, and drawings into PNG or JPG images. Pick any width and the result stays sharp, because the SVG is drawn fresh at that size.</p>
+<p class="lead">Turn SVG logos, icons, and drawings into PNG, JPG, or WebP images. Pick any width and the result stays sharp, because the SVG is drawn fresh at that size.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
 <div class="box">
 <label>SVG files (choose or drop here) <input type="file" id="files" accept="image/svg+xml,.svg" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked SVG files"></ul></div>
+<div id="svgview" class="bordview" hidden><canvas aria-label="Preview of the selected SVG"></canvas><p></p><div class="weight" aria-live="polite"></div></div>
+<p id="allhead" class="allhead" hidden><strong>The settings go on the selected SVG and the ticked ones.</strong> Each SVG keeps its own, so you can untick some and give them others.</p>
+<label>Size
+<select id="size">
+<option value="1">As set in the SVG</option>
+<option value="2">2x (sharper on phones and Retina screens)</option>
+<option value="4">4x (for print or big screens)</option>
+<option value="custom">Custom width</option>
+</select></label>
+<label id="widthRow" hidden>Width in pixels <input type="number" id="width" min="1" max="16000" placeholder="for example 1024"></label>
 <label>Format
 <select id="format">
-<option value="image/png">PNG</option>
+<option value="image/png">PNG (keeps see-through parts)</option>
 <option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP (smaller, keeps see-through parts)</option>
 </select></label>
-<label>Width in pixels <input type="number" id="width" min="1" max="16000" placeholder="as set in SVG"></label>
+<label id="bgRow" hidden>Background <input type="color" id="bg" value="#ffffff"></label>
 <button id="go">Convert</button>
 </div>
 <ul id="out"></ul>
@@ -56,6 +69,7 @@
 <section class="relatedtools">
 <h2>Related tools</h2>
 <ul class="related">
+<li><a class="w20" href="/png-to-svg/">PNG to SVG</a></li>
 <li><a class="w8" href="/favicon-generator/">Favicon generator</a></li>
 <li><a class="w6" href="/png-to-webp/">PNG to WebP</a></li>
 <li><a class="w6" href="/convert-image/">Convert image</a></li>
@@ -64,8 +78,9 @@
 <section>
 <h2>How to convert SVG to PNG</h2>
 <ol class="steps">
-<li>Choose or drop one or more SVG files.</li>
-<li>Type a width in pixels, or leave it blank for the size set in the SVG.</li>
+<li>Choose or drop one or more SVG files. Each gets a row with its size, and the selected one shows in the preview.</li>
+<li>Pick a size (as set, 2x, 4x, or a custom width) and a format. Zoom into the preview to check the edges.</li>
+<li>To give some files other settings, untick the others, then change the settings.</li>
 <li>Press Convert, then download each image or all of them as a ZIP.</li>
 </ol>
 </section>
@@ -78,7 +93,7 @@
 <h3>Will the PNG be blurry if I make it large?</h3>
 <p>No. The SVG is drawn directly at the width you choose, so lines and text stay crisp even at 4000 pixels wide.</p>
 <h3>Is the background transparent?</h3>
-<p>Yes, for PNG. Areas the SVG leaves empty stay transparent. JPG cannot store transparency, so they become white.</p>
+<p>Yes, for PNG. Areas the SVG leaves empty stay transparent. JPG cannot store transparency, so they get the background color you pick (white unless you change it). WebP keeps them transparent too.</p>
 <h3>Why does my SVG look different?</h3>
 <p>SVGs that load fonts or pictures from other files or websites cannot be drawn with those parts for security reasons. Convert text to outlines in your design app, or embed the pictures, then try again.</p>
 </section>

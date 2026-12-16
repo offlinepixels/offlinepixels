@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>PNG to SVG Converter, Trace Logos, No Upload | OfflinePixels</title>
+<meta name="description" content="Convert PNG, JPG, or WebP images to SVG. Trace logos and icons into sharp shapes, with a live preview to compare. Free, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="PNG to SVG Converter, Trace Logos, No Upload | OfflinePixels">
+<meta property="og:description" content="Convert PNG, JPG, or WebP images to SVG. Trace logos and icons into sharp shapes, with a live preview to compare. Free, nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/png-to-svg/">
+<meta property="og:url" content="https://offlinepixels.com/png-to-svg/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"PNG to SVG","description":"Convert PNG, JPG, or WebP images to SVG. Trace logos and icons into sharp shapes, with a live preview to compare. Free, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Trace PNG, JPG, and WebP into SVG shapes","Choose the number of colors and the detail","Or keep the exact pixels inside an SVG","Zoomable live preview with the original to compare","Batch conversion with tick boxes","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/png-to-svg/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the SVG look exactly like my PNG?","acceptedAnswer":{"@type":"Answer","text":"Traced SVGs are redrawn as flat shapes, so they look best for logos, icons, and simple art. Photos turn into a poster-like picture. If you need the exact look, choose Keep exact pixels, which puts the picture itself inside an SVG file."}},{"@type":"Question","name":"How many colors should I use?","acceptedAnswer":{"@type":"Answer","text":"Use about as many as your logo has, plus a few for smooth edges: 4 to 16 for most logos and icons. More colors keep more shading but make the file bigger. Watch the preview and zoom in to check."}},{"@type":"Question","name":"Can I scale the SVG up without blur?","acceptedAnswer":{"@type":"Answer","text":"Yes, when it is traced. The shapes are drawn fresh at any size, so a traced logo stays sharp on a poster. An SVG that keeps the exact pixels blurs like the original PNG when it is enlarged."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image converters","item":"https://offlinepixels.com/#convert"},{"@type":"ListItem","position":3,"name":"PNG to SVG","item":"https://offlinepixels.com/png-to-svg/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels <span class="beta">Beta</span></a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w20">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#convert">Image converters</a> / PNG to SVG</p>
+<h1>PNG to SVG</h1>
+<p class="lead">Turn PNG, JPG, or WebP logos, icons, and drawings into SVG. Tracing redraws the picture as shapes, so it stays sharp at any size. Compare it with the original before you save.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>Images (choose or drop here) <input type="file" id="files" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="svgview" class="bordview" hidden>
+<div class="svgshow" role="group" aria-label="Show"><button type="button" data-show="svg" aria-pressed="true">SVG</button><button type="button" data-show="original" aria-pressed="false">Original</button></div>
+<img alt="Preview of the selected image">
+<span class="tracing" hidden><span class="spin" aria-hidden="true"></span>Tracing...</span>
+<p></p></div>
+<p id="allhead" class="allhead" hidden><strong>The settings go on the selected image and the ticked ones.</strong> Each image keeps its own, so you can untick some and give them others.</p>
+<label>Style
+<select id="mode">
+<option value="trace">Trace into shapes (sharp at any size, best for logos)</option>
+<option value="embed">Keep exact pixels (the picture inside an SVG)</option>
+</select></label>
+<label id="colorsRow">Colors <input type="range" id="colors" min="2" max="64" value="16"> <output>16</output></label>
+<label id="detailRow">Detail
+<select id="detail">
+<option value="0.5">Smooth (cleaner shapes, smaller file)</option>
+<option value="1" selected>Normal</option>
+<option value="2">Fine (more small detail, bigger file)</option>
+</select></label>
+<button id="go">Convert to SVG</button>
+</div>
+<ul id="out"></ul>
+<p class="note">Tracing works best on logos, icons, and flat art with clear edges. Photos come out poster-like. Big pictures are traced at 1000 pixels, then scaled back to their full size.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w8" href="/svg-to-png/">SVG to PNG</a></li>
+<li><a class="w8" href="/favicon-generator/">Favicon generator</a></li>
+<li><a class="w6" href="/convert-image/">Convert image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to convert PNG to SVG</h2>
+<ol class="steps">
+<li>Choose or drop one or more PNG, JPG, or WebP images.</li>
+<li>Pick Trace into shapes, set the colors and detail, and check the preview. Tap Original to compare, and zoom in to see the edges.</li>
+<li>To give some images other settings, untick the others, then change the settings.</li>
+<li>Press Convert to SVG, then download each file or all of them as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your browser traces each picture with ImageTracer, an open source tracer that comes with this page and runs on your device. Nothing is uploaded. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Will the SVG look exactly like my PNG?</h3>
+<p>Traced SVGs are redrawn as flat shapes, so they look best for logos, icons, and simple art. Photos turn into a poster-like picture. If you need the exact look, choose Keep exact pixels, which puts the picture itself inside an SVG file.</p>
+<h3>How many colors should I use?</h3>
+<p>Use about as many as your logo has, plus a few for smooth edges: 4 to 16 for most logos and icons. More colors keep more shading but make the file bigger. Watch the preview and zoom in to check.</p>
+<h3>Can I scale the SVG up without blur?</h3>
+<p>Yes, when it is traced. The shapes are drawn fresh at any size, so a traced logo stays sharp on a poster. An SVG that keeps the exact pixels blurs like the original PNG when it is enlarged.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initPngToSvg.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

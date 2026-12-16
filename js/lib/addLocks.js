@@ -4,7 +4,7 @@ const SHUT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke
 const OPEN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shackle" d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
 
 export function addLocks() {
-  const fields = [...document.querySelectorAll('main.tool #format, main.tool #quality')]; // format first: changing it may reset quality
+  const fields = [...document.querySelectorAll('main.tool #format, main.tool #quality')].filter(el => el.type !== 'hidden'); // format first: changing it may reset quality. A fixed (hidden) format has nothing to lock.
   const restore = [];
   for (const el of fields) {
     const key = `lock:${location.pathname}:${el.id}`, what = el.id === 'quality' ? 'quality' : 'format';

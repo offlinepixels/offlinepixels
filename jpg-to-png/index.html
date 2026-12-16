@@ -43,6 +43,8 @@
 <!-- tool -->
 <div class="box">
 <label>JPG images (choose or drop here) <input type="file" id="files" accept="image/jpeg,.jpg,.jpeg" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
 <input type="hidden" id="format" value="image/png">
 <button id="go">Convert to PNG</button>
 </div>
@@ -51,7 +53,7 @@
 <section class="relatedtools">
 <h2>Related tools</h2>
 <ul class="related">
-<li><a class="w4" href="/png-to-jpg/">PNG to JPG</a></li>
+<li><a class="w18" href="/png-to-jpg/">PNG to JPG</a></li>
 <li><a class="w12" href="/jpg-to-webp/">JPG to WebP</a></li>
 <li><a class="w6" href="/convert-image/">Convert image</a></li>
 </ul>
@@ -60,6 +62,7 @@
 <h2>How to convert JPG to PNG</h2>
 <ol class="steps">
 <li>Choose or drop one or more JPG images.</li>
+<li>Each image gets a row with its new file size. Untick any you want to skip.</li>
 <li>Press Convert.</li>
 <li>Download each PNG file or all of them as a ZIP.</li>
 </ol>

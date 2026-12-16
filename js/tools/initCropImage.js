@@ -1,5 +1,6 @@
 // Wires the crop-image page: one row per picked image with a Crop tick box. Dragging the box (corners, edges, or the whole box) or typing numbers crops the selected image and every ticked one the same way; each image keeps the crop it was given.
 import { track } from '../lib/track.js';
+import { addZoom } from '../lib/addZoom.js';
 import { loadImage } from '../lib/loadImage.js';
 import { drawCropPreview } from '../lib/drawCropPreview.js';
 import { cropImageToBlob } from '../lib/cropImageToBlob.js';
@@ -64,12 +65,18 @@ function draw() {
   F.forEach(k => { $(k).value = a[k]; });
   $('cropinfo').textContent = rows.length > 1 ? `Editing image ${rows.indexOf(sel) + 1} of ${rows.length}: ${sel.file.name}` : '';
 }
-function select(r) {
+// Zoom: pinch, buttons, or Ctrl + scroll. Zoomed in, a drag on the crop box edits it and a drag outside it moves the picture. The preview is redrawn sharper as it zooms.
+let detail = 720;
+const ownsDrag = e => !!sel && (zoom.scale() === 1 || (sel.rect && !!cropHandleAt(sel.rect, toImg(e), tol(e))));
+const zoom = addZoom(cv, { owns: ownsDrag, onDetail: z => { const d = Math.min(4000, Math.round(720 * z)); if (d !== detail) { detail = d; if (sel) select(sel, true); } } });
+cv.hidden = false; zoom.box.hidden = true;
+function select(r, keepZoom) {
+  if (r !== sel && !keepZoom) zoom.reset();
   sel = r;
   for (const x of rows) x.li.classList.toggle('on', x === r);
-  cv.hidden = !r;
+  zoom.box.hidden = !r;
   if (!r) return;
-  const s = Math.min(1, 720 / r.img.naturalWidth);
+  const s = Math.min(1, detail / r.img.naturalWidth);
   cv.width = Math.round(r.img.naturalWidth * s); cv.height = Math.round(r.img.naturalHeight * s);
   draw();
 }
@@ -173,7 +180,7 @@ $('shape').addEventListener('change', () => {
 });
 
 cv.addEventListener('pointerdown', e => {
-  if (!sel) return;
+  if (!sel || !ownsDrag(e)) return;
   const p = toImg(e), part = sel.rect ? cropHandleAt(sel.rect, p, tol(e)) : null;
   drag = { p, part: part || 'new', r0: { ...rectOf(sel) } };
   cv.setPointerCapture(e.pointerId);
@@ -181,6 +188,7 @@ cv.addEventListener('pointerdown', e => {
 cv.addEventListener('pointermove', e => {
   if (!sel) return;
   const p = toImg(e);
+  if (drag && zoom.pinching()) { drag = null; return; } // a second finger means a pinch
   if (!drag) { cv.style.cursor = (sel.rect && CURSOR[cropHandleAt(sel.rect, p, tol(e))]) || 'crosshair'; return; }
   const W = sel.img.naturalWidth, H = sel.img.naturalHeight, r = ratio();
   if (drag.part !== 'new') { setRect(dragCrop(drag.r0, drag.part, p.x - drag.p.x, p.y - drag.p.y, r, W, H), drag.part === 'n' || drag.part === 's' ? 'h' : 'w'); return; }

@@ -43,6 +43,8 @@
 <!-- tool -->
 <div class="box">
 <label>PNG images (choose or drop here) <input type="file" id="files" accept="image/png,.png" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
 <input type="hidden" id="format" value="image/webp">
 <label>Quality <input type="range" id="quality" min="1" max="100" value="90" oninput="this.nextElementSibling.value=this.value"> <output>90</output></label>
 <button id="go">Convert to WebP</button>
@@ -61,6 +63,7 @@
 <h2>How to convert PNG to WebP</h2>
 <ol class="steps">
 <li>Choose or drop one or more PNG images.</li>
+<li>Each image gets a row with its new file size. Untick any you want to skip.</li>
 <li>Set the quality if you like, then press Convert.</li>
 <li>Download each WebP file or all of them as a ZIP.</li>
 </ol>

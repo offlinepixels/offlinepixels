@@ -16,6 +16,7 @@ import { takeKept } from '../lib/takeKept.js';
 import { setInputFiles } from '../lib/setInputFiles.js';
 import { watermarkFonts, fontFamily, fontString } from '../lib/watermarkFonts.js';
 import { track } from '../lib/track.js';
+import { addZoom } from '../lib/addZoom.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -57,7 +58,18 @@ $('tickall').addEventListener('change', () => { for (const r of rows) { r.tick.c
 
 // The selected image shows large, and its settings fill the controls.
 const view = $('markview'), big = view.querySelector('canvas'), info = view.querySelector('p:not(.draghint)'), weight = view.querySelector('.weight');
+// A pointer on the watermark drags it. At normal size a drag anywhere moves it; zoomed in, a drag off the watermark moves the picture instead.
+function onMark(e) {
+  if (!sel || !has(sel.t) || !spot) return false;
+  if (zoom.scale() === 1 || sel.t.where === 'tile') return zoom.scale() === 1;
+  const b = big.getBoundingClientRect(), fx = (e.clientX - b.left) / b.width, fy = (e.clientY - b.top) / b.height;
+  return Math.abs(fx - spot.x) <= spot.bw / 2 + 0.02 && Math.abs(fy - spot.y) <= spot.bh / 2 + 0.02;
+}
+// Zooming in redraws the preview sharper, up to the photo's full size.
+let detail = 900;
+const zoom = addZoom(big, { owns: onMark, onDetail: z => { const d = Math.min(4000, Math.round(900 * z)); if (d !== detail) { detail = d; showBig(); } } });
 function select(r) {
+  if (r !== sel) zoom.reset();
   sel = r;
   for (const x of rows) x.li.classList.toggle('on', x === r);
   view.hidden = !r;
@@ -70,14 +82,14 @@ function select(r) {
 let spot = null;
 function showBig() {
   if (!sel) return;
-  spot = paint(big, sel, 900);
+  spot = paint(big, sel, drag ? 900 : detail);
   info.textContent = `${said(sel.t)[0].toUpperCase() + said(sel.t).slice(1)}${rows.length > 1 ? `, image ${rows.indexOf(sel) + 1} of ${rows.length}` : ''}`;
   weight.replaceChildren(...(!has(sel.t) ? [] : sel.size ? [`File size: ${formatBytes(sel.file.size)} to ${formatBytes(sel.size)} `, sizeChange(sel.file.size, sel.size)] : ['Working out the file size...']));
 }
 // Drag the watermark on the preview with a mouse or a finger. The drag moves it from where it is now; a tiled watermark slides its whole pattern.
 let drag = null;
 big.addEventListener('pointerdown', e => {
-  if (!sel || !has(sel.t) || !spot) return;
+  if (!onMark(e)) return;
   e.preventDefault(); big.setPointerCapture(e.pointerId);
   const box = big.getBoundingClientRect();
   drag = { sx: e.clientX, sy: e.clientY, x: spot.x, y: spot.y, w: box.width, h: box.height, bw: Math.min(1, spot.bw) / 2, bh: Math.min(1, spot.bh) / 2 };
@@ -86,6 +98,7 @@ big.addEventListener('pointerdown', e => {
 });
 big.addEventListener('pointermove', e => {
   if (!drag) return;
+  if (zoom.pinching()) { drop(); return; } // a second finger means a pinch, not a drag
   // The whole watermark stays on the picture.
   const clamp = (v, half) => Math.min(1 - half, Math.max(half, v));
   sel.t.x = clamp(drag.x + (e.clientX - drag.sx) / drag.w, drag.bw); sel.t.y = clamp(drag.y + (e.clientY - drag.sy) / drag.h, drag.bh);
