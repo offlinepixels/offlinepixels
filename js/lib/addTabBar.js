@@ -20,6 +20,10 @@ export function addTabBar() {
   const nav = document.createElement('nav');
   nav.className = 'tabbar';
   nav.setAttribute('aria-label', 'Quick tools');
+  // The tabs sit in a strip that scrolls sideways on narrow phones, so they keep their size instead of shrinking.
+  const strip = document.createElement('div');
+  strip.className = 'tabstrip';
+  nav.append(strip);
   for (const [icon, label, href] of tabs) {
     const tab = document.createElement(href ? 'a' : 'button');
     if (href) {
@@ -41,7 +45,7 @@ export function addTabBar() {
     }
     tab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[icon]}</svg>`;
     tab.append(label);
-    nav.append(tab);
+    strip.append(tab);
   }
   // My files: only when this browser holds converted files. Opens a sheet, so there is no page to index.
   const mine = document.createElement('button');
@@ -53,7 +57,7 @@ export function addTabBar() {
   const recount = () => import('./countRecent.js').then(m => m.countRecent()).then(n => { mine.hidden = !n; badge.textContent = n > 99 ? '99+' : n; }, () => {});
   addEventListener('recentchange', recount);
   recount();
-  nav.append(mine);
+  strip.append(mine);
   document.body.append(nav);
   // The quick convert sheet was open before a reload: open it again.
   if (sessionStorage.getItem('quickOpen') && location.pathname !== '/convert-image/' && window.HTMLDialogElement) import('./openQuickConvert.js').then(m => m.openQuickConvert());

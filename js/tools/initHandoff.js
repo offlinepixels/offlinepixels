@@ -2,6 +2,7 @@
 import { takeStashedFiles } from '../lib/takeStashedFiles.js';
 import { setInputFiles } from '../lib/setInputFiles.js';
 import { addExampleButton } from '../lib/addExampleButton.js';
+import { showRelatedCards } from '../lib/showRelatedCards.js';
 import { addTabBar } from '../lib/addTabBar.js';
 import { showVersion } from '../lib/showVersion.js';
 import { countToolUse } from '../lib/countToolUse.js';
@@ -16,6 +17,7 @@ import { syncQuality } from '../lib/syncQuality.js';
 
 const input = document.querySelector('input[type=file]');
 addTabBar();
+showRelatedCards();
 showVersion();
 countToolUse();
 syncQuality();

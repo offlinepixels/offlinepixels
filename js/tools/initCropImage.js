@@ -134,14 +134,36 @@ const tiles = cropPresets.map(p => {
     if (p.shape) $('shape').value = p.shape;
     else if (shape() === 'circle') $('shape').value = 'rect';
     markTiles(); applyRatio();
+    drawer.close();
   };
   $('ratiotiles').append(btn);
   return { p, btn };
 });
+// The button in the form shows the current choice; the tiles live in a side drawer that slides out when it is tapped.
+const drawer = $('ratiodrawer');
 function markTiles() {
   const circle = shape() === 'circle';
-  for (const { p, btn } of tiles) btn.setAttribute('aria-pressed', p.ratio === $('ratio').value && (p.shape === 'circle') === circle);
+  let on = tiles[0];
+  for (const t of tiles) {
+    const pressed = t.p.ratio === $('ratio').value && (t.p.shape === 'circle') === circle;
+    t.btn.setAttribute('aria-pressed', pressed);
+    if (pressed) on = t;
+  }
+  $('ratiobtn').replaceChildren(on.btn.querySelector('.rpic').cloneNode(true), el('span', { className: 'rtlabel', textContent: on.p.ratio ? on.p.name : 'Aspect ratio' }));
+  $('ratiobtn').setAttribute('aria-label', `Aspect ratio: ${on.p.name}. Open the list`);
 }
+// A pull tab on the right edge of the screen: tap it, or drag it to the left, and the drawer slides out.
+const tab = $('ratiobtn'), open = () => { if (!drawer.open) { drawer.showModal(); drawer.querySelector('[aria-pressed=true]')?.focus(); } };
+let pullX = null;
+tab.onclick = open;
+tab.addEventListener('pointerdown', e => { pullX = e.clientX; });
+tab.addEventListener('pointermove', e => { if (pullX !== null && pullX - e.clientX > 24) { pullX = null; open(); } });
+addEventListener('pointerup', () => { pullX = null; });
+// The tab shows only while the crop tool is on screen, so it does not follow you into the reading below.
+new IntersectionObserver(([e]) => tab.classList.toggle('away', !e.isIntersecting)).observe(document.querySelector('main.tool .box'));
+drawer.querySelector('.drawerclose').onclick = () => drawer.close();
+// A tap on the dimmed page beside the drawer closes it.
+drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
 markTiles();
 $('shape').addEventListener('change', () => {
   if (shape() === 'circle' && ratio() !== 1) $('ratio').value = '1/1';

@@ -48,10 +48,12 @@
 <p id="allhead" class="allhead" hidden><strong>The box crops the ticked images.</strong> Click an image to edit it. Each image keeps the crop it was given, so you can untick some and crop them on their own.</p>
 <p id="cropinfo" class="cropinfo"></p>
 <canvas id="preview" width="0" height="0" hidden></canvas>
-<fieldset class="ratios"><legend>Aspect ratio</legend>
+<button type="button" id="ratiobtn" class="ratiotab" aria-haspopup="dialog" aria-controls="ratiodrawer"></button>
 <input type="hidden" id="ratio" value="">
+<dialog id="ratiodrawer" class="drawer" aria-labelledby="ratiohead">
+<div class="drawerhead"><h2 id="ratiohead">Aspect ratio</h2><button type="button" class="drawerclose" aria-label="Close">&times;</button></div>
 <div id="ratiotiles" class="ratiotiles"></div>
-</fieldset>
+</dialog>
 <label>Shape
 <select id="shape">
 <option value="rect">Rectangle</option>
@@ -65,6 +67,14 @@ Width <input type="number" id="w" min="1" size="5"> Height <input type="number" 
 <ul id="out"></ul>
 <p class="note">The output keeps the original format when possible. A circle or oval crop is saved as PNG (or WebP if the original is WebP) so its corners stay see-through. JPG has no transparency, so transparent areas become white.</p>
 <!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w9" href="/resize-image/">Resize image</a></li>
+<li><a class="w2" href="/rotate-image/">Rotate and flip image</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
 <section>
 <h2>How to crop an image</h2>
 <ol class="steps">
@@ -85,14 +95,6 @@ Width <input type="number" id="w" min="1" size="5"> Height <input type="number" 
 <p>Yes. Type the X and Y position and the width and height in pixels. The preview updates as you type.</p>
 <h3>Does cropping lower the quality?</h3>
 <p>The kept area stays at its original resolution. PNG output is lossless. JPG and WebP are saved at quality 92.</p>
-</section>
-<section>
-<h2>Related tools</h2>
-<ul class="related">
-<li><a class="w9" href="/resize-image/">Resize image</a></li>
-<li><a class="w2" href="/rotate-image/">Rotate and flip image</a></li>
-<li><a class="w1" href="/compress-image/">Compress image</a></li>
-</ul>
 </section>
 </main>
 <footer class="site"><div class="wrap">
