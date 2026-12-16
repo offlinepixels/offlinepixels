@@ -788,3 +788,23 @@ ul#out .fgroup .result .dl{width:auto;flex:none;padding:7px 12px}
 .markview canvas{cursor:grab;touch-action:none;user-select:none}
 .markview canvas.dragging{cursor:grabbing}
 .markview .draghint{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+.dpirow{cursor:default}
+.dpirow .rinfo{flex-basis:220px}
+.dpinew{color:var(--ink)}
+.dpisharp{display:inline-block;margin-left:2px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:600}
+.dpisharp.good{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.dpisharp.ok{background:#f3e7c9;color:#7a5a12}
+.dpisharp.low{background:#f6dcd6;color:#a23a22}
+#printRow input{width:90px}
+dialog.ask{width:min(380px,calc(100vw - 32px));padding:20px;border:0;border-top:4px solid var(--w,var(--accent));border-radius:14px;background-color:var(--bg);color:var(--ink)}
+dialog.ask::backdrop{background:rgb(14 14 17/.55)}
+.askq{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.35}
+.askd{margin:0;font-size:14px;color:var(--mute)}
+.askbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.askbtns button{padding:9px 18px;border-radius:999px;font-weight:700}
+.askno{border-color:var(--line);color:var(--ink)}
+.askyes.danger{background-color:#b3261e;border-color:#b3261e;color:#fff}
+.askyes.danger:hover{background-color:#8f1d17;border-color:#8f1d17}
+@media (prefers-reduced-motion:no-preference){dialog.ask[open]{animation:askin .16s ease-out}}
+@keyframes askin{from{opacity:0;scale:.96}}
+dialog.ask{text-align:left}

@@ -1,6 +1,7 @@
 // Why: the My files tab opens a sheet (not a page, so nothing to index) with every file made on this device, grouped by tool, each with Download, its delete countdown, and a delete button.
 import { listRecent } from './listRecent.js';
 import { deleteRecent } from './deleteRecent.js';
+import { askConfirm } from './askConfirm.js';
 import { recentRow } from './recentRow.js';
 
 const toolName = path => {
@@ -52,7 +53,7 @@ function build() {
   d.addEventListener('close', () => clearInterval(timer));
   d.querySelector('.mfall').onclick = async () => {
     const n = body.querySelectorAll('li').length;
-    if (!confirm(`Delete all ${n} files from this browser?`)) return;
+    if (!await askConfirm(`Delete all ${n} files from this browser?`, { detail: 'They are removed from this browser only. Files you already downloaded stay on your device.', yes: 'Delete all' })) return;
     await deleteRecent(null, '');
     body.textContent = ''; empty();
   };

@@ -43,7 +43,13 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<label>DPI
+<ul id="rlist" class="rlist" aria-label="Picked images" hidden></ul>
+<label>How do you want to set it?
+<select id="mode">
+<option value="dpi">Type a DPI number</option>
+<option value="print">Type the size I want to print</option>
+</select></label>
+<label id="dpiRow">DPI
 <select id="preset">
 <option value="300">300 (print)</option>
 <option value="600">600 (fine print)</option>
@@ -53,10 +59,12 @@
 <option value="">Custom</option>
 </select>
 <input type="number" id="dpi" min="1" max="9999" value="300" aria-label="DPI value"></label>
+<p id="printHelp" class="note" hidden>Type how big the longest side of the picture should be on paper. Each image gets the DPI that prints it at that size, and the rows above show the result.</p>
+<label id="printRow" hidden>Longest side on paper <input type="number" id="plen" min="0.1" step="0.1" value="6" aria-label="Print length"> <select id="punit" aria-label="Unit"><option value="in">inches</option><option value="cm">cm</option></select></label>
 <button id="go">Set DPI</button>
 </div>
 <ul id="out"></ul>
-<p class="note">DPI only tells a printer how large to print the pixels you already have. It does not add detail. To get more pixels, use Resize image first. WebP and HEIC files are saved as PNG or JPG, because those formats carry the DPI value.</p>
+<p class="note">DPI only tells a printer how large to print the pixels you already have. It does not add detail. To get more pixels, use Resize image first. Other formats (WebP, HEIC, and the rest) are saved as JPG, or as PNG when the picture has see-through parts, because those formats carry the DPI value.</p>
 <!-- /tool -->
 <section class="relatedtools">
 <h2>Related tools</h2>
@@ -70,8 +78,9 @@
 <h2>How to change the DPI of an image</h2>
 <ol class="steps">
 <li>Choose or drop one or more JPG or PNG images.</li>
-<li>Pick 300, another preset, or type your own DPI.</li>
-<li>Press Set DPI, check the print size shown, and download.</li>
+<li>Each image shows the DPI it has now and the size it prints at.</li>
+<li>Pick 300, another preset, or type your own DPI. Or switch to Print size and type how long the longest side should print, and each image gets the DPI that fits.</li>
+<li>Check the new print size shown for each image, press Set DPI, and download.</li>
 </ol>
 </section>
 <section>
