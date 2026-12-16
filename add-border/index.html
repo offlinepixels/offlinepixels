@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add border to image","description":"Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Border in any color","Width in pixels or percent","Batch processing","PNG, JPG, and WebP output","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/add-border/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the border cover part of my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The border is added around the outside. The picture keeps every pixel and the file gets a little larger."}},{"@type":"Question","name":"How do I get the same border on photos of different sizes?","acceptedAnswer":{"@type":"Answer","text":"Choose percent. The border is then measured against the shorter side of each picture, so it looks equally thick on all of them."}},{"@type":"Question","name":"Can I add a white border for Instagram or prints?","acceptedAnswer":{"@type":"Answer","text":"Yes. White is the default color. Pick any other color with the color box."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Add border to image","item":"https://offlinepixels.com/add-border/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add border to image","description":"Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Border in any color","Gradient borders","Solid, double, dashed, dotted, wavy, and scalloped styles","Each side its own width and color, blended smoothly or with sharp corners","Width in pixels or percent","Live preview","Batch processing with tick boxes","PNG, JPG, and WebP output","Download all as ZIP","Runs entirely in the browser","Files are never uploaded to a server"],"url":"https://offlinepixels.com/add-border/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the border cover part of my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The border is added around the outside. The picture keeps every pixel and the file gets a little larger."}},{"@type":"Question","name":"How do I get the same border on photos of different sizes?","acceptedAnswer":{"@type":"Answer","text":"Choose percent. The border is then measured against the shorter side of each picture, so it looks equally thick on all of them."}},{"@type":"Question","name":"Can I add a white border for Instagram or prints?","acceptedAnswer":{"@type":"Answer","text":"Yes. White is the default color. Pick any other color with the color box."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Add border to image","item":"https://offlinepixels.com/add-border/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -43,9 +43,51 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<label>Border width <input type="number" id="size" min="0" max="5000" value="40">
-<select id="unit" aria-label="Unit"><option value="px">pixels</option><option value="pct">percent of the shorter side</option></select></label>
-<label>Color <input type="color" id="color" value="#ffffff"></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="bordview" class="bordview" hidden><canvas aria-label="Preview of the image with its border"></canvas><p></p><div class="weight" aria-live="polite"></div></div>
+<p id="allhead" class="allhead" hidden><strong>The settings go to the selected image and the ticked ones.</strong> Each image keeps its own border, so you can untick some and give them another width or color.</p>
+<label>Sides
+<select id="sides">
+<option value="all">Same on every side</option>
+<option value="each">Each side its own width and color</option>
+</select></label>
+<label>Style
+<select id="style">
+<option value="solid">Solid</option>
+<option value="double">Double lines</option>
+<option value="dashed">Dashed</option>
+<option value="dotted">Dotted</option>
+<option value="wavy">Wavy line</option>
+<option value="scallop">Scalloped (curved edge)</option>
+</select></label>
+<label>Measure in
+<select id="unit"><option value="px">pixels</option><option value="pct">percent of the shorter side</option></select></label>
+<label id="allRow">Border width <input type="number" id="size" min="0" max="5000" value="40"></label>
+<div id="eachRow" class="sidegrid" hidden>
+<label>Top <input type="number" id="wtop" min="0" max="5000" value="40" aria-label="Top width"> <input type="color" id="ctop" value="#ffffff" aria-label="Top color"></label>
+<label>Right <input type="number" id="wright" min="0" max="5000" value="40" aria-label="Right width"> <input type="color" id="cright" value="#ffffff" aria-label="Right color"></label>
+<label>Bottom <input type="number" id="wbottom" min="0" max="5000" value="40" aria-label="Bottom width"> <input type="color" id="cbottom" value="#ffffff" aria-label="Bottom color"></label>
+<label>Left <input type="number" id="wleft" min="0" max="5000" value="40" aria-label="Left width"> <input type="color" id="cleft" value="#ffffff" aria-label="Left color"></label>
+<label class="blendrow"><input type="checkbox" id="blend"> Blend the colors smoothly around the corners</label>
+</div>
+<label id="fillRow">Fill
+<select id="fill">
+<option value="solid">One color</option>
+<option value="gradient">Gradient</option>
+</select></label>
+<label id="colorRow"><span id="colorLabel">Color</span> <input type="color" id="color" value="#ffffff"></label>
+<div id="gapRow" class="gaprow" hidden><label>Between the lines <input type="color" id="gap" value="#ffffff"></label>
+<label class="check"><input type="checkbox" id="gapclear"> See-through (PNG and WebP)</label></div>
+<label id="color2Row" hidden>To <input type="color" id="color2" value="#3b5bdb"></label>
+<label id="dirRow" hidden>Direction
+<select id="dir">
+<option value="down">Top to bottom</option>
+<option value="right">Left to right</option>
+<option value="diag">Top left to bottom right</option>
+<option value="diag2">Bottom left to top right</option>
+<option value="radial">From the center out</option>
+</select></label>
 <label>Format
 <select id="format">
 <option value="">Same as original</option>
@@ -71,7 +113,8 @@
 <h2>How to add a border to a photo</h2>
 <ol class="steps">
 <li>Choose or drop one or more images.</li>
-<li>Set the border width and pick a color.</li>
+<li>Pick a style (solid, double lines, dashed, dotted, wavy, or scalloped), set the border width, and pick a color or a gradient, or give each side its own width and color. The preview shows the selected image with its border as you change them.</li>
+<li>To give some images a different border, untick the others, then change the settings.</li>
 <li>Press Add border, then download each file or all of them as a ZIP.</li>
 </ol>
 </section>

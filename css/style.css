@@ -788,7 +788,7 @@ ul#out .fgroup .result .dl{width:auto;flex:none;padding:7px 12px}
 .markview canvas{cursor:grab;touch-action:none;user-select:none}
 .markview canvas.dragging{cursor:grabbing}
 .markview .draghint{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
-.dpirow{cursor:default}
+.dpirow{cursor:pointer}
 .dpirow .rinfo{flex-basis:220px}
 .dpinew{color:var(--ink)}
 .dpisharp{display:inline-block;margin-left:2px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:600}
@@ -808,3 +808,13 @@ dialog.ask::backdrop{background:rgb(14 14 17/.55)}
 @media (prefers-reduced-motion:no-preference){dialog.ask[open]{animation:askin .16s ease-out}}
 @keyframes askin{from{opacity:0;scale:.96}}
 dialog.ask{text-align:left}
+.bordview{margin:10px 0}
+.bordview canvas{display:block;max-width:100%;max-height:480px;border-radius:6px;background:repeating-conic-gradient(#e9ece9 0 25%,#fff 0 50%) 0 0/14px 14px;outline:1px solid var(--line)}
+.bordview p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.sidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.sidegrid label{display:grid;grid-template-columns:1fr 44px;grid-template-rows:auto auto;gap:4px 6px;margin:0;align-items:center}
+.sidegrid label input[type=number]{grid-row:2;width:100%;min-width:0}
+.sidegrid label input[type=color]{grid-row:2}
+.gaprow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.gaprow label{margin:6px 0}
+.sidegrid .blendrow{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px}

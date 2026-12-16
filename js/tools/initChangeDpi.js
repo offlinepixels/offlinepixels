@@ -48,42 +48,64 @@ function sizeSoon() {
   }, 250);
 }
 
+// The settings in the controls right now. Each image keeps its own copy, so a batch can mix DPIs.
+const current = () => ({ mode: $('mode').value, dpi: clampDpi(+$('dpi').value), plen: +$('plen').value || 6, punit: $('punit').value });
+let sel = null;
 // In print size mode, each image gets the DPI that makes its longest side the length asked for.
 function dpiFor(r) {
-  if ($('mode').value === 'dpi') return clampDpi(+$('dpi').value);
-  const inches = (+$('plen').value || 6) / ($('punit').value === 'cm' ? 2.54 : 1);
-  return clampDpi(Math.max(r.w, r.h) / inches);
+  const t = r.t;
+  if (t.mode === 'dpi') return t.dpi;
+  return clampDpi(Math.max(r.w, r.h) / (t.plen / (t.punit === 'cm' ? 2.54 : 1)));
 }
 function show(r) {
   const dpi = dpiFor(r), [word, level] = sharp(dpi);
   r.now.textContent = r.was ? `Now: ${r.was} DPI, prints ${print(r.w, r.h, r.was)}` : 'Now: no DPI stored (most apps assume 72 or 96)';
   r.next.replaceChildren(el('b', { textContent: `New: ${dpi} DPI` }), `, prints ${print(r.w, r.h, dpi)} `, el('span', { className: `dpisharp ${level}`, textContent: word }));
+  r.li.classList.toggle('picked', r.tick.checked);
 }
 const showAll = () => { for (const r of rows) show(r); sizeSoon(); };
+const syncAll = () => { const n = rows.filter(r => r.tick.checked).length; $('tickall').checked = n === rows.length; $('tickall').indeterminate = n > 0 && n < rows.length; };
+$('tickall').addEventListener('change', () => { for (const r of rows) r.tick.checked = $('tickall').checked; syncAll(); showAll(); });
 
-function syncMode() {
-  const isDpi = $('mode').value === 'dpi';
-  $('dpiRow').hidden = !isDpi; $('printRow').hidden = $('printHelp').hidden = isDpi;
+const syncView = () => { const isDpi = $('mode').value === 'dpi'; $('dpiRow').hidden = !isDpi; $('printRow').hidden = $('printHelp').hidden = isDpi; };
+// A settings change goes to the selected image and every ticked one.
+function changed() {
+  syncView();
+  const t = current();
+  for (const r of rows) if (r === sel || r.tick.checked) r.t = { ...t };
   showAll();
 }
-$('mode').addEventListener('change', syncMode);
-$('preset').addEventListener('change', () => { if ($('preset').value) $('dpi').value = $('preset').value; showAll(); });
-$('dpi').addEventListener('input', () => { $('preset').value = [...$('preset').options].some(o => o.value === $('dpi').value) ? $('dpi').value : ''; showAll(); });
-for (const id of ['plen', 'punit']) { $(id).addEventListener('input', showAll); $(id).addEventListener('change', showAll); }
+// Selecting an image puts its own settings in the controls.
+function select(r) {
+  sel = r;
+  for (const x of rows) x.li.classList.toggle('on', x === r);
+  if (!r) return;
+  $('mode').value = r.t.mode; $('dpi').value = r.t.dpi; $('plen').value = r.t.plen; $('punit').value = r.t.punit;
+  $('preset').value = [...$('preset').options].some(o => o.value === String(r.t.dpi)) ? String(r.t.dpi) : '';
+  syncView();
+}
+$('mode').addEventListener('change', changed);
+$('preset').addEventListener('change', () => { if ($('preset').value) $('dpi').value = $('preset').value; changed(); });
+$('dpi').addEventListener('input', () => { $('preset').value = [...$('preset').options].some(o => o.value === $('dpi').value) ? $('dpi').value : ''; changed(); });
+for (const id of ['plen', 'punit']) { $(id).addEventListener('input', changed); $(id).addEventListener('change', changed); }
 
 $('files').addEventListener('change', async () => {
   const me = ++scan, list = $('rlist');
-  rows = []; list.textContent = ''; $('out').textContent = '';
+  rows = []; sel = null; list.textContent = ''; $('out').textContent = '';
   for (const file of $('files').files) {
     const [img, bytes] = await Promise.all([loadImage(file).catch(() => null), file.arrayBuffer().then(b => new Uint8Array(b))]);
     if (me !== scan) return;
     if (!img) continue;
-    const r = { file, img, bytes, w: img.naturalWidth, h: img.naturalHeight, was: readDpi(bytes), now: el('span'), next: el('span', { className: 'dpinew' }), weight: el('span', { className: 'rsize', textContent: 'Working out the file size...' }) };
+    const r = { file, img, bytes, t: current(), w: img.naturalWidth, h: img.naturalHeight, was: readDpi(bytes), now: el('span'), next: el('span', { className: 'dpinew' }), weight: el('span', { className: 'rsize', textContent: 'Working out the file size...' }) };
     const thumb = newCanvas(...Object.values(fitSize(r.w, r.h, { maxW: 112, maxH: 112 })), img);
-    list.append(el('li', { className: 'rrow dpirow' }, thumb, el('span', { className: 'rinfo' }, el('b', { textContent: file.name }), el('span', { textContent: `${r.w} x ${r.h} pixels` }), r.now, r.next, r.weight)));
-    rows.push(r); show(r);
+    r.tick = el('input', { type: 'checkbox', checked: true });
+    r.li = el('li', { className: 'rrow dpirow' }, thumb, el('span', { className: 'rinfo' }, el('b', { textContent: file.name }), el('span', { textContent: `${r.w} x ${r.h} pixels` }), r.now, r.next, r.weight), el('label', { className: 'rown' }, r.tick, ' Change'));
+    r.tick.onchange = () => { syncAll(); show(r); if (r.tick.checked) select(r); };
+    r.li.addEventListener('click', e => { if (!e.target.closest('input, label')) select(r); });
+    list.append(r.li); rows.push(r); show(r);
   }
-  list.hidden = !rows.length;
+  $('rwrap').hidden = !rows.length; $('tickall').parentElement.hidden = $('allhead').hidden = rows.length < 2; syncAll();
+  select(rows[0] || null);
   sizeSoon();
   if (!rows.length && $('files').files.length) $('out').textContent = 'Could not read that image.';
 });
@@ -101,4 +123,4 @@ $('go').addEventListener('click', async () => {
   }
   addDownloadAll(out, 'images-with-dpi.zip');
 });
-syncMode();
+syncView();

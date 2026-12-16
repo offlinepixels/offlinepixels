@@ -43,7 +43,9 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
-<ul id="rlist" class="rlist" aria-label="Picked images" hidden></ul>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<p id="allhead" class="allhead" hidden><strong>The settings go to the selected image and the ticked ones.</strong> Each image keeps its own DPI, so you can untick some and give them another DPI or print size.</p>
 <label>How do you want to set it?
 <select id="mode">
 <option value="dpi">Type a DPI number</option>
@@ -80,6 +82,7 @@
 <li>Choose or drop one or more JPG or PNG images.</li>
 <li>Each image shows the DPI it has now and the size it prints at.</li>
 <li>Pick 300, another preset, or type your own DPI. Or switch to Print size and type how long the longest side should print, and each image gets the DPI that fits.</li>
+<li>For different DPIs in one batch, untick the images you are done with, then change the setting for the rest. Click an image to see and change its own setting.</li>
 <li>Check the new print size shown for each image, press Set DPI, and download.</li>
 </ol>
 </section>
