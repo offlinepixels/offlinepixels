@@ -5,6 +5,7 @@ const icons = {
   open: '<path d="M12 5v14M5 12h14"/>',
   compress: '<path d="M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5"/>',
   pdf: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/>',
+  files: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 };
 const tabs = [
   ['tools', 'Tools', '/'],
@@ -42,6 +43,17 @@ export function addTabBar() {
     tab.append(label);
     nav.append(tab);
   }
+  // My files: only when this browser holds converted files. Opens a sheet, so there is no page to index.
+  const mine = document.createElement('button');
+  mine.type = 'button'; mine.className = 'mine'; mine.hidden = true;
+  mine.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons.files}</svg>`;
+  const badge = Object.assign(document.createElement('b'), { className: 'count' });
+  mine.append(badge, 'My files');
+  mine.onclick = () => import('./openMyFiles.js').then(m => m.openMyFiles());
+  const recount = () => import('./countRecent.js').then(m => m.countRecent()).then(n => { mine.hidden = !n; badge.textContent = n > 99 ? '99+' : n; }, () => {});
+  addEventListener('recentchange', recount);
+  recount();
+  nav.append(mine);
   document.body.append(nav);
   // The quick convert sheet was open before a reload: open it again.
   if (sessionStorage.getItem('quickOpen') && location.pathname !== '/convert-image/' && window.HTMLDialogElement) import('./openQuickConvert.js').then(m => m.openQuickConvert());

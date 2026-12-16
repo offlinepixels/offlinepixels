@@ -5,6 +5,7 @@ import { formatBytes } from './formatBytes.js';
 import { downloadLink } from './downloadLink.js';
 import { addDownloadAll } from './addDownloadAll.js';
 import { keepForTab } from './keepForTab.js';
+import { sizeChange } from './sizeChange.js';
 import { takeKept } from './takeKept.js';
 
 const QUICK = ['jpeg', 'png', 'webp', 'avif'];
@@ -54,8 +55,8 @@ function build() {
   const send = $('.qsend');
   send.querySelector('.sendbtn').onclick = async () => {
     const { startSend } = await import('./startSend.js');
-    const links = [...out.querySelectorAll('a.qdl')];
-    startSend(send.querySelector('.sendbox'), await Promise.all(links.map(async a => ({ name: a.download, blob: await (await fetch(a.href)).blob() }))));
+    const getFiles = () => Promise.all([...out.querySelectorAll('a.qdl')].map(async a => ({ name: a.download, blob: await (await fetch(a.href)).blob() })));
+    startSend(send.querySelector('.sendbox'), getFiles);
   };
   $('.qx').onclick = () => d.close();
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
@@ -87,6 +88,7 @@ function build() {
         const row = document.createElement('label'); row.className = 'qnamerow'; row.append(box, ext);
         li.querySelector('b').replaceWith(row);
         li.querySelector('small').textContent = `${formatBytes(f.size)} to ${formatBytes(blob.size)}`;
+        li.querySelector('small').append(' ', sizeChange(f.size, blob.size));
         li.append(a);
       } catch (e) {
         li.querySelector('small').textContent = `Could not convert: ${e.message}`;

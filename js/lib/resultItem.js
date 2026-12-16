@@ -1,7 +1,9 @@
-// Fills a results row with a thumbnail of the output, an editable file name, details, and a Download button.
+// Fills a results row with a thumbnail of the output, an editable file name, details, how much the size changed, and a Download button.
 import { downloadLink } from './downloadLink.js';
+import { sizeChange } from './sizeChange.js';
 
-export function resultItem(li, blob, name, detail, preview = blob) {
+// Options: preview (a displayable version, for formats the browser cannot show) and from (the original size in bytes, to show how much it changed).
+export function resultItem(li, blob, name, detail, { preview = blob, from } = {}) {
   const a = downloadLink(blob, name);
   a.textContent = 'Download'; a.className = 'dl'; a.title = name;
   const meta = document.createElement('span'); meta.className = 'meta';
@@ -12,6 +14,7 @@ export function resultItem(li, blob, name, detail, preview = blob) {
   const cap = document.createElement('span'); cap.className = 'namecap'; cap.textContent = 'File name (you can change it)';
   row.append(cap, input, ext);
   meta.append(row, detail);
+  if (from) meta.append(sizeChange(from, blob.size));
   const parts = [meta, a];
   if (preview.type.startsWith('image/')) {
     const img = new Image(); img.alt = ''; img.src = preview === blob ? a.href : URL.createObjectURL(preview);

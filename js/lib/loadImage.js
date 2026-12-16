@@ -2,7 +2,14 @@
 import { isHeic } from './isHeic.js';
 import { decodeHeic } from './decodeHeic.js';
 
-export async function loadImage(file) {
+// Each file is decoded once and remembered, so live previews and the save step can ask again without waiting.
+const seen = new WeakMap();
+export function loadImage(file) {
+  if (!seen.has(file)) seen.set(file, decode(file).catch(e => { seen.delete(file); throw e; }));
+  return seen.get(file);
+}
+
+async function decode(file) {
   const src = isHeic(file) ? await decodeHeic(file) : file;
   return new Promise((ok, fail) => {
     const url = URL.createObjectURL(src), img = new Image();

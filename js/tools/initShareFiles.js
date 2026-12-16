@@ -25,7 +25,7 @@ $('go').addEventListener('click', () => {
   const text = $('note').value.trim();
   if (text) files.push({ name: 'note.txt', blob: new Blob([text], { type: 'text/plain' }) });
   $('sendstatus').textContent = files.length ? '' : 'Choose some files or write a note first.';
-  if (files.length) startSend($('sendbox'), files);
+  if (files.length) startSend($('sendbox'), async () => files);
 });
 
 // Receiving

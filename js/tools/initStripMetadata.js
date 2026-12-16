@@ -19,7 +19,7 @@ $('go').addEventListener('click', async () => {
     try {
       const blob = await imageToBlob(await loadImage(file), outputType(file, ''), q);
       const name = file.name.replace(/(\.[^.]+)?$/, '-clean$1');
-      resultItem(li, blob, name, `${formatBytes(file.size)} to ${formatBytes(blob.size)}`);
+      resultItem(li, blob, name, `${formatBytes(file.size)} to ${formatBytes(blob.size)}`, { from: file.size });
     } catch (e) { li.textContent = e.message; }
   }
   addDownloadAll(out, 'clean-images.zip');

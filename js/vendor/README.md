@@ -7,7 +7,7 @@ Copied from npm (checksums verified against the registry) so the site never depe
 | pdf-lib | 1.17.1 | MIT | merge, split, rotate PDF, images to PDF |
 | pdfjs (pdfjs-dist) | 6.5.438 | Apache-2.0 | PDF to images |
 | fflate | 0.8.4 | MIT | ZIP tools, download all as ZIP |
-| heic-to | 1.6.7 | LGPL-3.0 (libheif 1.23.7) | HEIC photos in every image tool, `heic-to.js` is the `dist/csp` build (no eval). Safari decodes HEIC natively and skips it |
+| heic-to | 1.6.7 | LGPL-3.0 (libheif 1.23.7) | HEIC photos in every image tool, `heic-to.js` is the `dist/csp` build (no eval). Safari decodes HEIC natively and skips it. Patched: an extra `heicImage(blob, index)` export decodes any top-level image and reports `count` and `primary` (search the file for `__heicImage` and `self.__count`); redo the patch when updating |
 | gifenc | 1.0.3 | MIT | convert image: GIF output, animated GIF |
 | omggif | 1.0.10 | MIT (license in the file header) | convert image: reading GIF frames |
 | UTIF.js (utif) | 3.1.0 | MIT | convert image: TIFF in and out (uses fflate for zlib) |

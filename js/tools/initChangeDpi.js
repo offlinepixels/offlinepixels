@@ -28,7 +28,7 @@ $('go').addEventListener('click', async () => {
       if (!isPng && !isJpg) bytes = new Uint8Array(await (await imageToBlob(img, asJpg ? 'image/jpeg' : 'image/png', 0.95)).arrayBuffer());
       const blob = asJpg ? setJpegDpi(bytes, dpi) : setPngDpi(bytes, dpi);
       const w = img.naturalWidth, h = img.naturalHeight, inch = n => (n / dpi).toFixed(2), cm = n => (n / dpi * 2.54).toFixed(1);
-      resultItem(li, blob, renameExt(file.name, asJpg ? 'jpg' : 'png'), `${dpi} DPI, ${w}x${h} pixels, prints at ${inch(w)} x ${inch(h)} in (${cm(w)} x ${cm(h)} cm)`);
+      resultItem(li, blob, renameExt(file.name, asJpg ? 'jpg' : 'png'), `${dpi} DPI, ${w}x${h} pixels, prints at ${inch(w)} x ${inch(h)} in (${cm(w)} x ${cm(h)} cm)`, { from: file.size });
     } catch (e) { li.textContent = e.message; }
   }
   addDownloadAll(out, 'images-with-dpi.zip');

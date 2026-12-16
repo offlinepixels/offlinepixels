@@ -12,6 +12,7 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { previewPicks } from '../lib/previewPicks.js';
 import { resultItem } from '../lib/resultItem.js';
 import { addDownloadAll } from '../lib/addDownloadAll.js';
+import { liveSize } from '../lib/liveSize.js';
 
 const $ = id => document.getElementById(id);
 const sliders = ['brightness', 'contrast', 'saturation'].map($);
@@ -37,6 +38,12 @@ $('files').addEventListener('change', async () => {
 for (const s of sliders) s.addEventListener('input', () => { s.nextElementSibling.value = s.value; preview(); });
 $('reset').addEventListener('click', () => { for (const s of sliders) { s.value = 0; s.nextElementSibling.value = 0; } preview(); });
 
+// Live file size of the first image, above the main button.
+liveSize(async file => {
+  const img = await loadImage(file);
+  return canvasToBlob(adjustCanvas(newCanvas(img.naturalWidth, img.naturalHeight, img), settings()), outputType(file, $('format').value), readQuality($('quality')));
+});
+
 $('go').addEventListener('click', async () => {
   const q = readQuality($('quality'));
   const out = $('out'); out.textContent = '';
@@ -45,7 +52,7 @@ $('go').addEventListener('click', async () => {
     try {
       const img = await loadImage(file), type = outputType(file, $('format').value);
       const blob = await canvasToBlob(adjustCanvas(newCanvas(img.naturalWidth, img.naturalHeight, img), settings()), type, q);
-      resultItem(li, blob, renameExt(file.name, extForType(type)), `${img.naturalWidth}x${img.naturalHeight}, ${formatBytes(blob.size)}`);
+      resultItem(li, blob, renameExt(file.name, extForType(type)), `${img.naturalWidth}x${img.naturalHeight}, ${formatBytes(blob.size)}`, { from: file.size });
     } catch (e) { li.textContent = e.message; }
   }
   addDownloadAll(out, 'adjusted-images.zip');

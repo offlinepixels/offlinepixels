@@ -43,6 +43,10 @@
 <!-- tool -->
 <div class="box">
 <label>Images (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<div id="sizeview" class="sizeview" hidden><div class="stage"><span class="was"></span><canvas aria-label="Preview of the new size"></canvas></div><p></p><div class="weight" aria-live="polite"></div></div>
+<p id="allhead" class="allhead" hidden><strong>Size for the ticked images.</strong> Each image keeps the size it was given, so you can tick one, set its size, then tick another.</p>
 <label><input type="radio" name="mode" value="px" checked> Fit within
 <input type="number" id="maxW" min="1" placeholder="width" size="6"> x
 <input type="number" id="maxH" min="1" placeholder="height" size="6"> pixels</label>
@@ -59,7 +63,7 @@
 <button id="go">Resize</button>
 </div>
 <ul id="out"></ul>
-<p class="note">Aspect ratio is always kept. Leave width or height blank to size by the other one. JPG has no transparency, so transparent areas become white.</p>
+<p class="note">Aspect ratio is always kept: type a width and the height follows (or the other way round). With several images of different shapes, each one fits inside that box. JPG has no transparency, so transparent areas become white.</p>
 <!-- /tool -->
 <section>
 <h2>How to resize an image</h2>

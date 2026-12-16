@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Crop image","description":"Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Drag to select","Exact pixel input","Fixed aspect ratios","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/crop-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I crop to a fixed shape such as a square?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose an aspect ratio (1:1, 4:3, 3:2, 16:9, or 9:16) before you drag and the box keeps that shape."}},{"@type":"Question","name":"Can I crop to exact pixels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the X and Y position and the width and height in pixels. The preview updates as you type."}},{"@type":"Question","name":"Does cropping lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The kept area stays at its original resolution. PNG output is lossless. JPG and WebP are saved at quality 92."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Crop image","item":"https://offlinepixels.com/crop-image/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Crop image","description":"Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Drag to select","Exact pixel input","Fixed aspect ratios","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/crop-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I crop to a fixed shape such as a square?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose an aspect ratio (1:1, 4:3, 16:9, and more) or a preset for YouTube, Instagram, TikTok, Facebook, X, LinkedIn, Reddit, Pinterest, or Etsy, and the box keeps that shape. For profile pictures, choose Circle as the shape: the corners become see-through and the image is saved as PNG."}},{"@type":"Question","name":"Can I crop to exact pixels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the X and Y position and the width and height in pixels. The preview updates as you type."}},{"@type":"Question","name":"Does cropping lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The kept area stays at its original resolution. PNG output is lossless. JPG and WebP are saved at quality 92."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Crop image","item":"https://offlinepixels.com/crop-image/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -42,29 +42,34 @@
 </div>
 <!-- tool -->
 <div class="box">
-<label>Image (choose or drop here) <input type="file" id="file" accept="image/*,.heic,.heif"></label>
-<label>Aspect ratio
-<select id="ratio">
-<option value="">Free</option>
-<option value="1/1">1:1 square</option>
-<option value="4/3">4:3</option>
-<option value="3/2">3:2</option>
-<option value="16/9">16:9</option>
-<option value="9/16">9:16</option>
+<label>Images (choose or drop here) <input type="file" id="file" accept="image/*,.heic,.heif" multiple></label>
+<div id="rwrap" hidden><label class="tickall"><input type="checkbox" id="tickall" checked> Tick all</label>
+<ul id="rlist" class="rlist" aria-label="Picked images"></ul></div>
+<p id="allhead" class="allhead" hidden><strong>The box crops the ticked images.</strong> Click an image to edit it. Each image keeps the crop it was given, so you can untick some and crop them on their own.</p>
+<p id="cropinfo" class="cropinfo"></p>
+<canvas id="preview" width="0" height="0" hidden></canvas>
+<fieldset class="ratios"><legend>Aspect ratio</legend>
+<input type="hidden" id="ratio" value="">
+<div id="ratiotiles" class="ratiotiles"></div>
+</fieldset>
+<label>Shape
+<select id="shape">
+<option value="rect">Rectangle</option>
+<option value="circle">Circle</option>
+<option value="oval">Oval</option>
 </select></label>
 <label>X <input type="number" id="x" min="0" size="5"> Y <input type="number" id="y" min="0" size="5">
 Width <input type="number" id="w" min="1" size="5"> Height <input type="number" id="h" min="1" size="5"></label>
 <button id="go">Crop</button>
 </div>
-<canvas id="preview" width="0" height="0"></canvas>
 <ul id="out"></ul>
-<p class="note">The output keeps the original format when possible. JPG has no transparency, so transparent areas become white.</p>
+<p class="note">The output keeps the original format when possible. A circle or oval crop is saved as PNG (or WebP if the original is WebP) so its corners stay see-through. JPG has no transparency, so transparent areas become white.</p>
 <!-- /tool -->
 <section>
 <h2>How to crop an image</h2>
 <ol class="steps">
-<li>Choose or drop an image.</li>
-<li>Drag on the preview to select the area to keep, or type X, Y, width, and height. Pick an aspect ratio if you need a fixed shape.</li>
+<li>Choose or drop one or more images. With several, each gets a row with a Crop tick box: the box you drag crops every ticked image the same way.</li>
+<li>Drag a corner or an edge of the box to change just that side, drag inside the box to move it, or drag outside it to draw a new one. You can also type X, Y, width, and height. Pick an aspect ratio if you need a fixed shape.</li>
 <li>Press Crop and download the result.</li>
 </ol>
 </section>
@@ -75,7 +80,7 @@ Width <input type="number" id="w" min="1" size="5"> Height <input type="number" 
 <section>
 <h2>Questions</h2>
 <h3>Can I crop to a fixed shape such as a square?</h3>
-<p>Yes. Choose an aspect ratio (1:1, 4:3, 3:2, 16:9, or 9:16) before you drag and the box keeps that shape.</p>
+<p>Yes. Choose an aspect ratio (1:1, 4:3, 16:9, and more) or a preset for YouTube, Instagram, TikTok, Facebook, X, LinkedIn, Reddit, Pinterest, or Etsy, and the box keeps that shape. For profile pictures, choose Circle as the shape: the corners become see-through and the image is saved as PNG.</p>
 <h3>Can I crop to exact pixels?</h3>
 <p>Yes. Type the X and Y position and the width and height in pixels. The preview updates as you type.</p>
 <h3>Does cropping lower the quality?</h3>

@@ -21,7 +21,7 @@ $('go').addEventListener('click', async () => {
       const svg = sizeSvg(await file.text(), width);
       const img = await loadImage(new File([svg.blob], file.name, { type: 'image/svg+xml' }));
       const blob = await imageToBlob(img, type, 0.92, svg.width, svg.height);
-      resultItem(li, blob, renameExt(file.name, extForType(type)), `${svg.width}x${svg.height}, ${formatBytes(blob.size)}`);
+      resultItem(li, blob, renameExt(file.name, extForType(type)), `${svg.width}x${svg.height}, ${formatBytes(blob.size)}`, { from: file.size });
     } catch (e) { li.textContent = `${file.name}: ${e.message}`; }
   }
   addDownloadAll(out, 'svg-images.zip');

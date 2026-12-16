@@ -14,6 +14,7 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { addDownloadAll } from '../lib/addDownloadAll.js';
 import { previewPicks } from '../lib/previewPicks.js';
+import { liveSize } from '../lib/liveSize.js';
 
 const $ = id => document.getElementById(id);
 const FILTERS = photoFilters(), view = $('view'), grid = $('looks'), strength = $('strength');
@@ -57,6 +58,12 @@ $('files').addEventListener('change', async () => {
 });
 strength.addEventListener('input', () => { strength.nextElementSibling.value = strength.value; preview(); });
 
+// Live file size of the first image, above the main button.
+liveSize(async file => {
+  const img = await loadImage(file);
+  return canvasToBlob(applyColorMatrix(newCanvas(img.naturalWidth, img.naturalHeight, img), matrix()), outputType(file, $('format').value), readQuality($('quality')));
+});
+
 $('go').addEventListener('click', async () => {
   const q = readQuality($('quality')), out = $('out');
   out.textContent = '';
@@ -67,7 +74,7 @@ $('go').addEventListener('click', async () => {
       const img = await loadImage(file), type = outputType(file, $('format').value);
       const blob = await canvasToBlob(applyColorMatrix(newCanvas(img.naturalWidth, img.naturalHeight, img), matrix()), type, q);
       const base = file.name.replace(/\.[^.]+$/, '');
-      resultItem(li, blob, renameExt(`${base}-${chosen.key}.x`, extForType(type)), `${chosen.label}, ${img.naturalWidth}x${img.naturalHeight}, ${formatBytes(blob.size)}`);
+      resultItem(li, blob, renameExt(`${base}-${chosen.key}.x`, extForType(type)), `${chosen.label}, ${img.naturalWidth}x${img.naturalHeight}, ${formatBytes(blob.size)}`, { from: file.size });
     } catch (e) { li.textContent = e.message; }
   }
   addDownloadAll(out, `${chosen.key}-images.zip`);

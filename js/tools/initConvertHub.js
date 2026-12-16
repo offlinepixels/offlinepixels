@@ -7,6 +7,7 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { compareView } from '../lib/compareView.js';
 import { addDownloadAll } from '../lib/addDownloadAll.js';
+import { liveSize } from '../lib/liveSize.js';
 
 const $ = id => document.getElementById(id), F = formatInfo(), el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 const VIEWABLE = ['png', 'jpeg', 'gif', 'webp', 'bmp', 'ico', 'svg', 'avif'];
@@ -71,7 +72,7 @@ function updateOptions() {
 
 $('format').addEventListener('change', () => {
   const q = F[$('format').value].quality;
-  if (q) { $('quality').value = q; $('qv').value = q; }
+  if (q && !$('quality').dataset.locked) { $('quality').value = q; $('qv').value = q; } // a locked quality is kept
   updateOptions();
 });
 $('quality').addEventListener('input', () => { $('qv').value = $('quality').value; });
@@ -92,6 +93,9 @@ async function beforeSrc(file, type) {
   return VIEWABLE.includes(type) ? URL.createObjectURL(file) : (await probeImage(file)).thumb.toDataURL();
 }
 
+// Live file size of the first image, above the main button.
+liveSize(async file => (await convertFile(file, target(file), settings())).outputs[0]?.blob || null);
+
 $('go').addEventListener('click', async () => {
   const s = settings(), out = $('out'), me = ++run;
   out.textContent = '';
@@ -108,7 +112,7 @@ $('go').addEventListener('click', async () => {
         if (i) { li = el('li'); out.append(li); }
         const dims = o.canvas ? `${o.canvas.width}x${o.canvas.height}, ` : '';
         const detail = `${label(r.src)} to ${F[fmt].label}, ${dims}${r.outputs.length > 1 ? '' : formatBytes(file.size) + ' to '}${formatBytes(o.blob.size)}${o.note ? `, ${o.note}` : ''}`;
-        const { a, meta, input: nameBox } = resultItem(li, o.blob, o.name, detail, o.preview);
+        const { a, meta, input: nameBox } = resultItem(li, o.blob, o.name, detail, { preview: o.preview, from: r.outputs.length > 1 ? 0 : file.size });
         const acts = el('span', { className: 'acts' }), cmp = el('button', { type: 'button', textContent: 'Compare' });
         li.append(acts); acts.append(cmp, a);
         cmp.addEventListener('click', async () => {

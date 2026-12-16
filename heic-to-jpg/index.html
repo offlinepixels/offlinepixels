@@ -43,6 +43,7 @@
 <!-- tool -->
 <div class="box">
 <label>Photos (choose or drop here) <input type="file" id="files" accept=".heic,.heif,image/heic,image/heif" multiple></label>
+<div id="frames" class="framebox" hidden></div>
 <label>Format
 <select id="format">
 <option value="image/jpeg">JPG</option>
@@ -52,7 +53,7 @@
 <button id="go">Convert</button>
 </div>
 <ul id="out"></ul>
-<p class="note">Conversion is slow for large photos (a few seconds each). Photo details such as location are not copied to the JPG.</p>
+<p class="note">Conversion is slow for large photos (a few seconds each). Photo details such as location are not copied to the JPG. If a HEIC file holds more than one image, each one shows as a thumbnail so you can pick which to save.</p>
 <!-- /tool -->
 <section>
 <h2>How to convert HEIC to JPG</h2>
