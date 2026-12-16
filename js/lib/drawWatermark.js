@@ -1,0 +1,21 @@
+// Stamps semi-transparent text on a canvas that already holds the picture (one spot or tiled across), sized to the canvas so a small preview matches the saved file.
+export function drawWatermark(ctx, w, h, { text, where, opacity, sizePct, color }) {
+  if (!text) return;
+  ctx.save();
+  const size = Math.max(8 * Math.min(1, Math.min(w, h) / 160), Math.round(Math.min(w, h) * sizePct / 100)), pad = size * 0.8;
+  ctx.font = `bold ${size}px system-ui, sans-serif`; ctx.globalAlpha = opacity;
+  ctx.fillStyle = color; ctx.strokeStyle = color === '#ffffff' ? '#000' : '#fff'; ctx.lineWidth = Math.max(1, size / 16);
+  const stamp = (x, y) => { ctx.strokeText(text, x, y); ctx.fillText(text, x, y); };
+  if (where === 'tile') {
+    const tw = ctx.measureText(text).width + size * 2, step = size * 4;
+    ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 6); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const r = Math.hypot(w, h) / 2;
+    for (let y = -r, row = 0; y <= r; y += step, row++) for (let x = -r - tw; x <= r; x += tw) stamp(x + (row % 2) * tw / 2, y);
+  } else {
+    const [v, hz] = where.split('-');
+    ctx.textAlign = hz === 'left' ? 'left' : hz === 'right' ? 'right' : 'center';
+    ctx.textBaseline = v === 'top' ? 'top' : v === 'bottom' ? 'bottom' : 'middle';
+    stamp(hz === 'left' ? pad : hz === 'right' ? w - pad : w / 2, v === 'top' ? pad : v === 'bottom' ? h - pad : h / 2);
+  }
+  ctx.restore();
+}

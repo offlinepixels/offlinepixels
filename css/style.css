@@ -769,3 +769,6 @@ ul#out .fgroup li.result{flex-wrap:nowrap;gap:10px;padding:6px 8px}
 ul#out .fgroup .result .dl{width:auto;flex:none;padding:7px 12px}
 .fgroup .result img{width:44px;height:44px}
 .fgroup .result .rename{background-image:none;padding-right:6px}
+.markview{margin:10px 0}
+.markview canvas{display:block;max-width:100%;max-height:480px;border-radius:10px;background:repeating-conic-gradient(#e9ece9 0 25%,#fff 0 50%) 0 0/14px 14px}
+.markview p{margin:6px 0 0;font-size:13px;color:var(--mute)}
