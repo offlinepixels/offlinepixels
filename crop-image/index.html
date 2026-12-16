@@ -60,8 +60,12 @@
 <option value="circle">Circle</option>
 <option value="oval">Oval</option>
 </select></label>
-<label>X <input type="number" id="x" min="0" size="5"> Y <input type="number" id="y" min="0" size="5">
-Width <input type="number" id="w" min="1" size="5"> Height <input type="number" id="h" min="1" size="5"></label>
+<div class="xywh">
+<label>X (from left) <input type="number" id="x" min="0" inputmode="numeric"></label>
+<label>Y (from top) <input type="number" id="y" min="0" inputmode="numeric"></label>
+<label>Width <input type="number" id="w" min="1" inputmode="numeric"></label>
+<label>Height <input type="number" id="h" min="1" inputmode="numeric"></label>
+</div>
 <button id="go">Crop</button>
 </div>
 <ul id="out"></ul>
