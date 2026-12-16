@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Extract ZIP","description":"Open a ZIP archive and download the files inside, one by one. Free, runs in your browser, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Lists every file with its size","Download files one by one","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/extract-zip/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I open password protected ZIPs?","acceptedAnswer":{"@type":"Answer","text":"No. Encrypted archives are not supported."}},{"@type":"Question","name":"Does it work with RAR or 7z?","acceptedAnswer":{"@type":"Answer","text":"No, only ZIP."}},{"@type":"Question","name":"Are folders kept?","acceptedAnswer":{"@type":"Answer","text":"Files inside folders are listed with their full path. Each file downloads on its own."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"Extract ZIP","item":"https://offlinepixels.com/extract-zip/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Extract ZIP","description":"Open a ZIP archive and download the files inside, one by one. Free, runs in your browser, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Lists every file with its size","Download files one by one","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/extract-zip/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I open password protected ZIPs?","acceptedAnswer":{"@type":"Answer","text":"No. Encrypted archives are not supported."}},{"@type":"Question","name":"Does it work with RAR or 7z?","acceptedAnswer":{"@type":"Answer","text":"No, only ZIP."}},{"@type":"Question","name":"Are folders kept?","acceptedAnswer":{"@type":"Answer","text":"Yes. Files are listed under their folders. A downloaded ZIP of picked files, Folder as ZIP, and Save to a folder all keep the folders. A single file downloads on its own."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"Extract ZIP","item":"https://offlinepixels.com/extract-zip/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -37,13 +37,25 @@
 <div class="head">
 <p class="crumbs"><a href="/">Home</a> / <a href="/#files">File tools</a> / Extract ZIP</p>
 <h1>Extract ZIP</h1>
-<p class="lead">Open a ZIP archive, see what is inside, and download any file from it.</p>
+<p class="lead">Open a ZIP archive and see what is inside, with a preview of every picture, PDF, and text file. Download any file, pick some as a smaller ZIP, or save them all to a folder.</p>
 <p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
 </div>
 <!-- tool -->
 <div class="box">
-<label>ZIP file (choose or drop here) <input type="file" id="file" accept=".zip,application/zip"></label>
-<p id="info"></p>
+<label>ZIP file (choose or drop here) <input type="file" id="file" accept=".zip,application/zip"> <span id="info"></span></label>
+<div id="unzipview" hidden>
+<p id="unzipsum" class="mergesum"></p>
+<div class="ziphead"><h3 class="lefthead">Inside the ZIP</h3><span class="ziplook" id="ziplook" role="group" aria-label="Show as"><button type="button" data-look="list" aria-pressed="true">List</button><button type="button" data-look="grid" aria-pressed="false">Pictures</button></span></div>
+<div class="unzipbar">
+<input type="search" id="find" placeholder="Find a file" aria-label="Find a file" hidden>
+<label class="inline"><input type="checkbox" id="tickall"> Pick all</label>
+<label class="inline" id="junkrow" hidden><input type="checkbox" id="showjunk"> Show Mac system files (<span id="junkcount">0</span>)</label>
+</div>
+<ol id="ziplist" class="ziplist unziplist"></ol>
+<p id="picksum" class="picksum" aria-live="polite"></p>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
+<div class="gorow"><button id="go">Download all as ZIP</button> <button type="button" id="savefolder" class="ghostbtn" hidden>Save picked to a folder</button></div>
+</div>
 </div>
 <ul id="out"></ul>
 <p class="note">Password protected ZIPs and other formats such as RAR and 7z are not supported.</p>
@@ -60,8 +72,8 @@
 <h2>How to extract a ZIP file</h2>
 <ol class="steps">
 <li>Choose or drop a ZIP file.</li>
-<li>Look through the list of files and their sizes.</li>
-<li>Click any file name to download it.</li>
+<li>Look through the files by folder, as a list or as pictures. Tap any file to see it large.</li>
+<li>Download single files, tick the ones you want and download them as a ZIP, or save them to a folder on your device.</li>
 </ol>
 </section>
 <section>
@@ -75,7 +87,7 @@
 <h3>Does it work with RAR or 7z?</h3>
 <p>No, only ZIP.</p>
 <h3>Are folders kept?</h3>
-<p>Files inside folders are listed with their full path. Each file downloads on its own.</p>
+<p>Yes. Files are listed under their folders. A downloaded ZIP of picked files, Folder as ZIP, and Save to a folder all keep the folders. A single file downloads on its own.</p>
 </section>
 </main>
 <footer class="site"><div class="wrap">

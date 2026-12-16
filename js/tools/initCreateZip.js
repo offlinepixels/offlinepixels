@@ -4,20 +4,17 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { sizeChange } from '../lib/sizeChange.js';
 import { keepForTab } from '../lib/keepForTab.js';
-import { addZoom } from '../lib/addZoom.js';
-import { openPdfJs } from '../lib/openPdfJs.js';
-import { renderPdfPage } from '../lib/renderPdfPage.js';
+import { addFilePreview, PICTURE } from '../lib/addFilePreview.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const busy = text => [el('span', { className: 'spin', ariaHidden: 'true' }), text];
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const SHOW = 400; // rows drawn at most; the rest are counted
-const PICTURE = /\.(jpe?g|png|webp|gif|avif|svg|bmp|ico)$/i, TEXT = /\.(txt|csv|tsv|json|md|xml|html?|css|js|log|ya?ml|ini|srt)$/i, PDF = /\.pdf$/i;
 // One picture address per file, made when first shown and let go when the file leaves the list.
 const urls = new Map(), urlFor = f => { if (!urls.has(f)) urls.set(f, URL.createObjectURL(f)); return urls.get(f); };
-const bigImg = $('bigimg'), zoom = addZoom(bigImg);
-let showing = null, drawingBig = 0;
+let showing = null;
+const preview = addFilePreview($('ziplist'), () => { showing = null; for (const li of $('ziplist').querySelectorAll('.zfile.on')) li.classList.remove('on'); });
 // entries: what goes in the ZIP, each a file and its path inside the ZIP (folders included).
 let entries = [], version = 0, timer, made = null, job = null;
 // Folder paths are kept for this tab, so files brought back after a reload land in the same folders.
@@ -74,27 +71,13 @@ function draw() {
   if (entries.length > shown) list.append(el('li', { className: 'zmore', textContent: `And ${plural(entries.length - shown, 'more file')}.` }));
 }
 
-// The large view: pictures with zoom, the first page of a PDF, or the start of a text file.
-async function showBig(e) {
-  const me = ++drawingBig, box = $('zipbig'), name = e.path.split('/').pop();
-  showing = e; box.hidden = false; zoom.reset();
+// The large view of the tapped file, with its row marked.
+function showBig(e) {
+  showing = e;
   for (const li of $('ziplist').querySelectorAll('.zfile')) li.classList.toggle('on', li.dataset.path === e.path);
-  $('bigname').textContent = `${e.path}, ${formatBytes(e.file.size)}`;
-  const kind = PICTURE.test(name) ? 'img' : PDF.test(name) ? 'pdf' : TEXT.test(name) ? 'text' : 'none';
-  bigImg.closest('.zoombox').hidden = kind !== 'img'; $('bigpdf').hidden = kind !== 'pdf'; $('bigtext').hidden = kind !== 'text'; $('bignone').hidden = kind !== 'none';
-  if (kind === 'img') bigImg.src = urlFor(e.file);
-  if (kind === 'text') { const t = await e.file.slice(0, 4000).text(); if (me === drawingBig) $('bigtext').textContent = t + (e.file.size > 4000 ? '\n...' : ''); }
-  if (kind === 'pdf') {
-    const c = $('bigpdf'); c.width = c.width; // clears the last page
-    const pdf = await openPdfJs(e.file).catch(() => null), page = await pdf?.getPage(1).catch(() => null);
-    if (page && me === drawingBig) { const r = await renderPdfPage(page, 72 * 900 / page.getViewport({ scale: 1 }).width); if (me === drawingBig) { c.width = r.width; c.height = r.height; c.getContext('2d').drawImage(r, 0, 0); } }
-    try { Promise.resolve(pdf?.destroy()).catch(() => {}); } catch { /* closed */ }
-  }
-  if (kind === 'none') $('bignone').textContent = 'No preview for this kind of file. It goes into the ZIP as it is.';
-  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  preview.show(e.file, e.path);
 }
-function closeBig() { showing = null; ++drawingBig; $('zipbig').hidden = true; for (const li of $('ziplist').querySelectorAll('.zfile.on')) li.classList.remove('on'); }
-$('bigclose').addEventListener('click', closeBig);
+const closeBig = () => preview.close();
 // List or picture grid; the choice is kept for this tab.
 const setLook = look => {
   $('ziplist').classList.toggle('zgrid', look === 'grid');

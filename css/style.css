@@ -1065,3 +1065,16 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .zipbig .big{display:block;max-width:100%;max-height:480px;margin:0 auto}
 .bigtext{max-height:320px;overflow:auto;margin:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:6px;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .zipbig .zoombox[hidden]{display:none}
+/* Extract ZIP: tick boxes on rows and folders, a small Download link per file, Find and Pick all above the list. */
+.unzipbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;margin:8px 0 4px}
+.unzipbar input[type=search]{flex:1 1 200px;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:14px}
+.unziplist input[type=checkbox]{flex:none;width:18px;height:18px;margin:0;accent-color:var(--w,var(--accent))}
+.unziplist .zdl{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper,#fff);color:var(--ink);text-decoration:none}
+.unziplist .zdl:hover{border-color:var(--w,var(--accent))}
+.unziplist.zgrid li.zfile{position:relative}
+.unziplist.zgrid li.zfile>input[type=checkbox]{position:absolute;top:6px;left:6px;z-index:1}
+.unziplist.zgrid .zdl{align-self:center}
+.picksum{margin:6px 0;font-size:13px;color:var(--mute)}
+.gorow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gorow .ghostbtn{font-size:14px;padding:8px 16px;min-height:0}
+.savedmsg{font-weight:600}
