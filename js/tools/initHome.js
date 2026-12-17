@@ -6,6 +6,8 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { stashFiles } from '../lib/stashFiles.js';
 import { addTabBar } from '../lib/addTabBar.js';
 import { showVersion } from '../lib/showVersion.js';
+import { initSlides } from '../lib/initSlides.js';
+import { snapNear } from '../lib/snapNear.js';
 
 addTabBar();
 showVersion();
@@ -98,3 +100,8 @@ todo.addEventListener('click', async e => {
 });
 
 playInView();
+
+// The special at the top of the page: slides for the Creators tools.
+if (document.getElementById('slides')) initSlides(document.getElementById('slides'));
+// The full screen sections at the top settle into place when scrolling stops close to one of them.
+snapNear([document.querySelector('header.site'), document.querySelector('.hero.split'), document.querySelector('.tally')].filter(Boolean));

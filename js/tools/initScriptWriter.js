@@ -9,6 +9,7 @@ import {
 import * as ex from '../scriptwriter/exporter.js';
 import { createPeer, makeClock } from '../scriptwriter/peer.js';
 import { track } from '../lib/track.js';
+import { addFullScreen } from '../lib/addFullScreen.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1478,4 +1479,5 @@ $('#wipe').addEventListener('click', async () => {
 // The timeline column sticks just under the top bar, whatever height the bar wraps to.
 new ResizeObserver(() => $('#app').style.setProperty('--tb', $('#topbar').offsetHeight + 'px')).observe($('#topbar'));
 
+addFullScreen($('#app'));
 boot();

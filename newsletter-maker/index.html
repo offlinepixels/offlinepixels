@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Markdown to Email Newsletter, No Upload | OfflinePixels</title>
+<meta name="description" content="Write a newsletter in Markdown, see the email as you type, and copy HTML that works in Gmail and Outlook. No account, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Markdown to Email Newsletter, No Upload | OfflinePixels">
+<meta property="og:description" content="Write a newsletter in Markdown, see the email as you type, and copy HTML that works in Gmail and Outlook. No account, nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/newsletter-maker/">
+<meta property="og:url" content="https://offlinepixels.com/newsletter-maker/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Newsletter maker","description":"Write a newsletter in Markdown, see the email as you type, and copy HTML that works in Gmail and Outlook. No account, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Live email preview beside the editor, updated as you type","Six email layouts built from tables, so they hold up in Outlook and Gmail","Phone width and dark mode preview","Brand presets: logo, colors, font, footer links","Saved blocks you insert by typing a slash, like a sponsor slot or a P.S.","Copy as HTML, plain text, or Markdown","Warning before Gmail would cut the email off at 102 KB","Word count, reading time, and reading ease score","Archive of every issue you copied, searchable, kept in this browser","Edit one issue live with another person, browser to browser","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/newsletter-maker/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will the email look right in Outlook and Gmail?","acceptedAnswer":{"@type":"Answer","text":"The layouts are built the old, safe way: nested tables with every style written on the element itself, which is what Outlook, Gmail, Apple Mail, and Yahoo all read. The page also warns you when an email passes 102 KB, the size where Gmail cuts a message off."}},{"@type":"Question","name":"Where are my issues saved?","acceptedAnswer":{"@type":"Answer","text":"In this browser on this device, and nowhere else. They stay until you delete them or clear the browser data for this site, so use Save as .md for anything you want to keep. Opening the page in another browser or on another device starts empty."}},{"@type":"Question","name":"Does it send the newsletter?","acceptedAnswer":{"@type":"Answer","text":"No. It makes the email and you paste it into the service you already send with, like Beehiiv, Substack, Kit, Mailchimp, or Ghost. There is no AI here either: the words are yours."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Creators","item":"https://offlinepixels.com/#creators"},{"@type":"ListItem","position":3,"name":"Newsletter maker","item":"https://offlinepixels.com/newsletter-maker/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w58">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#creators">Creators</a> / Newsletter maker</p>
+<h1>Newsletter maker</h1>
+<p class="lead">Write your newsletter in Markdown on the left and watch the finished email build on the right. Check it on a phone and in dark mode, then copy email-safe HTML into Beehiiv, Substack, Kit, Mailchimp, or Ghost.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your writing stays in this browser and is never uploaded.</p>
+</div>
+<!-- tool -->
+<div class="box nl" id="nlapp">
+<noscript><p>The newsletter maker needs JavaScript: the editor and the email builder run entirely in your browser, and there is no server to fall back to.</p></noscript>
+<div class="topbar">
+<div class="issue-id">
+<input id="issueName" class="issue-name" type="text" placeholder="Name this issue" aria-label="Issue name" autocomplete="off" spellcheck="false" data-nokeep>
+<span id="issueNo" class="issue-no"></span>
+</div>
+<div class="topbar-controls">
+<label class="sel"><span>Platform</span><select id="platformSel" data-nokeep></select></label>
+<label class="sel"><span>Brand</span><select id="brandSel" data-nokeep></select></label>
+<label class="sel"><span>Template</span><select id="tplSel" data-nokeep></select></label>
+<div class="seg" role="group" aria-label="Preview width">
+<button id="devDesktop" class="seg-btn on" type="button" title="Desktop preview">Desktop</button>
+<button id="devMobile" class="seg-btn" type="button" title="375px phone preview">Phone</button>
+</div>
+<button id="darkBtn" class="btn btn-ghost" type="button" title="See how the email looks in dark mode">Dark</button>
+<button id="copyHtml" class="btn btn-primary" type="button">Copy HTML</button>
+<span id="collabStatus" class="collab-status" hidden></span>
+</div>
+<div class="nl-tools" id="menuPop">
+<button class="btn" data-act="brands" type="button">Brands</button>
+<button class="btn" data-act="blocks" type="button">Saved blocks</button>
+<button class="btn" data-act="archive" type="button">Issue archive</button>
+<button class="btn" data-act="collab" type="button" title="Edit this issue live with one other person, browser to browser">Invite an editor</button>
+<button class="btn" data-act="copytext" type="button">Copy plain text</button>
+<button class="btn" data-act="copymd" type="button">Copy Markdown</button>
+<button class="btn" data-act="export" type="button">Save as .md</button>
+<button class="btn" data-act="new" type="button">New issue</button>
+</div>
+</div>
+<div id="platformNote" class="platform-note" hidden></div>
+<div id="collabBanner" class="collab-banner" hidden>
+<span id="collabBannerMsg">You have been invited to a live session.</span>
+<button id="collabJoin" class="btn btn-ghost" type="button">Join session</button>
+<button id="collabDismiss" class="icon-btn" type="button" aria-label="Dismiss">✕</button>
+</div>
+<div class="workspace" id="workspace">
+<div class="pane editor-pane">
+<div class="subject-row">
+<span class="subject-lbl">Subject</span>
+<input id="subjectLine" class="subject-inp" type="text" placeholder="Your email subject line" aria-label="Subject line" autocomplete="off" spellcheck="true" data-nokeep>
+<span id="subjectCount" class="subject-count" aria-live="polite"></span>
+</div>
+<div class="toolbar" id="toolbar">
+<button data-md="h1" type="button" title="Heading 1">H1</button>
+<button data-md="h2" type="button" title="Heading 2">H2</button>
+<button data-md="bold" type="button" title="Bold"><b>B</b></button>
+<button data-md="italic" type="button" title="Italic"><i>I</i></button>
+<button data-md="link" type="button" title="Link">Link</button>
+<button data-md="image" type="button" title="Image">Image</button>
+<button data-md="hr" type="button" title="Divider line">Line</button>
+<span class="tb-hint"><span id="blockHint"></span> <button id="fnrBtn" class="tb-fnr-btn" type="button">Find and replace</button></span>
+</div>
+<div id="fnr" class="fnr" hidden>
+<div class="fnr-row">
+<input id="fnrFind" class="fnr-input" placeholder="Find" aria-label="Find" autocomplete="off" spellcheck="false" data-nokeep>
+<button id="fnrPrev" class="btn btn-ghost fnr-nav" type="button" title="Previous (Shift+Enter)">↑</button>
+<button id="fnrNext" class="btn btn-ghost fnr-nav" type="button" title="Next (Enter)">↓</button>
+<span id="fnrCount" class="fnr-count"></span>
+<button id="fnrClose" class="icon-btn" type="button" aria-label="Close find and replace">✕</button>
+</div>
+<div class="fnr-row">
+<input id="fnrReplace" class="fnr-input" placeholder="Replace with" aria-label="Replace with" autocomplete="off" spellcheck="false" data-nokeep>
+<button id="fnrRepl" class="btn btn-ghost" type="button">Replace</button>
+<button id="fnrReplAll" class="btn btn-ghost" type="button">Replace all</button>
+</div>
+</div>
+<div class="ed-label"><span class="dot"></span> Write here, in Markdown</div>
+<textarea id="md" class="md" spellcheck="true" autocomplete="off" aria-label="Newsletter text in Markdown" data-nokeep placeholder="# Your headline&#10;&#10;Start writing in Markdown. The email preview updates as you type.&#10;&#10;Type / for your saved blocks."></textarea>
+<div id="slashMenu" class="slash-menu" hidden></div>
+<input id="imgPicker" hidden aria-hidden="true">
+</div>
+<div class="splitter" id="splitter" title="Drag to resize"></div>
+<div class="pane preview-pane" id="previewPane">
+<div class="pv-label"><span class="dot"></span> Email preview <span id="clipWarn" class="clip-warn" hidden>Over 102 KB: Gmail will cut this off</span></div>
+<div class="pv-stage" id="pvStage"><iframe id="preview" title="Email preview" sandbox="allow-same-origin"></iframe></div>
+</div>
+</div>
+<div class="statusbar">
+<span id="stWords">0 words</span>
+<span id="stRead">0 min read</span>
+<span id="stFlesch">Flesch</span>
+<span id="stSentence"></span>
+<button id="cheatBtn" class="st-cheat" type="button">Markdown guide</button>
+<span class="st-spacer"></span>
+<span id="stSaved" class="st-saved">Saved in this browser only</span>
+</div>
+<div id="panelWrap" class="panel-wrap" hidden>
+<div class="panel-scrim" id="panelScrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true">
+<div class="panel-head"><h3 id="panelTitle">Panel</h3><button id="panelClose" class="icon-btn" type="button" aria-label="Close">✕</button></div>
+<div class="panel-body" id="panelBody"></div>
+</aside>
+</div>
+<div id="cheatSheet" class="cheat-sheet" hidden>
+<div class="cheat-head"><span>Markdown guide</span><button id="cheatClose" class="icon-btn" type="button" aria-label="Close">✕</button></div>
+<div class="cheat-grid"><div class="cheat-row"><span class="cheat-syn"># Heading 1</span><span class="cheat-desc">Large heading</span></div><div class="cheat-row"><span class="cheat-syn">## Heading 2</span><span class="cheat-desc">Section heading</span></div><div class="cheat-row"><span class="cheat-syn">### Heading 3</span><span class="cheat-desc">Subheading</span></div><div class="cheat-row"><span class="cheat-syn">**bold**</span><span class="cheat-desc">Bold text</span></div><div class="cheat-row"><span class="cheat-syn">_italic_</span><span class="cheat-desc">Italic text</span></div><div class="cheat-row"><span class="cheat-syn">~~strikethrough~~</span><span class="cheat-desc">Strikethrough</span></div><div class="cheat-row"><span class="cheat-syn">[text](url)</span><span class="cheat-desc">Link</span></div><div class="cheat-row"><span class="cheat-syn">![alt](url)</span><span class="cheat-desc">Image (host it first)</span></div><div class="cheat-row"><span class="cheat-syn">&gt; text</span><span class="cheat-desc">Quote</span></div><div class="cheat-row"><span class="cheat-syn">- item</span><span class="cheat-desc">Bullet list</span></div><div class="cheat-row"><span class="cheat-syn">1. item</span><span class="cheat-desc">Numbered list</span></div><div class="cheat-row"><span class="cheat-syn">---</span><span class="cheat-desc">Divider line</span></div><div class="cheat-row"><span class="cheat-syn">`code`</span><span class="cheat-desc">Inline code</span></div><div class="cheat-row"><span class="cheat-syn">| A | B |</span><span class="cheat-desc">Table row</span></div><div class="cheat-row"><span class="cheat-syn">|---|---|</span><span class="cheat-desc">Table separator</span></div><div class="cheat-row"><span class="cheat-syn">(blank line)</span><span class="cheat-desc">New paragraph</span></div><div class="cheat-row"><span class="cheat-syn">&gt; [!NOTE]</span><span class="cheat-desc">Callout box (NOTE, TIP, IMPORTANT, WARNING, CAUTION)</span></div><div class="cheat-row"><span class="cheat-syn">[^1] and [^1]: text</span><span class="cheat-desc">Footnote and its text</span></div><div class="cheat-row"><span class="cheat-syn">Type /</span><span class="cheat-desc">Insert a saved block</span></div><div class="cheat-row"><span class="cheat-syn">Ctrl+H</span><span class="cheat-desc">Find and replace</span></div></div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<div id="confirmOverlay" class="confirm-overlay" hidden>
+<div class="confirm-box" role="alertdialog" aria-modal="true" aria-describedby="confirmMsg">
+<p id="confirmMsg" class="confirm-msg"></p>
+<div class="confirm-actions"><button id="confirmCancel" class="btn btn-ghost" type="button">Cancel</button><button id="confirmOk" class="btn btn-primary" type="button">Continue</button></div>
+</div>
+</div>
+</div>
+<p class="note swalso">Want it as its own app, with nothing else around it? This editor started as Pressdown, and the original is still free at <a href="https://pressdown.artivicolab.com/" rel="noopener">pressdown.artivicolab.com</a>. It keeps its own separate saves, so issues written here do not show up there. Use "Copy Markdown" to carry one over.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w57" href="/video-script-writer/">Video script writer</a></li>
+<li><a class="w20" href="/qr-code/">QR code</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to make an email newsletter from Markdown</h2>
+<ol class="steps">
+<li>Pick the platform you send with, a brand, and a layout.</li>
+<li>Write in Markdown on the left. The email on the right updates as you type.</li>
+<li>Press Phone and Dark to check how it looks on a small screen and in dark mode.</li>
+<li>Press Copy HTML and paste it into your newsletter platform. The issue is saved to the archive in this browser.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>There is no account and no server for your writing. Issues, brands, logos, and saved blocks are kept in this browser on this device, in its own storage, until you delete them. The email HTML is built by your browser and goes only where you paste it. Pictures you drop in are placed inside the email text itself, not hosted anywhere. Invite an editor connects two browsers directly: each one asks a Google STUN server for its own public address, and the writing travels only between the two browsers. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+<div class="danger"><p><strong>Delete everything.</strong> This erases every issue, brand, logo, and saved block from this browser. It cannot be undone.</p><button type="button" id="wipe">Delete all my issues and brands</button> <span id="wipemsg" role="status"></span></div>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Will the email look right in Outlook and Gmail?</h3>
+<p>The layouts are built the old, safe way: nested tables with every style written on the element itself, which is what Outlook, Gmail, Apple Mail, and Yahoo all read. The page also warns you when an email passes 102 KB, the size where Gmail cuts a message off.</p>
+<h3>Where are my issues saved?</h3>
+<p>In this browser on this device, and nowhere else. They stay until you delete them or clear the browser data for this site, so use Save as .md for anything you want to keep. Opening the page in another browser or on another device starts empty.</p>
+<h3>Does it send the newsletter?</h3>
+<p>No. It makes the email and you paste it into the service you already send with, like Beehiiv, Substack, Kit, Mailchimp, or Ghost. There is no AI here either: the words are yours.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script src="/js/vendor/marked.min.js"></script>
+<script type="module" src="/js/tools/initNewsletter.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

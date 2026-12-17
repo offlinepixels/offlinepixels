@@ -65,6 +65,13 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 - [x] Added here: scrolling teleprompter, forms in place of prompt boxes, a check that refuses an impossible pace
 - [ ] Co-edit between two real devices still needs a hands-on test
 
+## Newsletter maker (2026-12-16)
+
+- [x] Brought in as a copy of Pressdown (the original project is untouched), restyled to the site, full page workspace
+- [x] Home page special is now two slides: script writer, then newsletter maker over a background video
+- [ ] Invite an editor between two real devices still needs a hands-on test
+- [ ] Paste the copied HTML into a real newsletter platform once
+
 ## Round 3 (from "Tool Ideas v17", 2026-12-16)
 
 Build order: the top 20 first. Spare pictures for new tools: none left (ask for more). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
