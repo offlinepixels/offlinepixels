@@ -30,6 +30,7 @@ Key facts:
 - [Add border to image](https://offlinepixels.com/add-border/): Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.
 - [Adjust image](https://offlinepixels.com/adjust-image/): Tap a look like Vivid, Noir, or black and white, then fine tune brightness, contrast, saturation, and warmth with a live preview. Nothing is uploaded.
 - [Photo filters](https://offlinepixels.com/photo-filters/): One-tap looks for photos: black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, invert, with a strength slider and batch saving. Nothing is uploaded.
+- [Add text to image](https://offlinepixels.com/add-text-to-image/): Add text to a photo for free: any number of texts with their own font, color, outline, box, and turn, dragged into place. The photo keeps its size and format. Nothing is uploaded.
 - [Passport photo maker](https://offlinepixels.com/passport-photo/): Make passport and visa photos at home for free. US 2 x 2 in, UK, Schengen, Canada, and more, with head guides, a 300 DPI photo under a file size limit, and a 4 x 6 print sheet. Runs in your browser. Nothing is uploaded.
 - [Round image corners](https://offlinepixels.com/round-corners/): Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG or WebP with see-through corners. Nothing is uploaded.
 

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Add Text to Image, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Add text to a photo for free: any number of texts, fonts, colors, outlines, and boxes, dragged where you want. Keeps the photo size and format. No upload.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Add Text to Image, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Add text to a photo for free: any number of texts, fonts, colors, outlines, and boxes, dragged where you want. Keeps the photo size and format. No upload.">
+<link rel="canonical" href="https://offlinepixels.com/add-text-to-image/">
+<meta property="og:url" content="https://offlinepixels.com/add-text-to-image/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add text to image","description":"Add text to a photo for free: any number of texts, fonts, colors, outlines, and boxes, dragged where you want. Keeps the photo size and format. No upload.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Any number of texts on one photo","Font, size, color, outline, box behind the text, and turn for each text","Drag each text with a mouse or a finger","Keeps the photo's full size and format","JPG, PNG, or WebP","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/add-text-to-image/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my photo lose quality?","acceptedAnswer":{"@type":"Answer","text":"No more than saving it normally. The photo keeps its full size in pixels, and Same as the photo saves it in its own format: JPG stays JPG, PNG stays PNG. Choose PNG for the sharpest letters, or a social size to crop it for a post."}},{"@type":"Question","name":"Can I add more than one text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Add text for each one. Every text has its own words, font, size, color, outline, box, and turn. Tap a text on the picture to pick it, and drag it where you want it."}},{"@type":"Question","name":"Is a watermark added?","acceptedAnswer":{"@type":"Answer","text":"No. Only your own text goes on the picture. To put your name or logo on many photos at once, use Watermark image instead."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Add text to image","item":"https://offlinepixels.com/add-text-to-image/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w38" data-mode="text">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Add text to image</p>
+<h1>Add text to image</h1>
+<p class="lead">Put words on a photo: a caption, a title, a date, a price. Add as many texts as you like, each with its own font, color, outline, and box, and drag them where you want. The photo keeps its size and format.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your photo never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<div class="modechips qmodes" id="modes" role="group" aria-label="What to make">
+<button type="button" class="modechip" data-mode="quote" aria-pressed="true"><b>Quote card</b><small>Words on a color or photo</small></button>
+<button type="button" class="modechip" data-mode="meme" aria-pressed="false"><b>Meme</b><small>Top and bottom text</small></button>
+<button type="button" class="modechip" data-mode="text" aria-pressed="false"><b>Text on photo</b><small>Any text, anywhere</small></button>
+</div>
+<label>Photo <span class="opt qonly">(optional, goes behind the quote)</span> <input type="file" id="files" accept="image/*,.heic,.heif"> <span id="info"></span></label>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Words</b><span>The quote, the meme text, or your texts</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label class="qonly">Quote <textarea id="quote" rows="3" spellcheck="true">Small steps every day add up to big changes.</textarea></label>
+<label class="qonly">Author <input type="text" id="author" value="Your name" autocomplete="off"></label>
+<label class="qonly">Handle or website <input type="text" id="handle" placeholder="e.g. @yourname" autocomplete="off"></label>
+<label class="monly" hidden>Top text <input type="text" id="top" value="When the file never leaves" autocomplete="off"></label>
+<label class="monly" hidden>Bottom text <input type="text" id="bottom" value="your phone" autocomplete="off"></label>
+<label class="notext">Text size <input type="range" id="tsize" min="50" max="150" value="100"></label>
+<div class="tonly" hidden>
+<div class="tlistrow"><div id="tlist" class="tlist" role="group" aria-label="Your texts"></div><button type="button" id="tadd" class="tadd">+ Add text</button></div>
+<label>Text <textarea id="ttext" rows="2" spellcheck="true"></textarea></label>
+<div class="row2">
+<label>Font
+<select id="tfont">
+<option value="sans">Bold</option>
+<option value="serif">Classic</option>
+<option value="poster">Poster</option>
+<option value="script">Script</option>
+<option value="type">Typewriter</option>
+</select></label>
+<label>Size <input type="range" id="tbsize" min="2" max="30" value="8"></label>
+</div>
+<div class="row2">
+<label>Color <input type="color" id="tbcolor" value="#ffffff"></label>
+<label>Line up
+<select id="tbalign">
+<option value="center">Centered</option>
+<option value="left">Left</option>
+<option value="right">Right</option>
+</select></label>
+</div>
+<div class="row2">
+<label>Outline
+<select id="tbstroke">
+<option value="0">None</option>
+<option value="0.05">Thin</option>
+<option value="0.09">Medium</option>
+<option value="0.15">Thick</option>
+</select></label>
+<label>Outline color <input type="color" id="tbstrokecolor" value="#000000"></label>
+</div>
+<div class="row2">
+<label class="tickline"><input type="checkbox" id="tbbox"> Box behind it</label>
+<label hidden>Box color <input type="color" id="tbboxcolor" value="#000000"></label>
+</div>
+<label class="turnhead" for="trot">Turn <output id="trotval" for="trot">0°</output></label>
+<input type="range" id="trot" min="-180" max="180" value="0">
+<p class="foldnote"><button type="button" id="tdel">Remove this text</button></p>
+</div>
+</details>
+<details class="sidefold qonly" open>
+<summary><span class="foldtitle"><b>Look</b><span>Theme, background, font, and colors</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label class="tickline photorow" id="photorow" hidden><input type="checkbox" id="usephoto"> My photo behind the quote</label>
+<div id="themes" class="themechips" role="group" aria-label="Themes"></div>
+<div class="row2">
+<label>Background
+<select id="bgtype">
+<option value="color">One color</option>
+<option value="gradient">Gradient</option>
+<option value="photo">Your photo</option>
+</select></label>
+<label>Font
+<select id="font">
+<option value="serif">Classic</option>
+<option value="sans">Bold</option>
+<option value="poster">Poster</option>
+<option value="script">Script</option>
+<option value="type">Typewriter</option>
+</select></label>
+</div>
+<div class="row2">
+<label>Color <input type="color" id="c1" value="#f4efe6"></label>
+<label hidden>Second color <input type="color" id="c2" value="#e8dcc8"></label>
+<label hidden>Tint strength <input type="range" id="dim" min="0" max="85" value="45"></label>
+</div>
+<div class="row2">
+<label>Text color <input type="color" id="tcolor" value="#1d1b18"></label>
+<label>Accent <input type="color" id="accent" value="#c2410c"></label>
+</div>
+<div class="row2">
+<label>Outline
+<select id="stroke">
+<option value="0">None</option>
+<option value="0.05">Thin</option>
+<option value="0.09">Medium</option>
+<option value="0.15">Thick</option>
+</select></label>
+<label>Outline color <input type="color" id="strokecolor" value="#000000"></label>
+</div>
+<div class="row2">
+<label>Line up
+<select id="align">
+<option value="center">Centered</option>
+<option value="left">Left</option>
+</select></label>
+<label class="tickline"><input type="checkbox" id="marks" checked> Big quote marks</label>
+</div>
+</details>
+<label>Size <select id="size"></select></label>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Creator details</b><span>Your name and copyright, saved inside the file</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Creator <input type="text" id="artist" autocomplete="name" placeholder="Your name or studio"></label>
+<label>Copyright <input type="text" id="copyright" autocomplete="off"> <small>Blank uses the year and the creator's name.</small></label>
+<label class="tickline"><input type="checkbox" id="keepcreator"> Remember on this device</label>
+<p class="foldnote">Saved in the file's details (EXIF Artist and Copyright), where Photos, Lightroom, and file info windows show them. Many social apps remove file details when you post, so this helps most with files you send or sell directly.</p>
+</details>
+<label>Format
+<select id="format">
+<option value="image/jpeg">JPG (smaller)</option>
+<option value="image/png">PNG (sharpest)</option>
+<option value="image/webp">WebP (small and sharp)</option>
+<option value="same" hidden>Same as the photo</option>
+</select></label>
+<div class="sidego"><button id="go">Make quote card</button><button type="button" id="every" class="every">Every social size (ZIP)</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint" hidden>Choose a photo. The preview shows here.</p>
+<div id="cardview" class="cardview">
+<p class="modehelp">Drag the text to move it, with a mouse or a finger. In a meme, grab the top or bottom caption. On a photo, tap a text to pick it.</p>
+<div class="mrpic cardpic"><canvas id="card" tabindex="0" aria-label="Preview of your card. Drag the text, or use the arrow keys, to move it."></canvas></div>
+<p class="cardinfo"><b id="cardsize"></b> <span id="cardweight" class="mrweight"></span> <span id="carddl" class="mrdl"></span> <button type="button" id="resettext" class="mrundo" hidden>Put text back</button></p>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">Fonts are the ones on your device, so nothing loads from other sites; a font can look a little different on a phone and a computer. No watermark is added.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w37" href="/quote-maker/">Quote and meme maker</a></li>
+<li><a class="w10" href="/watermark-image/">Watermark image</a></li>
+<li><a class="w23" href="/magic-resize/">Magic resize</a></li>
+</ul>
+</section>
+<section>
+<h2>How to add text to a picture</h2>
+<ol class="steps">
+<li>Choose or drop a photo. It shows at its own size, with a first text in the middle.</li>
+<li>Type your words, then pick the font, size, color, outline, and a box behind the text if you like.</li>
+<li>Drag the text where you want it. Press Add text for another one; tap a text on the picture to change it.</li>
+<li>Press Save picture and download it. It keeps the photo's size and format unless you pick another.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your photo and your words are drawn together by your browser's built-in canvas, on your device. Nothing is sent to a server, and no watermark is added. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Will my photo lose quality?</h3>
+<p>No more than saving it normally. The photo keeps its full size in pixels, and Same as the photo saves it in its own format: JPG stays JPG, PNG stays PNG. Choose PNG for the sharpest letters, or a social size to crop it for a post.</p>
+<h3>Can I add more than one text?</h3>
+<p>Yes. Press Add text for each one. Every text has its own words, font, size, color, outline, box, and turn. Tap a text on the picture to pick it, and drag it where you want it.</p>
+<h3>Is a watermark added?</h3>
+<p>No. Only your own text goes on the picture. To put your name or logo on many photos at once, use Watermark image instead.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initQuoteMaker.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

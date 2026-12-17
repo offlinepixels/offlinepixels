@@ -1264,3 +1264,14 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .demo .sigdemo path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){.grid a:is(:hover,.play) .demo .sigdemo path{animation-name:sigdraw}}
 @keyframes sigdraw{0%{stroke-dashoffset:600}55%,100%{stroke-dashoffset:0}}
+/* Text on photo */
+.qmodes:has(.modechip:nth-child(3)){grid-template-columns:repeat(3,1fr)}
+.qmodes .modechip small{font-size:11px}
+.tlistrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.tlist{display:contents}
+.tchip{font-size:12px;padding:5px 10px;min-height:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.tchip[aria-pressed=true]{border-color:var(--w,var(--accent));background:color-mix(in srgb,var(--w,var(--accent)) 22%,var(--bg))}
+.tadd{font-size:12px;padding:5px 10px;min-height:0}
+#trot{width:100%}
+.demo .txtdemo{position:relative;font:900 clamp(18px,4.2vw,30px)/1 Georgia,"Times New Roman",serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;rotate:-6deg}
+@media (prefers-reduced-motion:no-preference){.grid a:is(:hover,.play) .demo .txtdemo{animation-name:popsize}}

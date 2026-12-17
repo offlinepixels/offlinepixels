@@ -61,7 +61,7 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 
 ## Round 3 (from "Tool Ideas v17", 2026-12-16)
 
-Build order: the top 20 first. Spare pictures for new tools: sample-38 (42 is kept for the red eye remover) (one per tool, then ask for more). No AI where possible; AI tools are optional and last.
+Build order: the top 20 first. Spare pictures for new tools: none left, so ask for more (one per tool). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
 Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and load only on their own page.
 
 - [x] Count tools in code (home total, chips, section headings)
@@ -77,7 +77,7 @@ Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and lo
 - [ ] 10 Remove background (AI, optional)
 - [ ] 11 Screen recorder
 - [ ] 12 QR code generator and reader
-- [ ] 13 Add text to image
+- [x] 13 Add text to image (text on photo mode in the quote and meme maker, with its own page)
 - [x] 14 Passport photo maker (country sizes, print sheet)
 - [x] 15 Form photo and signature resizer (50 KB, 20 KB pages)
 - [ ] 16 No crop (fit to square, blurred border)

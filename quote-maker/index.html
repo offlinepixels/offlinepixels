@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#0b7a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Quote and meme maker","description":"Make quote cards and memes for Instagram, Stories, and WhatsApp status. Ready themes or your own photo, every social size at once. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Quote cards with ready themes, colors, gradients, or your own photo","Classic meme text on any photo","Instagram, Story, WhatsApp status, and every social size at once","Live preview with the real file size","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/quote-maker/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use my own photo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a photo and it goes behind the quote, darkened so the words stay easy to read. Tap a theme to tint it in that theme's colors, and drag Tint strength to change how much. Untick My photo behind the quote to go back to a plain color. In Meme mode the photo is the meme."}},{"@type":"Question","name":"Which sizes can I make?","acceptedAnswer":{"@type":"Answer","text":"Instagram square and tall posts, Stories and WhatsApp status, YouTube thumbnail, X, LinkedIn, Pinterest, and more. Pick one, or press Every social size to get them all in one ZIP. Memes can also keep the shape of your photo."}},{"@type":"Question","name":"Are the fonts downloaded from somewhere?","acceptedAnswer":{"@type":"Answer","text":"No. The fonts are the ones already on your device, so nothing is loaded from other sites. That also means a font can look a little different on a phone and on a computer."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Social and design","item":"https://offlinepixels.com/#design"},{"@type":"ListItem","position":3,"name":"Quote and meme maker","item":"https://offlinepixels.com/quote-maker/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Quote and meme maker","description":"Make quote cards and memes for Instagram, Stories, and WhatsApp status. Ready themes or your own photo, every social size at once. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Quote cards with ready themes, colors, gradients, or your own photo","Classic meme text on any photo","Any number of texts on a photo, kept at its own size and format","Instagram, Story, WhatsApp status, and every social size at once","Live preview with the real file size","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/quote-maker/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use my own photo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a photo and it goes behind the quote, darkened so the words stay easy to read. Tap a theme to tint it in that theme's colors, and drag Tint strength to change how much. Untick My photo behind the quote to go back to a plain color. In Meme mode the photo is the meme."}},{"@type":"Question","name":"Which sizes can I make?","acceptedAnswer":{"@type":"Answer","text":"Instagram square and tall posts, Stories and WhatsApp status, YouTube thumbnail, X, LinkedIn, Pinterest, and more. Pick one, or press Every social size to get them all in one ZIP. Memes can also keep the shape of your photo."}},{"@type":"Question","name":"Are the fonts downloaded from somewhere?","acceptedAnswer":{"@type":"Answer","text":"No. The fonts are the ones already on your device, so nothing is loaded from other sites. That also means a font can look a little different on a phone and on a computer."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Social and design","item":"https://offlinepixels.com/#design"},{"@type":"ListItem","position":3,"name":"Quote and meme maker","item":"https://offlinepixels.com/quote-maker/"}]}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -46,16 +46,58 @@
 <div class="modechips qmodes" id="modes" role="group" aria-label="What to make">
 <button type="button" class="modechip" data-mode="quote" aria-pressed="true"><b>Quote card</b><small>Words on a color or photo</small></button>
 <button type="button" class="modechip" data-mode="meme" aria-pressed="false"><b>Meme</b><small>Top and bottom text</small></button>
+<button type="button" class="modechip" data-mode="text" aria-pressed="false"><b>Text on photo</b><small>Any text, anywhere</small></button>
 </div>
 <label>Photo <span class="opt qonly">(optional, goes behind the quote)</span> <input type="file" id="files" accept="image/*,.heic,.heif"> <span id="info"></span></label>
 <details class="sidefold" open>
-<summary><span class="foldtitle"><b>Words</b><span>The quote, or the meme text</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<summary><span class="foldtitle"><b>Words</b><span>The quote, the meme text, or your texts</span></span><span class="foldact" aria-hidden="true"></span></summary>
 <label class="qonly">Quote <textarea id="quote" rows="3" spellcheck="true">Small steps every day add up to big changes.</textarea></label>
 <label class="qonly">Author <input type="text" id="author" value="Your name" autocomplete="off"></label>
 <label class="qonly">Handle or website <input type="text" id="handle" placeholder="e.g. @yourname" autocomplete="off"></label>
 <label class="monly" hidden>Top text <input type="text" id="top" value="When the file never leaves" autocomplete="off"></label>
 <label class="monly" hidden>Bottom text <input type="text" id="bottom" value="your phone" autocomplete="off"></label>
-<label>Text size <input type="range" id="tsize" min="50" max="150" value="100"></label>
+<label class="notext">Text size <input type="range" id="tsize" min="50" max="150" value="100"></label>
+<div class="tonly" hidden>
+<div class="tlistrow"><div id="tlist" class="tlist" role="group" aria-label="Your texts"></div><button type="button" id="tadd" class="tadd">+ Add text</button></div>
+<label>Text <textarea id="ttext" rows="2" spellcheck="true"></textarea></label>
+<div class="row2">
+<label>Font
+<select id="tfont">
+<option value="sans">Bold</option>
+<option value="serif">Classic</option>
+<option value="poster">Poster</option>
+<option value="script">Script</option>
+<option value="type">Typewriter</option>
+</select></label>
+<label>Size <input type="range" id="tbsize" min="2" max="30" value="8"></label>
+</div>
+<div class="row2">
+<label>Color <input type="color" id="tbcolor" value="#ffffff"></label>
+<label>Line up
+<select id="tbalign">
+<option value="center">Centered</option>
+<option value="left">Left</option>
+<option value="right">Right</option>
+</select></label>
+</div>
+<div class="row2">
+<label>Outline
+<select id="tbstroke">
+<option value="0">None</option>
+<option value="0.05">Thin</option>
+<option value="0.09">Medium</option>
+<option value="0.15">Thick</option>
+</select></label>
+<label>Outline color <input type="color" id="tbstrokecolor" value="#000000"></label>
+</div>
+<div class="row2">
+<label class="tickline"><input type="checkbox" id="tbbox"> Box behind it</label>
+<label hidden>Box color <input type="color" id="tbboxcolor" value="#000000"></label>
+</div>
+<label class="turnhead" for="trot">Turn <output id="trotval" for="trot">0°</output></label>
+<input type="range" id="trot" min="-180" max="180" value="0">
+<p class="foldnote"><button type="button" id="tdel">Remove this text</button></p>
+</div>
 </details>
 <details class="sidefold qonly" open>
 <summary><span class="foldtitle"><b>Look</b><span>Theme, background, font, and colors</span></span><span class="foldact" aria-hidden="true"></span></summary>
@@ -117,13 +159,15 @@
 <select id="format">
 <option value="image/jpeg">JPG (smaller)</option>
 <option value="image/png">PNG (sharpest)</option>
+<option value="image/webp">WebP (small and sharp)</option>
+<option value="same" hidden>Same as the photo</option>
 </select></label>
 <div class="sidego"><button id="go">Make quote card</button><button type="button" id="every" class="every">Every social size (ZIP)</button></div>
 </aside>
 <div class="stage">
 <p class="stagehint" id="stagehint" hidden>Choose a photo. The preview shows here.</p>
 <div id="cardview" class="cardview">
-<p class="modehelp">Drag the text to move it, with a mouse or a finger. In a meme, grab the top or bottom caption.</p>
+<p class="modehelp">Drag the text to move it, with a mouse or a finger. In a meme, grab the top or bottom caption. On a photo, tap a text to pick it.</p>
 <div class="mrpic cardpic"><canvas id="card" tabindex="0" aria-label="Preview of your card. Drag the text, or use the arrow keys, to move it."></canvas></div>
 <p class="cardinfo"><b id="cardsize"></b> <span id="cardweight" class="mrweight"></span> <span id="carddl" class="mrdl"></span> <button type="button" id="resettext" class="mrundo" hidden>Put text back</button></p>
 </div>
