@@ -1291,6 +1291,10 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .vpair video{display:block;width:100%;max-height:60vh;border-radius:8px;background:#000}
 .vpair img{display:block;max-width:100%;max-height:60vh;border-radius:8px;background:#000}
 .timepair input{display:block;width:100%;margin-top:6px}
+.vpair video.audioonly{height:54px;background:none}
+.vpair audio{display:block;width:100%}
+.mp3cover{display:block;max-width:180px;max-height:180px;border-radius:8px;margin-bottom:8px}
+.frameview{display:block;max-width:100%;max-height:50vh;margin-bottom:8px;border-radius:8px;background:#000}
 .trimbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 .trimbar button{padding:7px 11px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:700 13px/1.2 inherit;cursor:pointer}
 .trimbar button:hover{border-color:var(--w,var(--accent))}

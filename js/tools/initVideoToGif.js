@@ -5,6 +5,7 @@ import { gifWriter } from '../lib/gifWriter.js';
 import { quantize } from '../vendor/gifenc.esm.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
+import { partPicker } from '../lib/partPicker.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -67,25 +68,7 @@ async function estimate() {
 function settings() { clearTimeout(estimateTimer); estimateTimer = setTimeout(estimate, 300); }
 for (const id of ['width', 'fps', 'speed', 'quality', 'loop']) $(id).addEventListener('input', settings);
 
-// Start and end: typing a time moves the video there, so the moment is easy to check.
-function setTimes(which, value) {
-  const s = $('start'), e = $('end');
-  if (which) $(which).value = value.toFixed(1);
-  if (+e.value <= +s.value) {
-    if (which === 'end') s.value = Math.max(0, +e.value - 1).toFixed(1);
-    else e.value = Math.min(info.duration, +s.value + 1).toFixed(1);
-  }
-  $('cliplen').textContent = `Part: ${secs(Math.max(0, +e.value - +s.value))} of ${secs(info.duration)}`;
-  settings();
-}
-for (const id of ['start', 'end']) $(id).addEventListener('change', () => { setTimes(id, Math.max(0, Math.min(info?.duration || 0, +$(id).value || 0))); $('srcvideo').currentTime = +$(id).value; });
-$('setstart').addEventListener('click', () => info && setTimes('start', $('srcvideo').currentTime));
-$('setend').addEventListener('click', () => info && setTimes('end', $('srcvideo').currentTime));
-// Playing the part stops at its end, so you see what the GIF will show.
-let playingPart = false;
-$('playpart').addEventListener('click', () => { if (!info) return; const v = $('srcvideo'); v.currentTime = +$('start').value; playingPart = true; v.play(); });
-$('srcvideo').addEventListener('pause', () => { playingPart = false; });
-$('srcvideo').addEventListener('timeupdate', () => { const v = $('srcvideo'); if (playingPart && v.currentTime >= +$('end').value) v.pause(); });
+const part = partPicker($('srcvideo'), { start: 'start', end: 'end', setstart: 'setstart', setend: 'setend', playpart: 'playpart', cliplen: 'cliplen' }, settings);
 
 $('files').addEventListener('change', async () => {
   file = $('files').files[0]; info = null; $('out').textContent = ''; estimateRun++;
@@ -97,13 +80,11 @@ $('files').addEventListener('change', async () => {
   if (!info.canDecode) { $('info').textContent = `This browser cannot read the ${info.videoCodec || 'video'} inside this file. Try another browser.`; info = null; return; }
   $('info').textContent = `${info.width} x ${info.height}, ${Math.round(info.fps)} fps, ${secs(info.duration)}, ${formatBytes(file.size)}`;
   srcUrl = URL.createObjectURL(file); $('srcvideo').src = srcUrl;
-  for (const id of ['start', 'end']) $(id).max = info.duration.toFixed(1);
-  $('start').value = '0.0'; $('end').value = Math.min(info.duration, 5).toFixed(1);
   // Widths bigger than the video are left out of the list.
   for (const o of $('width').options) o.hidden = !!o.value && +o.value >= info.width;
   if ($('width').selectedOptions[0].hidden) $('width').value = [...$('width').options].find(o => !o.hidden).value;
   $('stagehint').hidden = true; $('vview').hidden = false; $('outbox').hidden = true;
-  setTimes();
+  part.reset(info.duration, 5);
 });
 
 $('go').addEventListener('click', async () => {

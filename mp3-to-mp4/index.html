@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>MP3 to MP4, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Turn an MP3 into an MP4 video with a picture, for YouTube, Instagram, or any site that only takes video. Square, wide, or tall. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="MP3 to MP4, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Turn an MP3 into an MP4 video with a picture, for YouTube, Instagram, or any site that only takes video. Square, wide, or tall. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/mp3-to-mp4/">
+<meta property="og:url" content="https://offlinepixels.com/mp3-to-mp4/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"MP3 to MP4","description":"Turn an MP3 into an MP4 video with a picture, for YouTube, Instagram, or any site that only takes video. Square, wide, or tall. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with WebCodecs","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Uses the song's own cover picture, your picture, or a plain background","Wide, square, or tall frame","Title and artist on the picture","See the frame and file size before you start","H.264 video and AAC sound that every site takes","Progress and Stop","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/mp3-to-mp4/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which picture does the video show?","acceptedAnswer":{"@type":"Answer","text":"The song's own cover picture if the MP3 has one, a picture of your own, or a plain background with the title and artist. You see the frame before you start, and it is shown whole on a blurred copy of itself, on a color, or filling the frame."}},{"@type":"Question","name":"Which size should I pick?","acceptedAnswer":{"@type":"Answer","text":"Wide (1920 x 1080) for YouTube and most sites, Square (1080 x 1080) for Instagram and X posts, and Tall (1080 x 1920) for Stories, Reels, and TikTok. Wide 720p makes a smaller file."}},{"@type":"Question","name":"Why is the video about as big as the MP3?","acceptedAnswer":{"@type":"Answer","text":"The picture does not move, so it takes up very little room; nearly all of the file is the sound, saved as AAC at 192 kbps, which every player and site takes. M4A, WAV, OGG, and FLAC files work too."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Video","item":"https://offlinepixels.com/#video"},{"@type":"ListItem","position":3,"name":"MP3 to MP4","item":"https://offlinepixels.com/mp3-to-mp4/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w45">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#video">Video</a> / MP3 to MP4</p>
+<h1>MP3 to MP4</h1>
+<p class="lead">Put a song, podcast, or voice note on a picture and save it as an MP4, so you can post it on YouTube, Instagram, or any site that only takes video.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Sound file (choose or drop here) <input type="file" id="files" accept="audio/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.flac,.aac"> <span id="info"></span></label>
+<label>Size
+<select id="frame">
+<option value="wide" selected>Wide 1920 x 1080 (YouTube)</option>
+<option value="wide720">Wide 1280 x 720 (smaller)</option>
+<option value="square">Square 1080 x 1080 (Instagram, X)</option>
+<option value="tall">Tall 1080 x 1920 (Stories, Reels, TikTok)</option>
+</select></label>
+<label>Picture
+<select id="picture">
+<option value="cover" hidden>The song's own cover</option>
+<option value="own">A picture of my own</option>
+<option value="plain" selected>Plain background with the title</option>
+</select></label>
+<label id="picfilerow" hidden>Your picture <input type="file" id="picfile" accept="image/*"> <span></span></label>
+<label id="fitrow" hidden>Fit
+<select id="fit">
+<option value="blur" selected>Whole picture, blurred behind</option>
+<option value="color">Whole picture, on a color</option>
+<option value="fill">Fill the frame (edges cut off)</option>
+</select></label>
+<label id="bgrow">Background color <input type="color" id="bg" value="#2d4a7a"></label>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Title on the picture</b><span>Song title and artist</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Title <input type="text" id="title" maxlength="200" autocomplete="off"></label>
+<label>Artist <input type="text" id="artist" maxlength="200" autocomplete="off"></label>
+<label class="check" id="showtextrow" hidden><input type="checkbox" id="showtext"> Show them on the picture too</label>
+</details>
+<div class="sidego"><button id="go">Make MP4</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a sound file. The picture the video will show, and the file size, appear here before anything starts.</p>
+<div id="vview" hidden>
+<div class="estbox" aria-live="polite">
+<p class="estline"><span id="estfrom"></span> <span class="estarrow" aria-hidden="true">&rarr;</span> <b id="estto"></b> <span id="estshare" class="sizechg"></span></p>
+<p id="estdetail" class="estdetail"></p>
+<p id="estnote" class="estnote" hidden></p>
+</div>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
+<div class="vpair">
+<figure><figcaption>The video will show</figcaption><canvas id="frameview" class="frameview" width="1920" height="1080"></canvas><audio id="srcaudio" controls></audio></figure>
+<figure id="outbox" hidden><figcaption id="outcap"></figcaption><video id="outvideo" controls playsinline preload="metadata"></video></figure>
+</div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">The picture stays still for the whole video, so the file is about as big as the sound. Long recordings take a little while; keep this page open until it is done.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w44" href="/mp4-to-mp3/">MP4 to MP3</a></li>
+<li><a class="w37" href="/mov-to-mp4/">MOV to MP4</a></li>
+<li><a class="w38" href="/add-text-to-image/">Add text to image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to turn an MP3 into an MP4</h2>
+<ol class="steps">
+<li>Choose or drop a sound file: MP3, M4A, WAV, OGG, or FLAC.</li>
+<li>Pick the size for where you will post it: wide, square, or tall.</li>
+<li>Pick the picture: the song's own cover, one of yours, or a plain background with the title. The frame shows right away.</li>
+<li>Press Make MP4, play it, and download it.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Unreleased songs and voice recordings are private, and most converters upload them first. Here your browser reads the sound, draws the picture, and your device's own video encoder makes the MP4, so nothing is sent anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Which picture does the video show?</h3>
+<p>The song's own cover picture if the MP3 has one, a picture of your own, or a plain background with the title and artist. You see the frame before you start, and it is shown whole on a blurred copy of itself, on a color, or filling the frame.</p>
+<h3>Which size should I pick?</h3>
+<p>Wide (1920 x 1080) for YouTube and most sites, Square (1080 x 1080) for Instagram and X posts, and Tall (1080 x 1920) for Stories, Reels, and TikTok. Wide 720p makes a smaller file.</p>
+<h3>Why is the video about as big as the MP3?</h3>
+<p>The picture does not move, so it takes up very little room; nearly all of the file is the sound, saved as AAC at 192 kbps, which every player and site takes. M4A, WAV, OGG, and FLAC files work too.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initAudioToVideo.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

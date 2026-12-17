@@ -10,11 +10,13 @@ export function compressVideo(file, { width, height, fps, videoBitrate, audioBit
     if (!vcodec) throw new Error('This browser cannot make video files. Try a current Chrome, Edge, Safari, or Firefox.');
     const mp4 = vcodec === 'avc', acodec = audioBitrate ? await mb.getFirstEncodableAudioCodec(mp4 ? ['aac', 'opus'] : ['opus', 'vorbis'], { bitrate: audioBitrate }) : null;
     const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
+    // A browser that cannot read the sound (some cannot read AAC) copies it as it is instead of dropping it.
+    const sound = await input.getPrimaryAudioTrack(), copySound = !!acodec && !!sound && !(await sound.canDecode()) && mp4 && ['aac', 'mp3', 'opus'].includes(sound.codec);
     const output = new mb.Output({ format: mp4 ? new mb.Mp4OutputFormat({ fastStart: 'in-memory' }) : new mb.WebMOutputFormat(), target: new mb.BufferTarget() });
     conversion = await mb.Conversion.init({
       input, output, showWarnings: false,
       video: { width, height, fit: 'fill', frameRate: fps || undefined, codec: vcodec, bitrate: videoBitrate, forceTranscode: true, keyFrameInterval: 4 },
-      audio: acodec ? { codec: acodec, bitrate: audioBitrate, forceTranscode: true } : { discard: true },
+      audio: copySound ? {} : acodec ? { codec: acodec, bitrate: audioBitrate, forceTranscode: true } : { discard: true },
     });
     if (stopped) throw new Error('Stopped.');
     if (!conversion.isValid) throw new Error('This video cannot be converted in this browser: ' + (conversion.discardedTracks.map(t => t.reason).join(', ') || 'unknown reason') + '.');
