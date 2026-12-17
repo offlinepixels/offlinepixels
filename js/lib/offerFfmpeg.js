@@ -5,7 +5,8 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 
 // run({ onDownload, onProgress, signal }) does the job with runFfmpeg and shows the result itself.
 // add: put the offer under what is already listed instead of replacing it.
-export function offerFfmpeg(box, why, run, { label = 'Try the full video engine', add = false } = {}) {
+// auto: start straight away (the person picked the full engine).
+export function offerFfmpeg(box, why, run, { label = 'Try the full video engine', add = false, auto = false } = {}) {
   const go = el('button', { type: 'button', textContent: label, className: 'ffgo' });
   const small = el('small', { textContent: 'The first time, your browser downloads the engine (about 10 MB) from this site and keeps it for next time. It runs on this device like everything else: your file is not uploaded.' });
   const li = el('li', { className: 'ffoffer' }, el('p', { textContent: why }), go, small);
@@ -30,5 +31,6 @@ export function offerFfmpeg(box, why, run, { label = 'Try the full video engine'
       li.replaceChildren(el('p', { textContent: e.name === 'AbortError' ? 'Stopped.' : `The full engine could not do it either: ${e.message || e}` }));
     }
   });
+  if (auto) go.click();
   return li;
 }

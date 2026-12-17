@@ -6,10 +6,12 @@ import { partPicker } from '../lib/partPicker.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 import { ffVideoArgs } from '../lib/ffVideoArgs.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 let file = null, info = null, job = null, srcUrl = null, outUrl = null, keyRun = 0;
 
@@ -72,7 +74,7 @@ function show(blob, name, detail) {
 }
 
 // The browser's own tools cannot cut this one: offer the full engine with the same start, end, and settings.
-function useEngine(why) {
+function useEngine(why, auto = false) {
   offerFfmpeg($('out'), why, async opts => {
     const start = Math.max(0, +$('start').value || 0), end = +$('end').value > start ? +$('end').value : 0;
     const exact = $('cut').value === 'exact', sound = $('sound').value === 'keep' || $('soundrow').hidden;
@@ -83,11 +85,12 @@ function useEngine(why) {
     const outExt = exact ? 'mp4' : ext;
     const blob = await runFfmpeg(file, args, { ...opts, out: 'out.' + outExt, type: exact ? 'video/mp4' : file.type || 'video/' + outExt });
     show(blob, `${file.name.replace(/\.[^.]+$/, '')}-cut.${outExt}`, `From ${time(start)}${end ? ` to ${time(end)}` : ' to the end'}, ${exact ? 're-encoded' : 'copied, nothing lost'}${sound ? '' : ', no sound'}, made with the full engine`);
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   if (p.length < 0.1) { out.textContent = 'The end has to come after the start.'; return; }

@@ -7,9 +7,11 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { partPicker } from '../lib/partPicker.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 // How far a pixel may drift before it is drawn again (higher is smaller and a little blotchier), and how many colors.
 const QUALITY = { high: { keep: 6, colors: 255 }, balanced: { keep: 18, colors: 255 }, small: { keep: 26, colors: 127 } };
@@ -91,7 +93,7 @@ $('files').addEventListener('change', async () => {
 });
 
 // The browser cannot read this video's frames on its own: offer the full engine with the same width, frames, speed, and colors.
-function useEngine(why) {
+function useEngine(why, auto = false) {
   offerFfmpeg($('out'), why, async opts => {
     const start = Math.max(0, +$('start').value || 0), end = +$('end').value > start ? +$('end').value : 0;
     const fps = +$('fps').value, speed = +$('speed').value, q = QUALITY[$('quality').value], width = +$('width').value || 0;
@@ -102,11 +104,12 @@ function useEngine(why) {
     if (outUrl) URL.revokeObjectURL(outUrl);
     outUrl = URL.createObjectURL(blob); $('outgif').src = outUrl; $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
     $('outsize').textContent = formatBytes(blob.size);
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   busy = true; stopped = false; estimateRun++; go.disabled = true; $('progress').hidden = false; $('bar').value = 0;

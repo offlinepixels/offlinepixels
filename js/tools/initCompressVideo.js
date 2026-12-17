@@ -4,10 +4,12 @@ import { compressVideo } from '../lib/compressVideo.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 import { ffVideoArgs } from '../lib/ffVideoArgs.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const MB = 1024 * 1024;
 // Bits for each pixel of each frame: enough for H.264 to look good, fine, or just acceptable.
@@ -86,7 +88,7 @@ function show(blob, name, detail, started) {
 }
 
 // The browser's own encoder cannot do this one: offer the full engine with the same settings.
-function useEngine(why) {
+function useEngine(why, auto = false) {
   offerFfmpeg($('out'), why, async opts => {
     const started = performance.now(), dur = info?.duration || $('srcvideo').duration;
     const audioBitrate = { keep: 128000, small: 64000, none: 0 }[$('audio').value];
@@ -95,11 +97,12 @@ function useEngine(why) {
     const blob = await runFfmpeg(file, ffVideoArgs({ short: +$('res').value || 0, fps: +$('fps').value || 0, crf: CRF[$('quality').value], videoBitrate, audioBitrate }), opts);
     const odd = $('aim').value === 'size' && !bySize ? ', at Balanced quality (this browser cannot read the length the size aim needs)' : '';
     show(blob, `${file.name.replace(/\.[^.]+$/, '')}-small.mp4`, `MP4 (H.264), made with the full engine${odd}`, started);
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now();
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0;

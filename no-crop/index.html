@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>No Crop: Fit the Whole Photo, No Upload | OfflinePixels</title>
+<meta name="description" content="Fit a whole photo into a square, 4:5, or story frame with a blurred or colored background, so Instagram and WhatsApp do not crop it. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="No Crop: Fit the Whole Photo, No Upload | OfflinePixels">
+<meta property="og:description" content="Fit a whole photo into a square, 4:5, or story frame with a blurred or colored background, so Instagram and WhatsApp do not crop it. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/no-crop/">
+<meta property="og:url" content="https://offlinepixels.com/no-crop/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"No crop: fit a whole photo","description":"Fit a whole photo into a square, 4:5, or story frame with a blurred or colored background, so Instagram and WhatsApp do not crop it. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Square, 4:5, 9:16 story, 16:9, and 3:2 frames","Blurred photo, matching color, white, black, your color, or see-through background","Space around the photo","Many photos at once, download all as ZIP","1080 px for social media, or full size","JPG, PNG, or WebP","iPhone HEIC photos","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/no-crop/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Instagram crop my photos?","acceptedAnswer":{"@type":"Answer","text":"Instagram posts must be between 4:5 tall and 1.91:1 wide, and the grid shows them as 3:4 or square. A taller or wider photo gets cut. Fitting it into 4:5 or a square first, with a background filling the gaps, keeps the whole picture."}},{"@type":"Question","name":"Which shape should I pick?","acceptedAnswer":{"@type":"Answer","text":"Square or 4:5 for Instagram and Facebook posts (4:5 takes more of the screen), 9:16 for Stories, Reels, TikTok, and WhatsApp Status, 16:9 for YouTube and TVs."}},{"@type":"Question","name":"Does the photo lose quality?","acceptedAnswer":{"@type":"Answer","text":"The photo is not cut or stretched, only scaled to fit. At 1080 px it matches what Instagram shows anyway; pick As big as the photo to keep every pixel, and PNG for no compression at all."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Social and design","item":"https://offlinepixels.com/#design"},{"@type":"ListItem","position":3,"name":"No crop: fit a whole photo","item":"https://offlinepixels.com/no-crop/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w46">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#design">Social and design</a> / No crop: fit a whole photo</p>
+<h1>No crop: fit a whole photo</h1>
+<p class="lead">Instagram, WhatsApp, and TikTok cut photos to their shape. This fits the whole photo into a square, 4:5, story, or wide frame, on a blurred copy of itself or a color, so nothing is cut off.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Photos (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple> <span id="info"></span></label>
+<label>Shape
+<select id="shape">
+<option value="1:1">Square 1:1 (Instagram post, profile)</option>
+<option value="4:5">Portrait 4:5 (Instagram)</option>
+<option value="9:16">Tall 9:16 (Stories, Reels, TikTok, Status)</option>
+<option value="16:9">Wide 16:9 (YouTube, screens)</option>
+<option value="3:2">Classic 3:2 (prints)</option>
+</select></label>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Background</b><span>Blur, color, or see-through</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Behind the photo
+<select id="bg">
+<option value="blur">The photo, blurred</option>
+<option value="photo">The photo's main color</option>
+<option value="white">White</option>
+<option value="black">Black</option>
+<option value="own">A color I pick</option>
+<option value="clear">See-through (PNG)</option>
+</select></label>
+<label id="colorrow" hidden>Color <input type="color" id="color" value="#f5f2ea"></label>
+<label>Space around the photo <input type="range" id="space" min="0" max="20" value="0"> <output id="spaceout">0</output> percent</label>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Save as</b><span>Size and format</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div class="row2"><label>Size (longer side)
+<select id="long">
+<option value="1080" selected>1080 px (social media)</option>
+<option value="1440">1440 px</option>
+<option value="2160">2160 px</option>
+<option value="0">As big as the photo</option>
+</select></label>
+<label>Format
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select></label></div>
+</details>
+<div class="sidego"><button id="go">Save</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose one or more photos. Each one is fitted whole into the shape, so nothing is cut off, and shows here.</p>
+<div id="view" hidden>
+<div class="ncview"><canvas id="preview" aria-label="Preview of the fitted photo"></canvas></div>
+<div class="bulkrow ncnav" id="nav" hidden><button type="button" id="prev" aria-label="Previous photo">Previous</button> <span id="which"></span> <button type="button" id="next" aria-label="Next photo">Next</button></div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w23" href="/magic-resize/">Magic resize</a></li>
+<li><a class="w19" href="/round-corners/">Round image corners</a></li>
+<li><a class="w11" href="/add-border/">Add border to image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to post a photo without cropping</h2>
+<ol class="steps">
+<li>Choose one or more photos.</li>
+<li>Pick the shape the app uses: square or 4:5 for posts, 9:16 for stories and status.</li>
+<li>Pick what goes behind the photo: a blurred copy of it, a color, or see-through.</li>
+<li>Save, and post the new picture. The app has nothing left to cut off.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your photos are fitted and saved by your own browser, so they are never uploaded to make a post ready. That matters for family photos and pictures of people who did not agree to be on other people's servers. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Why does Instagram crop my photos?</h3>
+<p>Instagram posts must be between 4:5 tall and 1.91:1 wide, and the grid shows them as 3:4 or square. A taller or wider photo gets cut. Fitting it into 4:5 or a square first, with a background filling the gaps, keeps the whole picture.</p>
+<h3>Which shape should I pick?</h3>
+<p>Square or 4:5 for Instagram and Facebook posts (4:5 takes more of the screen), 9:16 for Stories, Reels, TikTok, and WhatsApp Status, 16:9 for YouTube and TVs.</p>
+<h3>Does the photo lose quality?</h3>
+<p>The photo is not cut or stretched, only scaled to fit. At 1080 px it matches what Instagram shows anyway; pick As big as the photo to keep every pixel, and PNG for no compression at all.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initNoCrop.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

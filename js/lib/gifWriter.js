@@ -21,8 +21,9 @@ export function gifWriter({ palette, width, height, loop = true, keep = 16 }) {
       else {
         let changed = 0;
         for (let i = 0, j = 0; i < index.length; i++, j += 4) {
+          // Same palette color as on screen, or close enough to it: leave it see-through.
           const c = colors[shown[i]];
-          if (Math.abs(rgba[j] - c[0]) + Math.abs(rgba[j + 1] - c[1]) + Math.abs(rgba[j + 2] - c[2]) <= keep) index[i] = clear;
+          if (index[i] === shown[i] || Math.abs(rgba[j] - c[0]) + Math.abs(rgba[j + 1] - c[1]) + Math.abs(rgba[j + 2] - c[2]) <= keep) index[i] = clear;
           else { shown[i] = index[i]; changed++; }
         }
         if (!changed) return;

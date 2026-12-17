@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Video Script Writer and Timer, No Upload | OfflinePixels</title>
+<meta name="description" content="Write TikTok, Reels, and Shorts scripts in blocks, timed to your own speaking pace. Teleprompter, shot list, 90 hooks. No account, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Video Script Writer and Timer, No Upload | OfflinePixels">
+<meta property="og:description" content="Write TikTok, Reels, and Shorts scripts in blocks, timed to your own speaking pace. Teleprompter, shot list, 90 hooks. No account, nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/video-script-writer/">
+<meta property="og:url" content="https://offlinepixels.com/video-script-writer/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Video script writer","description":"Write TikTok, Reels, and Shorts scripts in blocks, timed to your own speaking pace. Teleprompter, shot list, 90 hooks. No account, nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Script blocks: hook, problem, bridge, demo, social proof, objection, call to action, transition","Live timeline timed to your measured speaking pace","Sweet spot check for TikTok, Instagram Reels, YouTube Shorts, LinkedIn, and X","Speaking pace calibrator for three delivery styles","90 hooks, 20 script frameworks, and 16 calls to action to start from","Teleprompter PDF, director brief, shot list, caption","Script vault with campaigns and batch export as ZIP","Write together live, browser to browser","No AI, no account","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/video-script-writer/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does it know how long my script is?","acceptedAnswer":{"@type":"Answer","text":"You read a short paragraph out loud once, and the page measures your real words per minute for three delivery styles: conversational, energetic, and slow. Each block is then timed from its word count at your pace, adjusted for the language. You can also lock a block to a fixed number of seconds for pauses and moments without speech."}},{"@type":"Question","name":"Where are my scripts saved?","acceptedAnswer":{"@type":"Answer","text":"In this browser on this device, and nowhere else. They stay until you delete them or clear the browser data for this site, so export a copy of anything you want to keep. Opening the page in another browser or on another device starts empty."}},{"@type":"Question","name":"Does it write the script for me?","acceptedAnswer":{"@type":"Answer","text":"No. There is no AI here. You get 90 opening hooks, 20 proven script frameworks, and 16 calls to action with fill-in parts to start from, and a timeline that tells you when the script is too long. The words are yours."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Creators","item":"https://offlinepixels.com/#creators"},{"@type":"ListItem","position":3,"name":"Video script writer","item":"https://offlinepixels.com/video-script-writer/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w57">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#creators">Creators</a> / Video script writer</p>
+<h1>Video script writer</h1>
+<p class="lead">A short video is a timeline, not a paragraph. Write it in blocks (hook, problem, demo, call to action), and every block is timed to your own speaking pace as you type. Then export a teleprompter and film it once.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your scripts stay in this browser and are never uploaded.</p>
+</div>
+<!-- tool -->
+<div class="box sw" id="app">
+<noscript><p>The script writer needs JavaScript: it runs entirely in your browser, and there is no server to fall back to.</p></noscript>
+<div class="topbar" id="topbar"></div>
+<div class="workspace">
+<div class="builder">
+<div class="builder-head"><input id="scriptTitle" type="text" placeholder="Name your script, or just start writing below" aria-label="Script title" autocomplete="off" data-nokeep data-tip="Give this script a name. It is only stored in this browser."></div>
+<p class="builder-sub" id="builderSub"></p>
+<div id="blocks"></div>
+</div>
+<aside class="aside">
+<div class="asec">
+<h3>Timeline, live as you type</h3>
+<div id="timeline" class="timeline-empty">Write a block and the timeline times it live.</div>
+<div class="totals" id="totals"></div>
+<div class="status ok" id="status"></div>
+</div>
+<div class="asec frame-sec">
+<h3>Frame</h3>
+<div class="frame-wrap"><div class="swframe" id="swframe" data-fmt="9:16"></div></div>
+</div>
+<div class="asec">
+<h3>Export</h3>
+<div class="exports">
+<label class="ctl full">Teleprompter text size
+<select id="telePt">
+<option value="18">18 pt, standard</option>
+<option value="22" selected>22 pt, comfortable</option>
+<option value="26">26 pt, large room or bright light</option>
+<option value="30">30 pt, largest</option>
+</select></label>
+<button type="button" class="btn full btn-primary" id="exRead" data-tip="Read the script full screen while it scrolls at your pace">Read it here (scrolling teleprompter)</button>
+<button type="button" class="btn full" id="exTele" data-tip="Open a print-ready teleprompter: script text only, no private notes">Teleprompter PDF</button>
+<button type="button" class="btn" id="exDir" data-tip="Full brief: the script plus your visual and director notes (private)">Director brief</button>
+<button type="button" class="btn" id="exShot" data-tip="Shot by shot list built from each block's visual note">Shot list</button>
+<button type="button" class="btn" id="exPlain" data-tip="Copy the plain script text">Copy script</button>
+<button type="button" class="btn" id="exCap" data-tip="Copy a caption ready to paste on the platform">Copy caption</button>
+<button type="button" class="btn full" id="exBatch" data-tip="Export many scripts at once as one ZIP of teleprompters">Batch export (Vault)</button>
+</div>
+</div>
+</aside>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel-vault" aria-label="Script vault">
+<div class="panel-head"><h3>Script vault</h3><button type="button" class="btn btn-ghost" data-close>Close</button></div>
+<div class="panel-body" id="vaultBody"></div>
+</aside>
+<aside class="panel" id="panel-hooks" aria-label="Hook library">
+<div class="panel-head"><h3>Hook library</h3><button type="button" class="btn btn-ghost" data-close>Close</button></div>
+<div class="panel-body" id="hooksBody"></div>
+</aside>
+<aside class="panel" id="panel-frameworks" aria-label="Framework gallery">
+<div class="panel-head"><h3>Framework gallery</h3><button type="button" class="btn btn-ghost" data-close>Close</button></div>
+<div class="panel-body" id="frameworksBody"></div>
+</aside>
+<aside class="panel" id="panel-ctas" aria-label="CTA builder">
+<div class="panel-head"><h3>CTA builder</h3><button type="button" class="btn btn-ghost" data-close>Close</button></div>
+<div class="panel-body" id="ctasBody"></div>
+</aside>
+<aside class="panel" id="panel-calib" aria-label="Speaking pace calibrator">
+<div class="panel-head"><h3>Speaking pace calibrator</h3><button type="button" class="btn btn-ghost" data-close>Close</button></div>
+<div class="panel-body" id="calibBody"></div>
+</aside>
+<aside class="panel" id="panel-live" aria-label="Live co-edit session">
+<div class="panel-head"><h3>Write together, live</h3><button type="button" class="btn btn-ghost" data-close>Close</button></div>
+<div class="panel-body" id="liveBody"></div>
+</aside>
+</div>
+<!-- /tool -->
+<p class="note swalso">Want it as its own app, with nothing else around it? This writer started as Hookline, and the original is still free at <a href="https://hookline.artivicolab.com/" rel="noopener">hookline.artivicolab.com</a>. It keeps its own separate saves, so scripts written here do not show up there. Use "Copy script" to carry one over.</p>
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w52" href="/compress-video/">Compress video</a></li>
+<li><a class="w48" href="/trim-video/">Trim video</a></li>
+<li><a class="w56" href="/video-to-text/">Video to text</a></li>
+</ul>
+</section>
+<section>
+<h2>How to write and time a short video script</h2>
+<ol class="steps">
+<li>Press Calibrate pace and read the short paragraph out loud, so times match your real voice.</li>
+<li>Pick the platform, then write each block: the hook first, the call to action last, the middle in between. Or open a framework and fill it in.</li>
+<li>Watch the timeline: it says how long the video runs and how many words to cut to hit the platform sweet spot.</li>
+<li>Export the teleprompter PDF (script text only), a director brief with your notes, or a shot list, and film.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>There is no account and no server for scripts. Everything you write (scripts, notes, your hook and call to action libraries, your pace) is kept in this browser on this device, in its own storage, until you delete it. Exports are made by your browser and go only where you save them. Write together connects your browser straight to one other person: you hand them a code yourself, the script goes only to them, and a public address lookup server (STUN, run by Google) sees network addresses only, never the script. There is no AI: you write the words; the page structures and times them. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+<div class="danger"><p><strong>Delete everything.</strong> This erases every script, your libraries, and your pace from this browser. It cannot be undone.</p><button type="button" id="wipe">Delete all my scripts and settings</button> <span id="wipemsg" role="status"></span></div>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How does it know how long my script is?</h3>
+<p>You read a short paragraph out loud once, and the page measures your real words per minute for three delivery styles: conversational, energetic, and slow. Each block is then timed from its word count at your pace, adjusted for the language. You can also lock a block to a fixed number of seconds for pauses and moments without speech.</p>
+<h3>Where are my scripts saved?</h3>
+<p>In this browser on this device, and nowhere else. They stay until you delete them or clear the browser data for this site, so export a copy of anything you want to keep. Opening the page in another browser or on another device starts empty.</p>
+<h3>Does it write the script for me?</h3>
+<p>No. There is no AI here. You get 90 opening hooks, 20 proven script frameworks, and 16 calls to action with fill-in parts to start from, and a timeline that tells you when the script is too long. The words are yours.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initScriptWriter.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

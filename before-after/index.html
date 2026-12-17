@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Before and After Photo Maker, No Upload | OfflinePixels</title>
+<meta name="description" content="Put two photos side by side or split by a line, with Before and After labels, or as a moving line GIF. For edits and makeovers. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Before and After Photo Maker, No Upload | OfflinePixels">
+<meta property="og:description" content="Put two photos side by side or split by a line, with Before and After labels, or as a moving line GIF. For edits and makeovers. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/before-after/">
+<meta property="og:url" content="https://offlinepixels.com/before-after/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Before and after maker","description":"Put two photos side by side or split by a line, with Before and After labels, or as a moving line GIF. For edits and makeovers. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Side by side, one above the other, or split with a line","Animated GIF with a moving line","Before and After labels you can rename","Pictures of different sizes are lined up","Gap size and color","JPG, PNG, WebP, or GIF","iPhone HEIC photos","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/before-after/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if my two photos are different sizes?","acceptedAnswer":{"@type":"Answer","text":"The after picture is fitted to the shape of the before picture, filling it and trimming any extra edge evenly, so both halves line up. Take both photos from the same spot for the best match."}},{"@type":"Question","name":"Can I make the slider move?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick Moving line (animated GIF): the line slides across and back, showing the before and the after in turn. GIFs play everywhere, including chat apps and websites, with no player needed."}},{"@type":"Question","name":"Which layout should I use?","acceptedAnswer":{"@type":"Answer","text":"Side by side works for most posts. One above the other suits tall phone screens and wide photos. A split line is the most striking when both photos were taken from exactly the same spot."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Before and after maker","item":"https://offlinepixels.com/before-after/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w49">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Before and after maker</p>
+<h1>Before and after maker</h1>
+<p class="lead">Show a change at a glance: put the before and after photos side by side, one above the other, or split by a line you drag, with labels. Or make a GIF where the line moves across.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Before picture (choose or drop here; two at once works too) <input type="file" id="files" accept="image/*,.heic,.heif" multiple> <span id="info"></span></label>
+<label>After picture <input type="file" id="after" accept="image/*,.heic,.heif"> <span id="info2"></span></label>
+<div class="bulkrow"><button type="button" id="swap">Swap before and after</button></div>
+<label>Layout
+<select id="layout">
+<option value="side">Side by side</option>
+<option value="stack">One above the other</option>
+<option value="split">Split with a line (drag it)</option>
+<option value="wipe">Moving line (animated GIF)</option>
+</select></label>
+<label id="atrow">Where the line sits <input type="range" id="at" min="5" max="95" value="50"></label>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Labels</b><span>Before and After tags</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label class="tickline"><input type="checkbox" id="labels" checked> Show labels</label>
+<div class="row2"><label>Left or top <input type="text" id="beforetext" value="Before" maxlength="30"></label>
+<label>Right or bottom <input type="text" id="aftertext" value="After" maxlength="30"></label></div>
+<label>Place
+<select id="labelat"><option value="top">Top corners</option><option value="bottom">Bottom corners</option></select></label>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Save as</b><span>Size, gap, format</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div class="row2"><label>Width
+<select id="width"><option value="1080">1080 px</option><option value="1600" selected>1600 px</option><option value="2400">2400 px</option></select></label>
+<label id="formatrow">Format
+<select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div>
+<div class="row2" id="gaprow"><label>Gap <input type="range" id="gap" min="0" max="40" value="8"></label>
+<label>Gap color <input type="color" id="gapcolor" value="#ffffff"></label></div>
+<div class="row2" id="gifrow" hidden><label>GIF width
+<select id="gifwidth"><option value="480">480 px (small)</option><option value="640" selected>640 px</option><option value="800">800 px</option></select></label>
+<label>Speed
+<select id="speed"><option value="3">Slow</option><option value="2" selected>Normal</option><option value="1.3">Fast</option></select></label></div>
+</details>
+<div class="sidego"><button id="go">Save</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose the before picture and the after picture. If they are different sizes, the after is fitted to the before's shape.</p>
+<div id="view" hidden>
+<div class="baview"><canvas id="preview" aria-label="Preview of the before and after picture"></canvas></div>
+<p id="note" class="foldnote"></p>
+</div>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w12" href="/adjust-image/">Adjust image</a></li>
+<li><a class="w16" href="/photo-filters/">Photo filters</a></li>
+<li><a class="w46" href="/no-crop/">No crop</a></li>
+</ul>
+</section>
+<section>
+<h2>How to make a before and after picture</h2>
+<ol class="steps">
+<li>Choose the before picture, then the after picture (or drop both at once).</li>
+<li>Pick a layout: side by side, one above the other, a split line, or a moving line GIF.</li>
+<li>For a split, drag the line on the picture to where it shows the change best.</li>
+<li>Rename the labels if you like, then save.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Before and after photos are often personal: faces after a treatment, a home, a body. Your browser puts them together on your device, so they are never uploaded anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>What if my two photos are different sizes?</h3>
+<p>The after picture is fitted to the shape of the before picture, filling it and trimming any extra edge evenly, so both halves line up. Take both photos from the same spot for the best match.</p>
+<h3>Can I make the slider move?</h3>
+<p>Yes. Pick Moving line (animated GIF): the line slides across and back, showing the before and the after in turn. GIFs play everywhere, including chat apps and websites, with no player needed.</p>
+<h3>Which layout should I use?</h3>
+<p>Side by side works for most posts. One above the other suits tall phone screens and wide photos. A split line is the most striking when both photos were taken from exactly the same spot.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initBeforeAfter.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

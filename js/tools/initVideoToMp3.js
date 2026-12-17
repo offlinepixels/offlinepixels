@@ -6,10 +6,12 @@ import { partPicker } from '../lib/partPicker.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 import { ffAudioArgs } from '../lib/ffAudioArgs.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 let file = null, info = null, job = null, srcUrl = null, outUrl = null, coverUrl = null;
 
@@ -84,7 +86,7 @@ $('files').addEventListener('change', async () => {
 });
 
 // The browser cannot read this sound on its own: offer the full engine (the whole file, or the part picked, with the song details).
-function useEngine(why) {
+function useEngine(why, auto = false) {
   offerFfmpeg($('out'), why, async opts => {
     const p = info ? plan() : { bitrate: +$('bitrate').value, whole: true };
     const tags = { title: $('title').value.trim(), artist: $('artist').value.trim(), album: $('album').value.trim() };
@@ -94,11 +96,12 @@ function useEngine(why) {
     if (outUrl) URL.revokeObjectURL(outUrl);
     outUrl = URL.createObjectURL(blob); $('outaudio').src = outUrl; $('outbox').hidden = false; $('outcover').hidden = true;
     $('vview').hidden = false; $('stagehint').hidden = true; $('outsize').textContent = formatBytes(blob.size);
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file && !/no sound/.test($('info').textContent)) useEngine($('info').textContent); else out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0; label.textContent = 'Starting...';

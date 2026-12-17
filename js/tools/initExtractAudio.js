@@ -6,10 +6,12 @@ import { partPicker } from '../lib/partPicker.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 import { ffAudioArgs } from '../lib/ffAudioArgs.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 // The sound-only file each codec is copied into, as shown on the page.
 const HOMES = { aac: ['M4A', 'AAC'], mp3: ['MP3', 'MP3'], opus: ['OGG', 'Opus'], vorbis: ['OGG', 'Vorbis'], flac: ['FLAC', 'FLAC'], 'pcm-s16': ['WAV', 'PCM'], 'pcm-s24': ['WAV', 'PCM'], 'pcm-f32': ['WAV', 'PCM'], 'pcm-u8': ['WAV', 'PCM'] };
@@ -62,7 +64,7 @@ $('files').addEventListener('change', async () => {
 });
 
 // The browser cannot read this sound on its own: offer the full engine, as MP3 or WAV (As it is becomes MP3).
-function useEngine(why) {
+function useEngine(why, auto = false) {
   offerFfmpeg($('out'), why, async opts => {
     const p = info ? plan() : { as: $('as').value, whole: true };
     const as = p.as === 'wav' ? 'wav' : 'mp3', bitrate = +$('bitrate').value;
@@ -71,11 +73,12 @@ function useEngine(why) {
     if (outUrl) URL.revokeObjectURL(outUrl);
     outUrl = URL.createObjectURL(blob); $('outaudio').src = outUrl; $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
     $('outcap').textContent = `${as.toUpperCase()}, ${formatBytes(blob.size)}`;
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file && !/no sound/.test($('info').textContent)) useEngine($('info').textContent); else out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0; label.textContent = 'Starting...';

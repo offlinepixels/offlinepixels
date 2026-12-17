@@ -6,11 +6,13 @@ import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { fitsAsIs } from '../lib/fitsAsIs.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 import { ffVideoArgs } from '../lib/ffVideoArgs.js';
 import { ffAudioArgs } from '../lib/ffAudioArgs.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const NAMES = { avc: 'H.264', hevc: 'HEVC (H.265)', vp8: 'VP8', vp9: 'VP9', av1: 'AV1', aac: 'AAC', opus: 'Opus', mp3: 'MP3', vorbis: 'Vorbis', flac: 'FLAC', ac3: 'Dolby AC-3', eac3: 'Dolby E-AC-3' };
 const name = c => NAMES[c] || (c?.startsWith('pcm') ? 'uncompressed (PCM)' : c || 'unknown');
@@ -83,7 +85,7 @@ function show(blob, ext, detail, started) {
 }
 
 // The browser cannot convert this one on its own (AVI, WMV, FLV, an old browser...): offer the full engine. MP4 is H.264 and AAC, which plays everywhere.
-function useEngine(why) {
+function useEngine(why, auto = false) {
   offerFfmpeg($('out'), why, async opts => {
     const format = $('format').value, started = performance.now();
     const ext = format === 'webm' ? 'webm' : format, type = { mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg' }[ext];
@@ -92,11 +94,12 @@ function useEngine(why) {
       : ffVideoArgs({ crf: 21, audioBitrate: 160000 });
     const blob = await runFfmpeg(file, args, { ...opts, out: 'out.' + ext, type });
     show(blob, ext, `${{ mp4: 'MP4 (H.264)', webm: 'WebM (VP9)', mp3: `MP3, ${+$('bitrate').value / 1000} kbps` }[ext]}, made with the full engine`, started);
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   if (p.format === 'mp3' && !info.hasAudio) { out.textContent = 'This video has no sound, so there is nothing to make an MP3 from.'; return; }

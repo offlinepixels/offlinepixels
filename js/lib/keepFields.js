@@ -1,8 +1,8 @@
-// Why: picked files come back after a refresh, so the settings typed or chosen for them must too. Kept for this tab only (sessionStorage); locked fields are left to addLocks.
+// Why: picked files come back after a refresh, so the settings typed or chosen for them must too. Kept for this tab only (sessionStorage); locked fields are left to addLocks, and secrets (data-nokeep, like a Wi-Fi password) are never kept.
 export function keepFields() {
   const key = `fields:${location.pathname}`;
   const all = () => [...document.querySelectorAll('main.tool input[id], main.tool select[id], main.tool textarea[id]')]
-    .filter(el => (el.type !== 'hidden' || el.dataset.keep !== undefined) && !['file', 'password', 'button', 'submit'].includes(el.type) && !el.readOnly && !el.closest('#out, .rlist, .tickall, .recent, dialog, .send, .metafile'));
+    .filter(el => (el.type !== 'hidden' || el.dataset.keep !== undefined) && !['file', 'password', 'button', 'submit'].includes(el.type) && !el.readOnly && el.dataset.nokeep === undefined && !el.closest('#out, .rlist, .tickall, .recent, dialog, .send, .metafile'));
   const read = el => el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
   const write = (el, v) => { if (el.type === 'checkbox' || el.type === 'radio') el.checked = v; else el.value = v; };
   let saved = {};

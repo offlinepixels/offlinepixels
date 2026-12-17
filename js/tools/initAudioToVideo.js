@@ -5,9 +5,11 @@ import { drawStillFrame } from '../lib/drawStillFrame.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { addEngineChoice } from '../lib/addEngineChoice.js';
 import { runFfmpeg } from '../lib/runFfmpeg.js';
 
 const $ = id => document.getElementById(id);
+const engine = addEngineChoice();
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const FRAMES = { wide: [1920, 1080], wide720: [1280, 720], square: [1080, 1080], tall: [1080, 1920] };
 const AUDIO = 192000, STILL = 40000; // bits a second: the sound, and about what a still picture costs
@@ -74,7 +76,7 @@ function show(blob, detail, started) {
 }
 
 // The browser cannot make this on its own: the full engine joins the same frame (drawn here) with the sound.
-function useEngine(why) {
+function useEngine(why, auto = false) {
   $('stagehint').hidden = true; $('vview').hidden = false; draw();
   offerFfmpeg($('out'), why, async opts => {
     if ($('picture').value === 'own' && !own) throw new Error('Choose your picture first, or pick another background.');
@@ -82,11 +84,12 @@ function useEngine(why) {
     const started = performance.now(), frame = await new Promise(r => $('frameview').toBlob(r, 'image/png'));
     const args = ['-loop', '1', '-framerate', '5', '-i', 'frame.png', '-i', 'IN', '-map', '0:v', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '28', '-pix_fmt', 'yuv420p', '-g', '50', '-c:a', 'aac', '-b:a', String(AUDIO), '-shortest', '-fflags', '+shortest', '-max_interleave_delta', '100M', '-movflags', '+faststart', 'OUT'];
     show(await runFfmpeg(file, args, { ...opts, files: { 'frame.png': frame } }), ', made with the full engine', started);
-  });
+  }, { auto });
 }
 
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
+  if (file && engine() === 'full') return useEngine('Using the full engine, as picked under Engine.', true);
   if (!info) { if (file && !/no sound/.test($('info').textContent)) useEngine($('info').textContent); else out.textContent = file ? $('info').textContent : 'Choose a sound file first.'; return; }
   if ($('picture').value === 'own' && !own) { out.textContent = 'Choose your picture first, or pick another background.'; return; }
   draw();
