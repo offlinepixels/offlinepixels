@@ -13,7 +13,8 @@ const time = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 360
 let rec = null, tick = 0, outUrl = null, lastFile = null;
 
 // Phones and some browsers cannot share the screen with a web page.
-if (!navigator.mediaDevices?.getDisplayMedia) {
+// Apps with a built-in browser (VS Code, Instagram, Facebook...) have the call but always refuse it.
+if (!navigator.mediaDevices?.getDisplayMedia || /Electron|\bCode\/|Instagram|FBAN|FBAV|TikTok|Snapchat|Line\//.test(navigator.userAgent)) {
   $('cannot').hidden = false; $('go').disabled = true;
 }
 
@@ -55,7 +56,9 @@ $('go').addEventListener('click', async () => {
     rec = await recordScreen({ fps: +$('fps').value, tabSound: $('tabsound').checked, mic: $('mic').checked, quality: $('quality').value }, e => finish(e));
   } catch (e) {
     rec = null;
-    out.textContent = e.name === 'NotAllowedError' ? 'Nothing is recorded until you pick a screen, window, or tab and press Share.' : (e.message || String(e));
+    out.textContent = e.name === 'NotAllowedError' ? 'Nothing is recorded until you pick a screen, window, or tab and press Share. On a Mac, if no picker showed, allow your browser in System Settings, Privacy and Security, Screen and System Audio Recording, then restart the browser.'
+      : e.name === 'NotSupportedError' ? `This browser does not let pages record the screen. Built-in browsers inside apps (like VS Code, Instagram, or Facebook) cannot; open offlinepixels.com/screen-recorder/ in Chrome, Edge, Firefox, or Safari on a computer.`
+      : (e.message || String(e));
     return;
   }
   $('livevideo').srcObject = rec.stream; $('outbox').hidden = true;

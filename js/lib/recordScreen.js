@@ -6,7 +6,14 @@ const QUALITY = { sharp: 'QUALITY_HIGH', balanced: 'QUALITY_MEDIUM', small: 'QUA
 
 export async function recordScreen({ fps = 30, tabSound = true, mic = false, quality = 'balanced' }, onEnd = () => {}) {
   const mb = await openMediabunny();
-  const display = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: fps } }, audio: tabSound, systemAudio: tabSound ? 'include' : 'exclude', selfBrowserSurface: 'exclude', surfaceSwitching: 'include' });
+  let display;
+  try {
+    display = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: fps } }, audio: tabSound, systemAudio: tabSound ? 'include' : 'exclude', selfBrowserSurface: 'exclude', surfaceSwitching: 'include' });
+  } catch (e) {
+    // Some browsers turn down one of the options (the sound, most often): ask again with the plainest request.
+    if (e.name !== 'NotSupportedError' && e.name !== 'TypeError' && e.name !== 'OverconstrainedError') throw e;
+    display = await navigator.mediaDevices.getDisplayMedia({ video: true });
+  }
   let micStream = null;
   if (mic) micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).catch(() => null);
   const screen = display.getVideoTracks()[0], { width = 1920, height = 1080 } = screen.getSettings();
