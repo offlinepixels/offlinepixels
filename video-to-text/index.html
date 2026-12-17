@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Video and Audio to Text, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Turn the talking in a video or recording into a script you can edit and save as PDF or TXT. Written down on your device in Chrome. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Video and Audio to Text, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Turn the talking in a video or recording into a script you can edit and save as PDF or TXT. Written down on your device in Chrome. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/video-to-text/">
+<meta property="og:url" content="https://offlinepixels.com/video-to-text/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Video and audio to text","description":"Turn the talking in a video or recording into a script you can edit and save as PDF or TXT. Written down on your device in Chrome. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a current version of Chrome on a computer, with on-device speech recognition","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Speech written down on your device, never sent to a speech service","Videos and sound files","English, Spanish, French, German, Italian, Portuguese, Indonesian","Time marks on each line","Edit the script before saving","Save as PDF or TXT","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/video-to-text/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my recording sent to a speech service?","acceptedAnswer":{"@type":"Answer","text":"No. The page asks Chrome to write the speech down on your device only, and it refuses to run if Chrome cannot promise that. The first time you use a language, Chrome may get its speech pack for it from Google, like a browser update; your sound is never part of that."}},{"@type":"Question","name":"Which browsers work?","acceptedAnswer":{"@type":"Answer","text":"A current version of Chrome on a computer (Windows, Mac, Linux, ChromeOS), for English, Spanish, French, German, Italian, Portuguese, and Indonesian. Other browsers do not yet offer speech recognition that stays on the device, so the page tells you to open it in Chrome."}},{"@type":"Question","name":"How long does it take, and how good is it?","acceptedAnswer":{"@type":"Answer","text":"The recording plays through once at normal speed, so a 10 minute video takes about 10 minutes. Clear speech close to the microphone comes out well; music, noise, and several people talking at once make more mistakes. The words come without punctuation, so each phrase becomes a sentence, and you can fix anything in the box before you save."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Video","item":"https://offlinepixels.com/#video"},{"@type":"ListItem","position":3,"name":"Video and audio to text","item":"https://offlinepixels.com/video-to-text/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w56">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#video">Video</a> / Video to text</p>
+<h1>Video and audio to text</h1>
+<p class="lead">Turn the talking in a video, meeting, lecture, or voice recording into a written script. Fix anything you like, then save it as a PDF or a text file.</p>
+<p class="private"><strong>No upload, no server.</strong> Chrome writes the speech down on your device. Your recording never leaves it.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<p class="estnote" id="needchrome" hidden>This tool needs speech recognition that stays on your device, which a current version of Chrome on a computer has. Open this page in Chrome to use it.</p>
+<label>Video or sound file (choose or drop here) <input type="file" id="files" accept="video/*,audio/*,.mp4,.mov,.m4v,.webm,.mkv,.mp3,.m4a,.wav,.ogg,.opus,.aac,.flac"> <span id="info"></span></label>
+<label>Language spoken
+<select id="lang">
+<option value="en-US" selected>English (United States)</option>
+<option value="en-GB">English (United Kingdom)</option>
+<option value="en-AU">English (Australia)</option>
+<option value="en-IN">English (India)</option>
+<option value="en-CA">English (Canada)</option>
+<option value="es-ES">Spanish (Spain)</option>
+<option value="es-US">Spanish (United States)</option>
+<option value="es-MX">Spanish (Mexico)</option>
+<option value="fr-FR">French (France)</option>
+<option value="fr-CA">French (Canada)</option>
+<option value="de-DE">German</option>
+<option value="it-IT">Italian</option>
+<option value="pt-BR">Portuguese (Brazil)</option>
+<option value="pt-PT">Portuguese (Portugal)</option>
+<option value="id-ID">Indonesian</option>
+</select></label>
+<p class="foldnote" id="langnote"></p>
+<label class="check"><input type="checkbox" id="listen"> Listen while it writes</label>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Script</b><span>Title and time marks</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Title on the PDF <input type="text" id="doctitle" maxlength="120" autocomplete="off"></label>
+<label class="check"><input type="checkbox" id="stamps" checked> Time marks on each line</label>
+</details>
+<div class="sidego"><button id="go">Write the script</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a video or sound file. It plays through once while the words are written down here.</p>
+<div id="vview" hidden>
+<div class="estbox" aria-live="polite"><p id="estdetail" class="estdetail"></p></div>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
+<figure class="sttmedia"><video id="srcmedia" controls playsinline preload="metadata"></video></figure>
+<label class="scriptbox">The script (you can edit it)
+<textarea id="script" rows="12" spellcheck="true"></textarea></label>
+<p class="heard" id="heard" aria-live="polite"></p>
+<div class="trimbar" id="saves" hidden><button type="button" id="savepdf">Save as PDF</button><button type="button" id="savetxt">Save as TXT</button></div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">The words come without punctuation, so each phrase becomes a sentence. Read the script through and fix names and mistakes before you save.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w51" href="/extract-audio/">Extract audio</a></li>
+<li><a class="w50" href="/mp4-to-mp3/">MP4 to MP3</a></li>
+<li><a class="w52" href="/compress-video/">Compress video</a></li>
+</ul>
+</section>
+<section>
+<h2>How to turn a video into text</h2>
+<ol class="steps">
+<li>Open this page in Chrome on a computer, and choose or drop a video or sound file.</li>
+<li>Pick the language spoken. The first time, Chrome gets its speech pack for that language.</li>
+<li>Press Write the script. The recording plays through once and the words appear as it goes.</li>
+<li>Fix any mistakes in the box, then save it as a PDF or a text file.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Most transcription sites upload your recording to their servers, and many keep it. Here the page asks Chrome to write the speech down on your device only, and will not run if Chrome cannot promise that, so your meetings and voice notes stay with you. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Is my recording sent to a speech service?</h3>
+<p>No. The page asks Chrome to write the speech down on your device only, and it refuses to run if Chrome cannot promise that. The first time you use a language, Chrome may get its speech pack for it from Google, like a browser update; your sound is never part of that.</p>
+<h3>Which browsers work?</h3>
+<p>A current version of Chrome on a computer (Windows, Mac, Linux, ChromeOS), for English, Spanish, French, German, Italian, Portuguese, and Indonesian. Other browsers do not yet offer speech recognition that stays on the device, so the page tells you to open it in Chrome.</p>
+<h3>How long does it take, and how good is it?</h3>
+<p>The recording plays through once at normal speed, so a 10 minute video takes about 10 minutes. Clear speech close to the microphone comes out well; music, noise, and several people talking at once make more mistakes. The words come without punctuation, so each phrase becomes a sentence, and you can fix anything in the box before you save.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initSpeechToText.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

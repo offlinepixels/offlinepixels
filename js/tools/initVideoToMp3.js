@@ -1,6 +1,6 @@
 // Wires MP4 to MP3: read the sound in a video, show the MP3 size for the chosen quality and part, then make the MP3 with song details and an optional cover picture (a frame from the video or a picture of your own).
 import { audioInfo } from '../lib/audioInfo.js';
-import { extractMp3 } from '../lib/extractMp3.js';
+import { extractSound } from '../lib/extractSound.js';
 import { videoFrames } from '../lib/videoFrames.js';
 import { partPicker } from '../lib/partPicker.js';
 import { formatBytes } from '../lib/formatBytes.js';
@@ -87,7 +87,7 @@ $('go').addEventListener('click', async () => {
   try {
     const cover = await coverPicture();
     const tags = { title: $('title').value.trim(), artist: $('artist').value.trim(), album: $('album').value.trim() };
-    job = extractMp3(file, { bitrate: p.bitrate, start: p.whole ? 0 : p.start, end: p.whole ? undefined : p.end, tags, cover }, share => {
+    job = extractSound(file, { bitrate: p.bitrate, start: p.whole ? 0 : p.start, end: p.whole ? undefined : p.end, tags, cover }, share => {
       $('bar').value = share;
       const spent = (performance.now() - started) / 1000, left = share > 0.05 ? spent / share - spent : 0;
       label.textContent = `${Math.round(share * 100)}%${left > 1 ? `, about ${time(left)} left` : ''}`;

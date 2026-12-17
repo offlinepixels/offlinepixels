@@ -1,7 +1,7 @@
 // Wires MOV to MP4 (and other video formats): read what is inside the video, say whether it can just be copied into the new format (seconds, nothing lost) or must be re-encoded, show the size, then convert with progress and Stop. MP3 takes only the sound.
 import { videoInfo } from '../lib/videoInfo.js';
 import { convertVideo } from '../lib/convertVideo.js';
-import { extractMp3 } from '../lib/extractMp3.js';
+import { extractSound } from '../lib/extractSound.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { fitsAsIs } from '../lib/fitsAsIs.js';
@@ -84,7 +84,7 @@ $('go').addEventListener('click', async () => {
     const base = file.name.replace(/\.[^.]+$/, '');
     let blob, detail;
     if (p.format === 'mp3') {
-      job = extractMp3(file, { bitrate: p.bitrate }, progress);
+      job = extractSound(file, { bitrate: p.bitrate }, progress);
       blob = await job.done; detail = `MP3, ${p.bitrate / 1000} kbps, ${time(info.duration)}`;
     } else {
       job = convertVideo(file, { format: p.format, everywhere: p.everywhere, videoBitrate: p.videoBitrate }, progress);

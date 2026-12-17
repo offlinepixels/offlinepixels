@@ -15,9 +15,11 @@ import { addStartOver } from '../lib/addStartOver.js';
 import { addLocks } from '../lib/addLocks.js';
 import { keepFields } from '../lib/keepFields.js';
 import { syncQuality } from '../lib/syncQuality.js';
+import { warnInAppBrowser } from '../lib/warnInAppBrowser.js';
 
 const input = document.querySelector('input[type=file]');
 addTabBar();
+warnInAppBrowser();
 showRelatedCards();
 showVersion();
 // The beta quest is over; clear its old progress from visitors' browsers.

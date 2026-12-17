@@ -61,7 +61,7 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 
 ## Round 3 (from "Tool Ideas v17", 2026-12-16)
 
-Build order: the top 20 first. Spare pictures for new tools: none left, so ask for more (one per tool). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
+Build order: the top 20 first. Spare pictures for new tools: sample-46, 48, 49, 53 (ask for more when they run out). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
 Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and load only on their own page.
 
 - [x] Count tools in code (home total, chips, section headings)
@@ -72,7 +72,7 @@ Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and lo
 - [ ] 5 Batch editing (chain resize, compress, watermark, convert, rename; recipes)
 - [ ] 6 Compress PDF to a target size (pages to JPG; keep text option)
 - [x] 7 Video compressor with live size estimate (Mediabunny and WebCodecs, not ffmpeg.wasm)
-- [ ] 8 Video to GIF (done), MP4 to MP3 (done), MOV to MP4 (done), MP3 to MP4 (done), trim video
+- [ ] 8 Video to GIF (done), MP4 to MP3 (done), MOV to MP4 (done), MP3 to MP4 (done), Extract audio (done), Video to text with Chrome on-device speech (done), trim video
 - [ ] 9 Image to text (OCR, Tesseract.js)
 - [ ] 10 Remove background (AI, optional)
 - [ ] 11 Screen recorder

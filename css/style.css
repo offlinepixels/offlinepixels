@@ -60,8 +60,19 @@ a{color:var(--accent)}
 .w43{--w:#e79799;--img:url(../img/sample-43.webp);--pos:50% 45%}
 .w44{--w:#d4d4d5;--img:url(../img/sample-44.webp);--pos:50% 40%}
 .w45{--w:#e8c23a;--img:url(../img/sample-45.webp);--pos:50% 45%}
+.w46{--w:#d9473a;--img:url(../img/sample-46.webp);--pos:50% 55%}
+.w47{--w:#5f93c8;--img:url(../img/sample-47.webp);--pos:50% 30%}
+.w48{--w:#c4683a;--img:url(../img/sample-48.webp);--pos:50% 30%}
+.w49{--w:#6f8f3a;--img:url(../img/sample-49.webp);--pos:50% 30%}
+.w50{--w:#ef8a3c;--img:url(../img/sample-50.webp);--pos:50% 35%}
+.w51{--w:#e0457a;--img:url(../img/sample-51.webp);--pos:35% 45%}
+.w52{--w:#ff7a3d;--img:url(../img/sample-52.webp);--pos:45% 40%}
+.w53{--w:#7a3fb0;--img:url(../img/sample-53.webp);--pos:40% 40%}
+.w54{--w:#c9b184;--img:url(../img/sample-54.webp);--pos:50% 55%}
+.w55{--w:#e3602c;--img:url(../img/sample-55.webp);--pos:50% 45%}
+.w56{--w:#2f55c0;--img:url(../img/sample-56.webp);--pos:45% 35%}
 /* Every picture class gets the tinted box and border: add new wN classes to this list too. */
-.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12,.w13,.w14,.w15,.w16,.w17,.w18,.w19,.w20,.w21,.w22,.w23,.w24,.w25,.w26,.w27,.w28,.w29,.w30,.w31,.w32,.w33,.w34,.w35,.w36,.w37,.w38,.w39,.w40,.w41,.w42,.w43,.w44,.w45{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
+.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12,.w13,.w14,.w15,.w16,.w17,.w18,.w19,.w20,.w21,.w22,.w23,.w24,.w25,.w26,.w27,.w28,.w29,.w30,.w31,.w32,.w33,.w34,.w35,.w36,.w37,.w38,.w39,.w40,.w41,.w42,.w43,.w44,.w45,.w46,.w47,.w48,.w49,.w50,.w51,.w52,.w53,.w54,.w55,.w56{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
 
 /* Site header and footer */
 header.site{border-bottom:1px solid var(--line)}
@@ -318,6 +329,7 @@ ul#out li.result:only-child .meta{flex-basis:60%}
 ul#out:has(li:nth-child(14)) .result img{width:72px;height:56px}
 @media (max-width:480px){.picks:has(li:nth-child(2)){grid-template-columns:repeat(2,1fr)}.picks:has(li:nth-child(9)){grid-template-columns:repeat(3,1fr)}.picks:has(li:nth-child(33)){grid-template-columns:repeat(4,1fr)}ul#out li.result{flex-wrap:wrap}.result img{width:100%;height:auto;max-height:240px;aspect-ratio:4/3}.result .meta{flex-basis:100%}.result .dl{width:100%;justify-content:center}}
 
+.inappnote{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:#f3d36b;color:#16161a;font-size:14px;font-weight:600}
 .example{display:block;margin:8px 0 2px;font-size:13px;font-weight:600;padding:5px 14px;border-style:dashed;border-color:var(--line);color:var(--mute)}
 
 /* Tool results */
@@ -1295,8 +1307,14 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .vpair audio{display:block;width:100%}
 .mp3cover{display:block;max-width:180px;max-height:180px;border-radius:8px;margin-bottom:8px}
 .frameview{display:block;max-width:100%;max-height:50vh;margin-bottom:8px;border-radius:8px;background:#000}
+.sttmedia{margin:12px 0}
+.sttmedia video{display:block;width:100%;max-height:40vh;border-radius:8px;background:#000}
+.sttmedia video.audioonly{height:54px;background:none}
+.scriptbox{display:block;font-weight:700}
+.scriptbox textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;line-height:1.55;font-family:inherit;color:var(--ink);resize:vertical}
+.heard{min-height:1.4em;margin:6px 0 0;color:var(--mute);font-style:italic}
 .trimbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.trimbar button{padding:7px 11px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:700 13px/1.2 inherit;cursor:pointer}
+.trimbar button{padding:7px 11px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}
 .trimbar button:hover{border-color:var(--w,var(--accent))}
 .trimbar span{font-size:13px;color:var(--mute)}
 .targets{margin:4px 0 0;justify-content:flex-start;gap:6px}

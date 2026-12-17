@@ -43,6 +43,8 @@ Key facts:
 - [MP4 to MP3](https://offlinepixels.com/mp4-to-mp3/): Save the sound from a video as an MP3 for free: 128 to 320 kbps, the whole video or a part, with title, artist, album, and a cover picture. Nothing is uploaded.
 - [MOV to MP4](https://offlinepixels.com/mov-to-mp4/): Convert MOV (iPhone), MKV, and WebM videos to MP4 for free, copied in seconds with nothing lost when possible, or re-encoded to H.264 to play everywhere; also MP4 to WebM and video to MP3. Nothing is uploaded.
 - [MP3 to MP4](https://offlinepixels.com/mp3-to-mp4/): Turn an MP3 (or M4A, WAV, OGG, FLAC) into an MP4 video with a still picture for free: the song's cover, your own picture, or a plain background with the title, in wide, square, or tall sizes. Nothing is uploaded.
+- [Extract audio from video](https://offlinepixels.com/extract-audio/): Take the sound out of a video for free, copied as it is with nothing lost (AAC as M4A), or as MP3 or WAV, whole or a part. Nothing is uploaded.
+- [Video and audio to text](https://offlinepixels.com/video-to-text/): Turn the speech in a video or recording into an editable script saved as PDF or TXT, written down on the device by Chrome's on-device speech recognition (a current Chrome on a computer). Nothing is uploaded.
 
 ## Image converters
 
