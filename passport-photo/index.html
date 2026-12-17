@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Passport Photo Maker, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Make passport and visa photos at home: US 2 x 2 in, UK, EU, Canada and more, with head guides and a 4 x 6 print sheet. Free, and nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Passport Photo Maker, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Make passport and visa photos at home: US 2 x 2 in, UK, EU, Canada and more, with head guides and a 4 x 6 print sheet. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/passport-photo/">
+<meta property="og:url" content="https://offlinepixels.com/passport-photo/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Passport photo maker","description":"Make passport and visa photos at home: US 2 x 2 in, UK, EU, Canada and more, with head guides and a 4 x 6 print sheet. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["US, UK, Schengen, Canada, Australia, India, and China photo sizes, or your own","Head guides for the chin and the top of the hair","Straighten and zoom","Photo saved at 300 DPI, under a file size limit when a form sets one","Print sheet on 4 x 6 in, 10 x 15 cm, 5 x 7 in, A4, or Letter with cut lines","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/passport-photo/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my photo be accepted?","acceptedAnswer":{"@type":"Answer","text":"This tool gets the size and the head position right. The rest is up to the photo: a plain light background, even light with no shadows, a neutral face, eyes open, and for many countries no glasses. Rules change and differ by office, so check the official rules for your document before you print or upload."}},{"@type":"Question","name":"How do I print it?","acceptedAnswer":{"@type":"Answer","text":"Download the print sheet. It is a 4 x 6 inch photo (or the paper you pick) at 300 DPI, filled with copies and light cut lines. Print it at a photo kiosk, a pharmacy, or at home at actual size, with no fit to page, then cut along the lines."}},{"@type":"Question","name":"Can it change the background to white?","acceptedAnswer":{"@type":"Answer","text":"No. Changing a background cleanly needs an AI model, and this tool works without one. Stand a little in front of a plain white or light gray wall, facing a window, and no change is needed."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Passport photo maker","item":"https://offlinepixels.com/passport-photo/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w43">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Passport photo maker</p>
+<h1>Passport photo maker</h1>
+<p class="lead">Make passport and visa photos at home. Pick your document, line the head up with the guides, and save the photo at 300 DPI plus a print sheet full of copies, ready for a photo kiosk.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your photo never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Photo (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif"> <span id="info"></span></label>
+<label>Document
+<select id="doc"></select></label>
+<div id="customrow" class="row2" hidden>
+<label>Width (mm) <input type="number" id="cw" min="10" max="200" value="35"></label>
+<label>Height (mm) <input type="number" id="ch" min="10" max="200" value="45"></label>
+</div>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Framing</b><span>Zoom and straighten the photo</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Zoom <input type="range" id="zoom" min="50" max="800" value="100"></label>
+<label for="turn" class="turnhead">Straighten <output id="turnval" for="turn">0°</output></label>
+<input type="range" id="turn" min="-15" max="15" step="0.5" value="0" list="turnmarks">
+<datalist id="turnmarks"><option value="-15"></option><option value="-10"></option><option value="-5"></option><option value="0"></option><option value="5"></option><option value="10"></option><option value="15"></option></datalist>
+<div class="ticknums" id="turnnums"><button type="button" data-v="-15">-15</button><button type="button" data-v="-10">-10</button><button type="button" data-v="-5">-5</button><button type="button" data-v="0" class="mid">0</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button></div>
+<p class="foldnote"><button type="button" id="reset">Start the framing again</button></p>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Print and file</b><span>Paper size and file size limit</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Print sheet
+<select id="paper">
+<option value="4x6">4 x 6 in photo paper</option>
+<option value="10x15">10 x 15 cm photo paper</option>
+<option value="5x7">5 x 7 in photo paper</option>
+<option value="a4">A4 paper</option>
+<option value="letter">Letter paper</option>
+</select></label>
+<label>Photo file size limit
+<select id="maxkb">
+<option value="">No limit (best quality)</option>
+<option value="240">240 KB (US online forms)</option>
+<option value="100">100 KB</option>
+<option value="50">50 KB</option>
+<option value="20">20 KB</option>
+</select></label>
+<p class="foldnote">Online forms often set a limit. The photo keeps its size in pixels and gets the best quality that fits.</p>
+</details>
+<div class="sidego"><button id="go">Make passport photo</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a photo taken straight on, in front of a plain light wall. It shows here with guide lines.</p>
+<div id="ppview" hidden>
+<p class="modehelp">Drag the photo so the top of the hair touches the white line and the chin ends in the green band. Zoom with the slider, the mouse wheel, or two fingers.</p>
+<div class="ppedit"><canvas id="pp" tabindex="0" aria-label="Your photo in the passport frame. Drag to move it; arrow keys move it, plus and minus zoom."></canvas></div>
+<p id="ppsize" class="ppsize"></p>
+<p class="ppsheethead"><b>Print sheet</b></p>
+<canvas id="sheet" class="ppsheet" aria-label="The print sheet with copies of your photo"></canvas>
+<p id="ppsum" class="mergesum" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">Sizes and head heights are the common published rules as of December 2026. Rules change and differ by office, so check the official rules for your document. Files are saved as JPG at 300 DPI.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w7" href="/crop-image/">Crop image</a></li>
+<li><a class="w24" href="/change-dpi/">Change image DPI</a></li>
+<li><a class="w9" href="/resize-image/">Resize image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to make a passport photo at home</h2>
+<ol class="steps">
+<li>Take a photo straight on, in front of a plain light wall, with even light on the face. Choose or drop it here.</li>
+<li>Pick your document. The frame and guide lines change to its size.</li>
+<li>Drag and zoom until the top of the hair touches the white line and the chin ends in the green band. Straighten it if the head tilts.</li>
+<li>Press Make passport photo. Download the photo for an online form, and the print sheet for a photo kiosk.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your face is personal. Here the photo is framed and saved by your browser's built-in canvas, on your device, so it is never sent to a website or a print shop's server. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Will my photo be accepted?</h3>
+<p>This tool gets the size and the head position right. The rest is up to the photo: a plain light background, even light with no shadows, a neutral face, eyes open, and for many countries no glasses. Rules change and differ by office, so check the official rules for your document before you print or upload.</p>
+<h3>How do I print it?</h3>
+<p>Download the print sheet. It is a 4 x 6 inch photo (or the paper you pick) at 300 DPI, filled with copies and light cut lines. Print it at a photo kiosk, a pharmacy, or at home at actual size, with no fit to page, then cut along the lines.</p>
+<h3>Can it change the background to white?</h3>
+<p>No. Changing a background cleanly needs an AI model, and this tool works without one. Stand a little in front of a plain white or light gray wall, facing a window, and no change is needed.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initPassportPhoto.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

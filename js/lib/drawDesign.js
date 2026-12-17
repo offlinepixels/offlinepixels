@@ -17,6 +17,6 @@ export function drawDesign(img, size, o, focus, scale = 1) {
     const sx = Math.min(iw - vw, Math.max(0, focus.x * iw - vw / 2)), sy = Math.min(ih - vh, Math.max(0, focus.y * ih - vh / 2));
     ctx.drawImage(img, sx, sy, vw, vh, 0, 0, W, H);
   }
-  drawHeadline(ctx, W, H, o, size.safe);
+  c.textBox = drawHeadline(ctx, W, H, o, size.safe); // where the text landed, for dragging it
   return c;
 }

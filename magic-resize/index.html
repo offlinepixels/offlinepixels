@@ -81,6 +81,16 @@
 <label>Text color <input type="color" id="tcolor" value="#ffffff"></label>
 <label>Fade or band <input type="color" id="bcolor" value="#000000"></label>
 </div>
+<div class="row2">
+<label>Outline
+<select id="stroke">
+<option value="0">None</option>
+<option value="0.05">Thin</option>
+<option value="0.09">Medium</option>
+<option value="0.15">Thick</option>
+</select></label>
+<label>Outline color <input type="color" id="strokecolor" value="#000000"></label>
+</div>
 </details>
 <details class="sidefold" open>
 <summary><span class="foldtitle"><b>Photo</b><span>Fill the frame or show it whole</span></span><span class="foldact" aria-hidden="true"></span></summary>
@@ -103,6 +113,13 @@
 <summary><span class="foldtitle"><b>Sizes</b><span>Instagram, Story, YouTube, X, LinkedIn, Pinterest</span></span><span class="foldact" aria-hidden="true"></span></summary>
 <div id="sizes" class="sizeticks"></div>
 <p class="customsize"><label>Your own size <span><input type="number" id="cw" min="16" max="8000" placeholder="width" aria-label="Width in pixels"> x <input type="number" id="ch" min="16" max="8000" placeholder="height" aria-label="Height in pixels"></span></label> <button type="button" id="addsize">Add</button></p>
+</details>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Creator details</b><span>Your name and copyright, saved inside the file</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Creator <input type="text" id="artist" autocomplete="name" placeholder="Your name or studio"></label>
+<label>Copyright <input type="text" id="copyright" autocomplete="off"> <small>Blank uses the year and the creator's name.</small></label>
+<label class="tickline"><input type="checkbox" id="keepcreator"> Remember on this device</label>
+<p class="foldnote">Saved in the file's details (EXIF Artist and Copyright), where Photos, Lightroom, and file info windows show them. Many social apps remove file details when you post, so this helps most with files you send or sell directly.</p>
 </details>
 <label>Format
 <select id="format">

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Photo and Signature Resizer, No Upload | OfflinePixels</title>
+<meta name="description" content="Resize a photo or signature for exam and job forms: exact pixels like 200 x 230 and a file size range like 20 to 50 KB. Free, and nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Photo and Signature Resizer, No Upload | OfflinePixels">
+<meta property="og:description" content="Resize a photo or signature for exam and job forms: exact pixels like 200 x 230 and a file size range like 20 to 50 KB. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/photo-signature-resizer/">
+<meta property="og:url" content="https://offlinepixels.com/photo-signature-resizer/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo and signature resizer","description":"Resize a photo or signature for exam and job forms: exact pixels like 200 x 230 and a file size range like 20 to 50 KB. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Exact pixel sizes such as 200 x 230 and 140 x 60","File size inside a KB range such as 20 to 50 KB","Ready rules for bank, SSC, and UPSC style forms, or your own","Drag and zoom to frame the photo","Signature clean up: white paper, darker ink, empty space cut off","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/photo-signature-resizer/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sizes do exam forms ask for?","acceptedAnswer":{"@type":"Answer","text":"Bank exams in the IBPS style usually ask for a 200 x 230 pixel photo of 20 to 50 KB and a 140 x 60 pixel signature of 10 to 20 KB. SSC style signatures are 10 to 20 KB, and UPSC style forms take 20 to 200 KB photos and 20 to 100 KB signatures. Rules change with each notice, so check the official one and choose My own rule when it differs."}},{"@type":"Question","name":"What if my file is under the minimum size?","acceptedAnswer":{"@type":"Answer","text":"A small, clean picture can stay under the minimum even at the best quality. Then blank data is added inside the JPG file until it reaches the minimum. The picture itself does not change, and it is still a normal JPG."}},{"@type":"Question","name":"How do I get a clean signature?","acceptedAnswer":{"@type":"Answer","text":"Sign in black or blue ink on plain white paper, take a photo straight on in good light, and choose Signature. Clean up the paper turns the background pure white and the ink darker, and Cut off empty space keeps just the signature."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Photo and signature resizer","item":"https://offlinepixels.com/photo-signature-resizer/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w41">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Photo and signature resizer</p>
+<h1>Photo and signature resizer</h1>
+<p class="lead">Get a photo or a signature past an online form's upload rules: the exact size in pixels, like 200 x 230, and a file size inside the range, like 20 to 50 KB. Signatures are cleaned up to dark ink on white.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your photo and signature never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<fieldset class="kindpick"><legend>What is it?</legend>
+<label><input type="radio" name="kind" value="photo" checked> Photo</label>
+<label><input type="radio" name="kind" value="sign"> Signature</label>
+</fieldset>
+<label>Picture (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif"> <span id="info"></span></label>
+<label>The form's rule
+<select id="preset"></select></label>
+<div id="customrow" hidden>
+<div class="row2">
+<label>Width (px) <input type="number" id="rw" min="0" max="6000" placeholder="any"></label>
+<label>Height (px) <input type="number" id="rh" min="0" max="6000" placeholder="any"></label>
+</div>
+<div class="row2">
+<label>Smallest (KB) <input type="number" id="rmin" min="0" max="10000" placeholder="none"></label>
+<label>Largest (KB) <input type="number" id="rmax" min="0" max="10000" placeholder="none"></label>
+</div>
+</div>
+<details class="sidefold" id="signfold" open hidden>
+<summary><span class="foldtitle"><b>Signature</b><span>White paper, dark ink, no empty space</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label class="tickline"><input type="checkbox" id="clean" checked> Clean up the paper</label>
+<label class="tickline"><input type="checkbox" id="trim" checked> Cut off empty space</label>
+</details>
+<details class="sidefold" id="framing" open hidden>
+<summary><span class="foldtitle"><b>Framing</b><span>Zoom the picture in the frame</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Zoom <input type="range" id="zoom" min="33" max="800" value="100"></label>
+<p class="foldnote"><button type="button" id="reset">Start the framing again</button></p>
+</details>
+<div class="sidego"><button id="go">Make the file</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a photo or a picture of your signature. It shows here as the form will get it.</p>
+<div id="fpview" hidden>
+<p class="modehelp" id="fphelp"></p>
+<div class="ppedit"><canvas id="fp" tabindex="0" aria-label="Your picture as it will be saved. When the size is fixed, drag to move it; arrow keys move it, plus and minus zoom."></canvas></div>
+<p id="fpsum" class="mergesum" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">The ready rules are the common ones as of December 2026. Each exam notice can differ, so check the official notice and choose My own rule when it does. Files are saved as JPG, and 1 KB here is 1024 bytes.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w43" href="/passport-photo/">Passport photo maker</a></li>
+<li><a class="w9" href="/resize-image/">Resize image</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to resize a photo and signature for an online form</h2>
+<ol class="steps">
+<li>Choose Photo or Signature, then choose or drop the picture. For a signature, sign on white paper and take a photo straight on.</li>
+<li>Pick the form's rule, or choose My own rule and type the size in pixels and the KB range from the notice.</li>
+<li>When the size is fixed, drag and zoom until the face or the signature sits well in the frame.</li>
+<li>Press Make the file and download it. The file size shown is the real one.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Your photo and signature are what forms use to identify you, so they should not pass through a stranger's server. Here the browser's built-in canvas does all the work on your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Which sizes do exam forms ask for?</h3>
+<p>Bank exams in the IBPS style usually ask for a 200 x 230 pixel photo of 20 to 50 KB and a 140 x 60 pixel signature of 10 to 20 KB. SSC style signatures are 10 to 20 KB, and UPSC style forms take 20 to 200 KB photos and 20 to 100 KB signatures. Rules change with each notice, so check the official one and choose My own rule when it differs.</p>
+<h3>What if my file is under the minimum size?</h3>
+<p>A small, clean picture can stay under the minimum even at the best quality. Then blank data is added inside the JPG file until it reaches the minimum. The picture itself does not change, and it is still a normal JPG.</p>
+<h3>How do I get a clean signature?</h3>
+<p>Sign in black or blue ink on plain white paper, take a photo straight on in good light, and choose Signature. Clean up the paper turns the background pure white and the ink darker, and Cut off empty space keeps just the signature.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initFormPhoto.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

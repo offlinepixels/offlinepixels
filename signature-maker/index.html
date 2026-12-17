@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Signature Maker, Transparent PNG, No Upload | OfflinePixels</title>
+<meta name="description" content="Draw your signature with a finger or mouse, type it in a handwriting font, or take it from a photo. Save a see-through PNG or an SVG. Free, no upload.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Signature Maker, Transparent PNG, No Upload | OfflinePixels">
+<meta property="og:description" content="Draw your signature with a finger or mouse, type it in a handwriting font, or take it from a photo. Save a see-through PNG or an SVG. Free, no upload.">
+<link rel="canonical" href="https://offlinepixels.com/signature-maker/">
+<meta property="og:url" content="https://offlinepixels.com/signature-maker/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Signature maker","description":"Draw your signature with a finger or mouse, type it in a handwriting font, or take it from a photo. Save a see-through PNG or an SVG. Free, no upload.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Draw with a finger, pen, or mouse, with natural ink thickness","Type your name in a handwriting font on your device","Take a signature from a photo of paper","See-through PNG, SVG, or both","Black, blue, or any ink color","Runs entirely in the browser","Files are never uploaded to a server","No sign up"],"url":"https://offlinepixels.com/signature-maker/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PNG or SVG: which should I save?","acceptedAnswer":{"@type":"Answer","text":"PNG, for most uses. A see-through PNG works almost everywhere you add a signature: Word, Google Docs, PDF apps, email, and upload forms. SVG stays sharp at any size, so it suits design apps, websites, and large prints, but some forms and older apps do not accept it. Choose Both if you are not sure."}},{"@type":"Question","name":"How do I put it on a document?","acceptedAnswer":{"@type":"Answer","text":"In Word or Google Docs, insert the PNG as a picture and drag it into place; the see-through background lets the line show through. Many PDF apps, such as Adobe Acrobat's Fill and Sign, can add a signature from an image file. If a form asks for exact pixels and a file size, use the Photo and signature resizer."}},{"@type":"Question","name":"Is my signature kept anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is made by your browser on your device and never sent to a server. Files you save are also listed under Your recent files in this browser for 7 days, where you can delete them at any time."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Signature maker","item":"https://offlinepixels.com/signature-maker/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w40">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Signature maker</p>
+<h1>Signature maker</h1>
+<p class="lead">Make your signature into a file you can put on any document. Draw it with a finger or mouse, type it in a handwriting font, or take it from a photo of paper, then save a see-through PNG or an SVG.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your signature never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<fieldset class="kindpick"><legend>How?</legend>
+<label><input type="radio" name="mode" value="draw" checked> Draw</label>
+<label><input type="radio" name="mode" value="type"> Type</label>
+<label><input type="radio" name="mode" value="photo"> Photo</label>
+</fieldset>
+<div id="typepanel" hidden>
+<label>Your name <input type="text" id="name" autocomplete="name" placeholder="e.g. Amani Kayamba" maxlength="60"></label>
+<div id="fonts" class="fontlist" role="radiogroup" aria-label="Handwriting font"></div>
+<p class="foldnote">Fonts already on this device; other devices show other choices.</p>
+</div>
+<div id="photopanel" hidden>
+<label>Photo of your signature (choose or drop here) <input type="file" id="files" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.avif"> <span id="info"></span></label>
+<p class="foldnote">Sign in dark ink on plain white paper and take the photo straight on, in good light.</p>
+</div>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Ink</b><span>Color and thickness</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div class="inkpick" role="radiogroup" aria-label="Ink color">
+<label><input type="radio" name="ink" value="#111111" checked><span style="background:#111111"></span>Black</label>
+<label><input type="radio" name="ink" value="#1b3a8c"><span style="background:#1b3a8c"></span>Blue</label>
+<label><input type="radio" name="ink" value="own"><input type="color" id="owncolor" value="#7a1f2b" aria-label="Your own ink color">Own</label>
+</div>
+<label id="penrow">Thickness <input type="range" id="pen" min="1" max="10" value="4"></label>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Save as</b><span>PNG, SVG, size, background</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Format
+<select id="format">
+<option value="png">PNG (works everywhere)</option>
+<option value="svg">SVG (sharp at any size)</option>
+<option value="both">Both</option>
+</select></label>
+<div class="row2">
+<label>Width
+<select id="size">
+<option value="600">600 px</option>
+<option value="1200" selected>1200 px</option>
+<option value="2400">2400 px</option>
+</select></label>
+<label>Background
+<select id="bg">
+<option value="clear">See-through</option>
+<option value="white">White</option>
+</select></label>
+</div>
+</details>
+<div class="sidego"><button id="go">Save signature</button></div>
+</aside>
+<div class="stage">
+<div id="drawpanel">
+<p class="modehelp">Sign in the box with your finger, a pen, or the mouse.</p>
+<div class="sigpad"><canvas id="pad" aria-label="Signature pad. Draw your signature here."></canvas><span class="sigline" aria-hidden="true"></span><span id="padhint" class="padhint" aria-hidden="true">Sign here</span></div>
+<div class="bulkrow"><button type="button" id="undo">Undo last line</button> <button type="button" id="clear">Clear</button></div>
+</div>
+<p class="ppsheethead"><b>Your signature file</b></p>
+<div class="sigview"><canvas id="sigprev" hidden></canvas></div>
+<p id="sigsum" class="mergesum" aria-live="polite"></p>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">The checkered pattern behind the preview shows the see-through parts; it is not part of the file.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w41" href="/photo-signature-resizer/">Photo and signature resizer</a></li>
+<li><a class="w45" href="/add-text-to-pdf/">Add text to PDF</a></li>
+<li><a class="w20" href="/png-to-svg/">PNG to SVG</a></li>
+</ul>
+</section>
+<section>
+<h2>How to make a signature with a transparent background</h2>
+<ol class="steps">
+<li>Choose Draw, Type, or Photo.</li>
+<li>Sign in the box, type your name and pick a handwriting font, or choose a photo of your signature on white paper.</li>
+<li>Pick the ink color and, for a drawn signature, the thickness.</li>
+<li>Choose PNG, SVG, or both, then press Save signature and download it.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>A signature is one of the most personal things you can save as a file. Here it is drawn and saved by your browser, on your device, and never sent to a server. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>PNG or SVG: which should I save?</h3>
+<p>PNG, for most uses. A see-through PNG works almost everywhere you add a signature: Word, Google Docs, PDF apps, email, and upload forms. SVG stays sharp at any size, so it suits design apps, websites, and large prints, but some forms and older apps do not accept it. Choose Both if you are not sure.</p>
+<h3>How do I put it on a document?</h3>
+<p>In Word or Google Docs, insert the PNG as a picture and drag it into place; the see-through background lets the line show through. Many PDF apps, such as Adobe Acrobat's Fill and Sign, can add a signature from an image file. If a form asks for exact pixels and a file size, use the Photo and signature resizer.</p>
+<h3>Is my signature kept anywhere?</h3>
+<p>It is made by your browser on your device and never sent to a server. Files you save are also listed under Your recent files in this browser for 7 days, where you can delete them at any time.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initSignatureMaker.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

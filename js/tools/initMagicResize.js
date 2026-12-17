@@ -9,6 +9,8 @@ import { resultItem } from '../lib/resultItem.js';
 import { addDownloadAll } from '../lib/addDownloadAll.js';
 import { downloadLink } from '../lib/downloadLink.js';
 import { newCanvas } from '../lib/newCanvas.js';
+import { addCreatorMeta } from '../lib/addCreatorMeta.js';
+import { creatorFields } from '../lib/creatorFields.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -20,15 +22,18 @@ let img = null, base = 'design', focus = { x: 0.5, y: 0.45 }, guessed = true, nu
 
 const opts = () => ({
   headline: $('headline').value, sub: $('sub').value, place: $('place').value, look: $('look').value, font: $('font').value,
-  size: +$('tsize').value / 100, textColor: $('tcolor').value, bandColor: $('bcolor').value,
+  size: +$('tsize').value / 100, textColor: $('tcolor').value, stroke: +$('stroke').value, strokeColor: $('strokecolor').value, bandColor: $('bcolor').value,
   fit: $('fit').value, bg: $('bg').value, bgColor: $('bgcolor').value, zoom: +$('zoom').value / 100,
 });
 const type = () => $('format').value;
 const ext = () => (type() === 'image/png' ? 'png' : 'jpg');
 const focusFor = s => nudges[s.id] || focus;
+// Text dragged by hand, per size, as shares of the frame.
+let texts = {};
+const optsFor = (s, o = opts()) => ({ ...o, tx: texts[s.id]?.x || 0, ty: texts[s.id]?.y || 0 });
 const picked = () => sizes.filter(s => s.on);
 const nameFor = s => `${base}-${s.id}-${s.w}x${s.h}.${ext()}`;
-const keyFor = (s, o) => JSON.stringify([o, s.w, s.h, focusFor(s), type()]);
+const keyFor = (s, o) => JSON.stringify([optsFor(s, o), s.w, s.h, focusFor(s), type(), creator()]);
 
 // The size ticks, built from the shared list; a custom size can be added.
 function sizeTicks() {
@@ -66,8 +71,8 @@ function card(s) {
   const canvas = el('canvas', { tabIndex: 0 }), weight = el('span', { className: 'mrweight' }), undo = el('button', { type: 'button', className: 'mrundo', textContent: 'Undo move', hidden: true });
   const link = el('span', { className: 'mrdl' });
   const li = el('li', {}, el('div', { className: 'mrpic' }, canvas), el('p', {}, el('b', { textContent: s.name }), el('span', { textContent: `${s.w} x ${s.h}` }), weight), el('div', { className: 'mrrow' }, link, undo));
-  canvas.setAttribute('aria-label', `${s.name}. Drag, or use the arrow keys, to move the photo in this size.`);
-  undo.addEventListener('click', () => { delete nudges[s.id]; drawOne(s); soon(); });
+  canvas.setAttribute('aria-label', `${s.name}. Drag the text to move it, or drag elsewhere to move the photo. Arrow keys move the photo; with Shift they move the text.`);
+  undo.addEventListener('click', () => { delete nudges[s.id]; delete texts[s.id]; drawOne(s); soon(); });
   // Moving the picture inside the frame: work out how far one screen pixel moves across the photo at this size.
   const move = (dx, dy) => {
     if (opts().fit === 'whole') return;
@@ -76,23 +81,40 @@ function card(s) {
     nudges[s.id] = { x: Math.min(1 - hx, Math.max(hx, Math.min(1 - hx, Math.max(hx, f.x)) - dx / p / sc / iw)), y: Math.min(1 - hy, Math.max(hy, Math.min(1 - hy, Math.max(hy, f.y)) - dy / p / sc / ih)) };
     drawOne(s); soon();
   };
-  let last = null;
-  canvas.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!last) return; move(e.clientX - last[0], e.clientY - last[1]); last = [e.clientX, e.clientY]; });
+  // Moving the text, by a share of the frame; it may go anywhere but stays at least partly inside.
+  const moveText = (dx, dy) => {
+    const t = texts[s.id] || { x: 0, y: 0 };
+    texts[s.id] = { x: Math.max(-0.5, Math.min(0.5, t.x + dx)), y: Math.max(-0.5, Math.min(0.5, t.y + dy)) };
+    drawOne(s); soon();
+  };
+  const local = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  const onText = (x, y) => { const b = cards.get(s.id)?.box; return b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; };
+  // A drag that starts on the text moves the text; anywhere else it moves the photo.
+  let last = null, what = null;
+  canvas.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; what = onText(...local(e)) ? 'text' : 'photo'; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!last) { const [x, y] = local(e); canvas.style.cursor = onText(x, y) ? 'move' : opts().fit === 'whole' ? 'default' : ''; return; }
+    const dx = e.clientX - last[0], dy = e.clientY - last[1];
+    if (what === 'text') moveText(dx / canvas.clientWidth, dy / canvas.clientHeight); else move(dx, dy);
+    last = [e.clientX, e.clientY];
+  });
   for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { last = null; });
   canvas.addEventListener('keydown', e => {
     const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
-    if (d) { e.preventDefault(); move(-d[0], -d[1]); }
+    if (!d) return;
+    e.preventDefault();
+    if (e.shiftKey) moveText(d[0] / 400, d[1] / 400); else move(-d[0], -d[1]);
   });
   return { li, canvas, weight, undo, link };
 }
 function drawOne(s) {
   const c = cards.get(s.id); if (!c || !img) return;
-  const p = drawDesign(img, s, opts(), focusFor(s), PREVIEW / Math.max(s.w, s.h));
+  const p = drawDesign(img, s, optsFor(s), focusFor(s), PREVIEW / Math.max(s.w, s.h));
+  c.box = p.textBox;
   c.canvas.width = p.width; c.canvas.height = p.height; c.canvas.getContext('2d').drawImage(p, 0, 0);
   const whole = opts().fit === 'whole';
-  c.undo.hidden = whole || !nudges[s.id];
-  $('undoall').hidden = whole || !Object.keys(nudges).length;
+  c.undo.hidden = !((!whole && nudges[s.id]) || texts[s.id]);
+  $('undoall').hidden = !((!whole && Object.keys(nudges).length) || Object.keys(texts).length);
   c.canvas.classList.toggle('still', opts().fit === 'whole');
 }
 function drawAll() {
@@ -101,17 +123,17 @@ function drawAll() {
   for (const s of on) if (!cards.has(s.id)) cards.set(s.id, card(s));
   $('mrgrid').replaceChildren(...on.map(s => cards.get(s.id).li));
   for (const s of on) drawOne(s);
-  $('fithelp').textContent = opts().fit === 'whole' ? 'The whole photo shows in every size, over a blurred copy or a color.' : 'Drag a picture to move the crop for that size only. Tap the photo on the left to move the subject for all sizes.';
+  $('fithelp').textContent = opts().fit === 'whole' ? 'The whole photo shows in every size, over a blurred copy or a color. Drag the text to move it in that size.' : 'Drag the text to move it, or drag the picture to move the crop, for that size only. Tap the photo on the left to move the subject for all sizes.';
   soon();
 }
-$('undoall').addEventListener('click', () => { nudges = {}; drawAll(); });
+$('undoall').addEventListener('click', () => { nudges = {}; texts = {}; drawAll(); });
 
 // Each size is made at full size in the background after every change, so its real file size shows and the downloads are ready.
 function soon() { clearTimeout(timer); run++; summary(); timer = setTimeout(makeAll, 450); }
 async function make(s, o) {
   const k = keyFor(s, o), hit = made.get(s.id);
   if (hit && hit.key === k) return hit.blob;
-  const blob = await canvasToBlob(drawDesign(img, s, o, focusFor(s)), type(), 0.9);
+  const blob = await addCreatorMeta(await canvasToBlob(drawDesign(img, s, optsFor(s, o), focusFor(s)), type(), 0.9), creator());
   made.set(s.id, { key: k, blob });
   return blob;
 }
@@ -143,11 +165,11 @@ function summary() {
     : 'Tick at least one size.');
 }
 
-for (const id of ['headline', 'sub', 'place', 'look', 'font', 'tsize', 'tcolor', 'bcolor', 'fit', 'bg', 'bgcolor', 'zoom', 'format']) $(id).addEventListener('input', () => { $('bgrow').hidden = $('fit').value !== 'whole'; $('bgcolor').closest('label').hidden = $('bg').value !== 'color'; drawAll(); });
+for (const id of ['headline', 'sub', 'place', 'look', 'font', 'tsize', 'tcolor', 'bcolor', 'stroke', 'strokecolor', 'fit', 'bg', 'bgcolor', 'zoom', 'format']) $(id).addEventListener('input', () => { $('bgrow').hidden = $('fit').value !== 'whole'; $('bgcolor').closest('label').hidden = $('bg').value !== 'color'; drawAll(); });
 
 $('files').addEventListener('change', async () => {
   const file = $('files').files[0];
-  $('out').textContent = ''; made.clear(); cards.clear(); nudges = {};
+  $('out').textContent = ''; made.clear(); cards.clear(); nudges = {}; texts = {};
   if (!file) return;
   try { img = await loadImage(file); } catch (e) { img = null; $('info').textContent = e.message; return; }
   base = file.name.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'design';
@@ -168,7 +190,7 @@ $('go').addEventListener('click', async () => {
   for (const [i, s] of on.entries()) {
     go.replaceChildren(...busy(`Making ${i + 1} of ${on.length}...`));
     const li = el('li'); out.append(li);
-    try { const blob = await make(s, o); resultItem(li, blob, nameFor(s), `${s.name}, ${s.w} x ${s.h}, ${formatBytes(blob.size)}`); }
+    try { const blob = await make(s, o); resultItem(li, blob, nameFor(s), `${s.name}, ${s.w} x ${s.h}, ${formatBytes(blob.size)}${creator().artist ? `, signed ${creator().artist}` : ''}`); }
     catch (e) { li.textContent = `${s.name}: ${e.message}`; }
   }
   go.innerHTML = label; go.removeAttribute('aria-busy'); go.disabled = false;
@@ -177,4 +199,5 @@ $('go').addEventListener('click', async () => {
   out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 });
 
+const creator = creatorFields(() => soon());
 sizeTicks();

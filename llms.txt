@@ -15,6 +15,8 @@ Key facts:
 - [HEIC to JPG](https://offlinepixels.com/heic-to-jpg/): Convert iPhone HEIC and HEIF photos to JPG or PNG for free. The converter runs in your browser, so your photos are never uploaded.
 - [Resize image](https://offlinepixels.com/resize-image/): Resize PNG, JPG, and WebP images by pixels or percent for free. Keeps the aspect ratio. Runs in your browser, nothing is uploaded.
 - [Compress image](https://offlinepixels.com/compress-image/): Make JPG and WebP images smaller with a quality slider and an optional max width. Free, runs in your browser, nothing is uploaded.
+- [Photo and signature resizer](https://offlinepixels.com/photo-signature-resizer/): Resize a photo or signature for exam and job forms for free: exact pixels like 200 x 230 and a file size range like 20 to 50 KB, with signature clean up. Nothing is uploaded.
+- [Signature maker](https://offlinepixels.com/signature-maker/): Make a signature file for free: draw it with a finger or mouse, type it in a handwriting font, or take it from a photo, and save a see-through PNG or an SVG. Nothing is uploaded.
 - [Crop image](https://offlinepixels.com/crop-image/): Crop PNG, JPG, and WebP images by dragging a box or typing exact pixels. Free, runs in your browser, nothing is uploaded.
 - [Rotate and flip image](https://offlinepixels.com/rotate-image/): Rotate images 90, 180, or 270 degrees and flip them horizontally or vertically. Free, runs in your browser, nothing is uploaded.
 - [Photo metadata editor](https://offlinepixels.com/strip-metadata/): See the GPS location, dates, and camera data hidden in photos, then edit, add, or remove them, one photo or many. Free, and nothing is uploaded.
@@ -28,11 +30,13 @@ Key facts:
 - [Add border to image](https://offlinepixels.com/add-border/): Add a white, black, or any color border or frame around JPG, PNG, and WebP images. Set the width in pixels or percent. Nothing is uploaded.
 - [Adjust image](https://offlinepixels.com/adjust-image/): Tap a look like Vivid, Noir, or black and white, then fine tune brightness, contrast, saturation, and warmth with a live preview. Nothing is uploaded.
 - [Photo filters](https://offlinepixels.com/photo-filters/): One-tap looks for photos: black and white, noir, sepia, vintage, warm, cool, vivid, fade, dramatic, invert, with a strength slider and batch saving. Nothing is uploaded.
+- [Passport photo maker](https://offlinepixels.com/passport-photo/): Make passport and visa photos at home for free. US 2 x 2 in, UK, Schengen, Canada, and more, with head guides, a 300 DPI photo under a file size limit, and a 4 x 6 print sheet. Runs in your browser. Nothing is uploaded.
 - [Round image corners](https://offlinepixels.com/round-corners/): Round the corners of an image or cut it into a circle for profile pictures and logos. Saves a PNG or WebP with see-through corners. Nothing is uploaded.
 
 ## Social and design
 
 - [Magic resize](https://offlinepixels.com/magic-resize/): Turn one photo and a headline into every social media size at once: Instagram, Story, YouTube, X, LinkedIn, Pinterest. Free, and nothing is uploaded.
+- [Quote and meme maker](https://offlinepixels.com/quote-maker/): Make quote cards and memes for Instagram, Stories, and WhatsApp status. Ready themes or your own photo, every social size at once. Nothing is uploaded.
 
 ## Image converters
 

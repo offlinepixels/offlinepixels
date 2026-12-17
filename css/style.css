@@ -27,7 +27,7 @@ a{color:var(--accent)}
 .w10{--w:#c39a6b;--img:url(../img/sample-10.webp);--pos:50% 28%}
 .w11{--w:#8fd0c4;--img:url(../img/sample-11.webp);--pos:50% 46%}
 .w12{--w:#c9a4f0;--img:url(../img/sample-12.webp);--pos:50% 50%}
-.w13{--w:#2f7dbb;--img:url(../img/sample-13.webp);--pos:50% 40%}
+.w13{--w:#3782be;--img:url(../img/sample-13.webp);--pos:50% 40%}
 .w14{--w:#ec5f8a;--img:url(../img/sample-14.webp);--pos:50% 36%}
 .w15{--w:#6f7cf2;--img:url(../img/sample-15.webp);--pos:50% 42%}
 .w16{--w:#a77fe0;--img:url(../img/sample-16.webp);--pos:50% 50%}
@@ -39,19 +39,29 @@ a{color:var(--accent)}
 .w22{--w:#5fe0e6;--img:url(../img/sample-22.webp);--pos:42% 55%}
 .w23{--w:#e88aa8;--img:url(../img/sample-23.webp);--pos:50% 38%}
 .w24{--w:#e0863b;--img:url(../img/sample-24.webp);--pos:50% 42%}
-.w25{--w:#405de2;--img:url(../img/sample-25.webp);--pos:50% 45%}
+.w25{--w:#5d75e6;--img:url(../img/sample-25.webp);--pos:50% 45%}
 .w26{--w:#4a86b8;--img:url(../img/sample-26.webp);--pos:38% 45%}
-.w27{--w:#d8272e;--img:url(../img/sample-27.webp);--pos:50% 38%}
-.w28{--w:#3c7a2f;--img:url(../img/sample-28.webp);--pos:50% 32%}
+.w27{--w:#dd484d;--img:url(../img/sample-27.webp);--pos:50% 38%}
+.w28{--w:#528947;--img:url(../img/sample-28.webp);--pos:50% 32%}
 .w29{--w:#ff5e2b;--img:url(../img/sample-29.webp);--pos:50% 40%}
 .w30{--w:#ff7a1a;--img:url(../img/sample-30.webp);--pos:50% 42%}
 .w31{--w:#f08a5d;--img:url(../img/sample-31.webp);--pos:50% 40%}
 .w32{--w:#f2a46e;--img:url(../img/sample-32.webp);--pos:50% 45%}
-.w33{--w:#1f8a5e;--img:url(../img/sample-33.webp);--pos:50% 50%}
+.w33{--w:#288f64;--img:url(../img/sample-33.webp);--pos:50% 50%}
 .w34{--w:#d65bd6;--img:url(../img/sample-34.webp);--pos:50% 50%}
 .w35{--w:#f2c12e;--img:url(../img/sample-35.webp);--pos:45% 45%}
 .w36{--w:#c8c8d8;--img:url(../img/sample-36.webp);--pos:55% 50%}
-.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12,.w13,.w14,.w15,.w16,.w17,.w18,.w19,.w20{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
+.w37{--w:#5fb89c;--img:url(../img/sample-37.webp);--pos:62% 55%}
+.w38{--w:#73aeda;--img:url(../img/sample-38.webp);--pos:50% 40%}
+.w39{--w:#6f9ccc;--img:url(../img/sample-39.webp);--pos:50% 38%}
+.w40{--w:#8fc0dd;--img:url(../img/sample-40.webp);--pos:50% 35%}
+.w41{--w:#f3949f;--img:url(../img/sample-41.webp);--pos:50% 45%}
+.w42{--w:#fbabae;--img:url(../img/sample-42.webp);--pos:50% 45%}
+.w43{--w:#e79799;--img:url(../img/sample-43.webp);--pos:50% 45%}
+.w44{--w:#d4d4d5;--img:url(../img/sample-44.webp);--pos:50% 40%}
+.w45{--w:#e8c23a;--img:url(../img/sample-45.webp);--pos:50% 45%}
+/* Every picture class gets the tinted box and border: add new wN classes to this list too. */
+.w1,.w2,.w3,.w4,.w5,.w6,.w7,.w8,.w9,.w10,.w11,.w12,.w13,.w14,.w15,.w16,.w17,.w18,.w19,.w20,.w21,.w22,.w23,.w24,.w25,.w26,.w27,.w28,.w29,.w30,.w31,.w32,.w33,.w34,.w35,.w36,.w37,.w38,.w39,.w40,.w41,.w42,.w43,.w44,.w45{--wash:color-mix(in srgb,var(--w) var(--wc),var(--bg));--edge:color-mix(in srgb,var(--w) var(--wl),var(--line))}
 
 /* Site header and footer */
 header.site{border-bottom:1px solid var(--line)}
@@ -1163,7 +1173,7 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .mrgrid li{min-width:0}
 .mrpic{display:grid;place-items:center;background:var(--soft);border-radius:8px;padding:6px}
 .mrpic canvas{display:block;max-width:100%;max-height:300px;width:auto;height:auto;border-radius:3px;cursor:grab;touch-action:none}
-.mrpic canvas.still{cursor:default;touch-action:auto}
+.mrpic canvas.still{cursor:default}
 .mrpic canvas:active:not(.still){cursor:grabbing}
 .mrpic canvas:focus-visible{outline:3px solid var(--w,var(--accent));outline-offset:2px}
 .mrgrid p{margin:6px 0 2px;font-size:13px;display:grid;gap:1px}
@@ -1182,3 +1192,75 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .grid a:is(:hover,.play) .pic.fr{animation-name:popsize}
 .grid a:is(:hover,.play) .fr2{animation-delay:calc(var(--off,0s) + .4s)}.grid a:is(:hover,.play) .fr3{animation-delay:calc(var(--off,0s) + .8s)}
 }
+/* Quote and meme maker: the two modes, theme chips with a swatch, and one large live preview. */
+.qmodes{grid-template-columns:1fr 1fr;margin:4px 0 6px}
+.opt{font-weight:400;color:var(--mute);font-size:13px}
+.themechips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.themechip{display:grid;justify-items:center;gap:3px;padding:5px 2px 4px;min-height:0;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
+.themechip .swatch{display:grid;place-items:center;width:100%;aspect-ratio:1.4;border-radius:5px;font:700 15px Georgia,serif}
+.themechip[aria-pressed=true]{border:2px solid var(--w,var(--accent));padding:4px 1px 3px}
+.tickline{display:flex;align-items:center;gap:6px;font-weight:400;align-self:end}
+.sidego .every{width:100%;margin-top:6px;padding:7px 12px;min-height:0;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-size:14px}
+.cardpic canvas{max-height:min(70vh,640px);cursor:default;touch-action:auto}
+.cardinfo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:8px 0;font-size:14px}
+.cardinfo .mrweight{color:var(--mute)}
+.cardinfo .mrsave{font-weight:700}
+/* Quote maker card: a quote mark and lines on the picture. */
+.demo .qmark{position:absolute;inset:14% 18%;display:grid;grid-template-columns:100%;align-content:center;justify-items:center;gap:9%;border-radius:6px;background:rgba(20,18,16,.72);color:#fff;font:700 46px/0.55 Georgia,serif}
+.demo .qmark .ql{display:block;width:72%;height:7px;border-radius:3px;background:rgba(255,255,255,.85)}
+.demo .qmark .ql+.ql{width:52%}
+.demo .qmark .ql+.ql+.ql{width:26%;background:var(--w)}
+@media (prefers-reduced-motion:no-preference){.grid a:is(:hover,.play) .qmark .ql{animation-name:typeline}}
+@keyframes typeline{0%,10%{scale:0 1}40%,90%{scale:1 1}100%{scale:0 1}}
+.photorow{margin:8px 0 2px;font-weight:600}
+.foldnote{font-size:12px;color:var(--mute);margin:4px 0 8px}
+.cardpic canvas#card:focus-visible{outline:3px solid var(--w,var(--accent));outline-offset:2px}
+.cardinfo .mrundo{font-size:12px;padding:4px 10px;min-height:0}
+/* Red eye remover: the find button, the list of circles, hold to compare, and the photo to tap. */
+.eyehead{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px;font-size:14px}
+.eyehead .mrundo{font-size:12px;padding:4px 10px;min-height:0}
+/* Passport photo maker */
+.ppedit{display:grid;place-items:center;padding:12px;border-radius:10px;background:var(--soft)}
+.ppedit canvas{display:block;max-width:100%;max-height:min(62vh,560px);width:auto;height:auto;touch-action:none;cursor:grab;outline:1px solid var(--line)}
+.ppedit canvas:active{cursor:grabbing}
+.ppedit canvas:focus-visible{outline:3px solid var(--w,var(--accent));outline-offset:2px}
+.ppsize{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.ppsheethead{margin:16px 0 4px}
+.ppsheet{display:block;max-width:100%;max-height:320px;width:auto;height:auto;outline:1px solid var(--line)}
+.demo .ppgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5%;width:62%;padding:4%;border-radius:3px;background:#fff}
+.demo .ppgrid .pic{aspect-ratio:7/9;border-radius:1px}
+@media (prefers-reduced-motion:no-preference){.grid a:is(:hover,.play) .demo .ppgrid .pic{animation-name:popsize}.grid a:is(:hover,.play) .demo .ppgrid .pic:nth-child(2n){animation-delay:.3s}}
+.turnhead{display:flex;justify-content:space-between;align-items:baseline}
+.turnhead output{font:700 14px/1 var(--mono);color:var(--ink)}
+#turn{width:100%;margin:6px 0 0}
+.ticknums{display:flex;justify-content:space-between;margin:2px -6px 0}
+.ticknums button{min-width:30px;min-height:28px;padding:2px 4px;border:0;background:none;color:var(--mute);font:12px/1 var(--mono)}
+.ticknums button.mid{font-weight:700;color:var(--ink)}
+.ticknums button.on{color:var(--on);background:var(--w,var(--accent));border-radius:5px}
+.kindpick{display:flex;gap:8px;border:0;padding:0;margin:8px 0 0}
+.kindpick legend{font-weight:700;margin-bottom:6px;padding:0}
+.kindpick label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;cursor:pointer}
+.kindpick label:has(input:checked){border-color:var(--w,var(--accent));background:color-mix(in srgb,var(--w,var(--accent)) 20%,var(--bg))}
+.ppedit canvas.still{cursor:default}
+/* Signature maker */
+.sigpad{position:relative;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.sigpad canvas{display:block;width:100%;height:auto;aspect-ratio:7/3;touch-action:none;cursor:crosshair;position:relative;z-index:1}
+.sigline{position:absolute;left:8%;right:8%;top:72%;border-top:1.5px dashed #c9c4b8}
+.sigline::before{content:"x";position:absolute;left:-18px;top:-22px;font:700 18px/1 var(--mono);color:#b5ae9f}
+.padhint{position:absolute;left:0;right:0;top:44%;text-align:center;color:#b5ae9f;font-size:15px;pointer-events:none}
+.sigview{display:grid;place-items:center;min-height:90px;padding:14px;border-radius:10px;background:repeating-conic-gradient(#e7e3da 0 25%,#fff 0 50%) 0 0/18px 18px}
+.sigview canvas{display:block;max-width:100%;height:auto}
+.fontlist{display:grid;gap:6px;margin:8px 0}
+.fontpick{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;margin:0}
+.fontpick:has(input:checked){border-color:var(--w,var(--accent));background:color-mix(in srgb,var(--w,var(--accent)) 18%,var(--bg))}
+.fontsample{font-size:24px;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.inkpick{display:flex;gap:8px;margin:8px 0}
+.inkpick label{flex:1;display:flex;align-items:center;gap:6px;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;font-size:13px;cursor:pointer;margin:0}
+.inkpick label:has(input:checked){border-color:var(--w,var(--accent))}
+.inkpick input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.inkpick span{width:16px;height:16px;border-radius:50%}
+.inkpick input[type=color]{width:22px;height:22px;padding:0;border:0;background:none}
+.demo .sigdemo{position:relative;width:74%;height:auto;overflow:visible}
+.demo .sigdemo path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.grid a:is(:hover,.play) .demo .sigdemo path{animation-name:sigdraw}}
+@keyframes sigdraw{0%{stroke-dashoffset:600}55%,100%{stroke-dashoffset:0}}
