@@ -5,6 +5,10 @@ import { extractSound } from '../lib/extractSound.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { fitsAsIs } from '../lib/fitsAsIs.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
+import { ffVideoArgs } from '../lib/ffVideoArgs.js';
+import { ffAudioArgs } from '../lib/ffAudioArgs.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -60,20 +64,43 @@ $('files').addEventListener('change', async () => {
   if (srcUrl) URL.revokeObjectURL(srcUrl);
   if (!file) { $('stagehint').hidden = false; $('vview').hidden = true; return; }
   $('info').textContent = 'Reading the video...';
-  if (!('VideoDecoder' in window)) { $('info').textContent = 'This browser cannot convert videos. Use a current Chrome, Edge, Safari, or Firefox.'; return; }
-  try { info = await videoInfo(file); } catch (e) { $('info').textContent = /unsupported|format/i.test(e.message) ? 'This file type cannot be read here. MOV, MP4, WebM, and MKV work.' : e.message; return; }
+  const cannot = why => { $('info').textContent = why; $('howrow').hidden = true; $('bitraterow').hidden = $('format').value !== 'mp3'; useEngine(why); };
+  if (!('VideoDecoder' in window)) return cannot('This browser cannot convert videos on its own.');
+  try { info = await videoInfo(file); } catch (e) { return cannot(/unsupported|format/i.test(e.message) ? `The browser's own video tools cannot read this file type (${formatBytes(file.size)}).` : e.message); }
   $('info').textContent = `${info.width} x ${info.height}, ${Math.round(info.fps)} fps, ${time(info.duration)}, ${name(info.videoCodec)} video${info.hasAudio ? `, ${name(info.audioCodec)} sound` : ', no sound'}, ${formatBytes(file.size)}`;
   srcUrl = URL.createObjectURL(file); $('srcvideo').src = srcUrl;
   $('stagehint').hidden = true; $('vview').hidden = false; $('outbox').hidden = true;
   estimate();
 });
 
+// Shows the result beside the original, with its download row.
+function show(blob, ext, detail, started) {
+  resultItem($('out').appendChild(el('li')), blob, `${file.name.replace(/\.[^.]+$/, '')}.${ext}`, `${detail}, ${formatBytes(blob.size)}, made in ${time((performance.now() - started) / 1000)}`, { from: file.size });
+  if (outUrl) URL.revokeObjectURL(outUrl);
+  outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outvideo').classList.toggle('audioonly', ext === 'mp3');
+  $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
+  $('outcap').textContent = `${{ mp4: 'MP4', mp3: 'MP3', webm: 'WebM' }[ext]}, ${formatBytes(blob.size)}`;
+}
+
+// The browser cannot convert this one on its own (AVI, WMV, FLV, an old browser...): offer the full engine. MP4 is H.264 and AAC, which plays everywhere.
+function useEngine(why) {
+  offerFfmpeg($('out'), why, async opts => {
+    const format = $('format').value, started = performance.now();
+    const ext = format === 'webm' ? 'webm' : format, type = { mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg' }[ext];
+    const args = format === 'mp3' ? ffAudioArgs({ bitrate: +$('bitrate').value })
+      : format === 'webm' ? ['-i', 'IN', '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '34', '-deadline', 'realtime', '-cpu-used', '8', '-c:a', 'libopus', '-b:a', '128k', 'OUT']
+      : ffVideoArgs({ crf: 21, audioBitrate: 160000 });
+    const blob = await runFfmpeg(file, args, { ...opts, out: 'out.' + ext, type });
+    show(blob, ext, `${{ mp4: 'MP4 (H.264)', webm: 'WebM (VP9)', mp3: `MP3, ${+$('bitrate').value / 1000} kbps` }[ext]}, made with the full engine`, started);
+  });
+}
+
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
-  if (!info) { out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
+  if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   if (p.format === 'mp3' && !info.hasAudio) { out.textContent = 'This video has no sound, so there is nothing to make an MP3 from.'; return; }
-  if (p.format !== 'mp3' && !p.copyVideo && !info.canDecode) { out.textContent = `This browser cannot read the ${name(info.videoCodec)} video in this file, so it cannot re-encode it. Try Keep the video as it is, or another browser.`; return; }
+  if (p.format !== 'mp3' && !p.copyVideo && !info.canDecode) return useEngine(`This browser cannot read the ${name(info.videoCodec)} video in this file on its own, so it cannot re-encode it. Pick Keep the video as it is, or use the full engine.`);
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0; label.textContent = 'Starting...';
   const progress = share => {
     $('bar').value = share;
@@ -81,7 +108,6 @@ $('go').addEventListener('click', async () => {
     label.textContent = `${Math.round(share * 100)}%${left > 1 ? `, about ${time(left)} left` : ''}`;
   };
   try {
-    const base = file.name.replace(/\.[^.]+$/, '');
     let blob, detail;
     if (p.format === 'mp3') {
       job = extractSound(file, { bitrate: p.bitrate }, progress);
@@ -91,13 +117,9 @@ $('go').addEventListener('click', async () => {
       const r = await job.done; blob = r.blob;
       detail = `${p.format === 'webm' ? 'WebM' : 'MP4'}, ${info.width} x ${info.height}, ${time(info.duration)}, ${r.copied ? 'copied, nothing lost' : 're-encoded'}${r.lostSound ? ', without sound (this browser cannot make it)' : ''}`;
     }
-    const ext = p.format === 'webm' ? 'webm' : p.format;
-    resultItem(out.appendChild(el('li')), blob, `${base}.${ext}`, `${detail}, ${formatBytes(blob.size)}, made in ${time((performance.now() - started) / 1000)}`, { from: file.size });
-    if (outUrl) URL.revokeObjectURL(outUrl);
-    outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outvideo').classList.toggle('audioonly', p.format === 'mp3');
-    $('outbox').hidden = false; $('outcap').textContent = `${{ mp4: 'MP4', mp3: 'MP3', webm: 'WebM' }[ext]}, ${formatBytes(blob.size)}`;
+    show(blob, p.format === 'webm' ? 'webm' : p.format, detail, started);
   } catch (e) {
-    out.textContent = /cancel|stopp?ed/i.test(e.message || e) ? 'Stopped.' : (e.message || String(e));
+    if (/cancel|stopp?ed/i.test(e.message || e)) out.textContent = 'Stopped.'; else useEngine(e.message || String(e));
   }
   job = null; go.disabled = false; $('progress').hidden = true;
 });

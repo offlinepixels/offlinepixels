@@ -5,6 +5,9 @@ import { extractSound } from '../lib/extractSound.js';
 import { partPicker } from '../lib/partPicker.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
+import { ffAudioArgs } from '../lib/ffAudioArgs.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -41,7 +44,10 @@ $('files').addEventListener('change', async () => {
   if (srcUrl) URL.revokeObjectURL(srcUrl);
   if (!file) { $('stagehint').hidden = false; $('vview').hidden = true; return; }
   $('info').textContent = 'Reading the file...';
-  try { info = await audioInfo(file); } catch (e) { $('info').textContent = /unsupported|format/i.test(e.message) ? 'This file type cannot be read here. MP4, MOV, WebM, and MKV work.' : e.message; return; }
+  try { info = await audioInfo(file); } catch (e) {
+    const why = /unsupported|format/i.test(e.message) ? `The browser's own tools cannot read this file type (${formatBytes(file.size)}).` : e.message;
+    $('info').textContent = why; return useEngine(why);
+  }
   if (!info.hasAudio) { $('info').textContent = 'This video has no sound, so there is nothing to take out.'; info = null; return; }
   const home = HOMES[info.codec];
   $('info').textContent = `${time(info.duration)}, ${home ? home[1] : (info.codec || 'sound').toUpperCase()} sound${info.bitrate ? ` ${Math.round(info.bitrate / 1000)} kbps` : ''}, ${formatBytes(file.size)}`;
@@ -55,9 +61,22 @@ $('files').addEventListener('change', async () => {
   part.reset(info.duration);
 });
 
+// The browser cannot read this sound on its own: offer the full engine, as MP3 or WAV (As it is becomes MP3).
+function useEngine(why) {
+  offerFfmpeg($('out'), why, async opts => {
+    const p = info ? plan() : { as: $('as').value, whole: true };
+    const as = p.as === 'wav' ? 'wav' : 'mp3', bitrate = +$('bitrate').value;
+    const blob = await runFfmpeg(file, ffAudioArgs({ as, bitrate, start: p.whole ? 0 : p.start, end: p.whole ? 0 : p.end }), { ...opts, out: 'out.' + as, type: as === 'wav' ? 'audio/wav' : 'audio/mpeg' });
+    resultItem($('out').appendChild(el('li')), blob, `${file.name.replace(/\.[^.]+$/, '')}.${as}`, `${as === 'mp3' ? `MP3, ${bitrate / 1000} kbps` : 'WAV, uncompressed'}, ${formatBytes(blob.size)}, made with the full engine`, { from: file.size });
+    if (outUrl) URL.revokeObjectURL(outUrl);
+    outUrl = URL.createObjectURL(blob); $('outaudio').src = outUrl; $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
+    $('outcap').textContent = `${as.toUpperCase()}, ${formatBytes(blob.size)}`;
+  });
+}
+
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
-  if (!info) { out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
+  if (!info) { if (file && !/no sound/.test($('info').textContent)) useEngine($('info').textContent); else out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0; label.textContent = 'Starting...';
   const progress = share => {
@@ -86,7 +105,7 @@ $('go').addEventListener('click', async () => {
     outUrl = URL.createObjectURL(blob); $('outaudio').src = outUrl; $('outbox').hidden = false;
     $('outcap').textContent = `${ext.toUpperCase()}, ${formatBytes(blob.size)}`;
   } catch (e) {
-    out.textContent = /cancel|stopp?ed/i.test(e.message || e) ? 'Stopped.' : (e.message || String(e));
+    if (/cancel|stopp?ed/i.test(e.message || e)) out.textContent = 'Stopped.'; else useEngine(e.message || String(e));
   }
   job = null; go.disabled = false; $('progress').hidden = true;
 });

@@ -5,6 +5,9 @@ import { keyFrameBefore } from '../lib/keyFrameBefore.js';
 import { partPicker } from '../lib/partPicker.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
+import { ffVideoArgs } from '../lib/ffVideoArgs.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -49,7 +52,10 @@ $('files').addEventListener('change', async () => {
   if (srcUrl) URL.revokeObjectURL(srcUrl);
   if (!file) { $('stagehint').hidden = false; $('vview').hidden = true; return; }
   $('info').textContent = 'Reading the video...';
-  try { info = await videoInfo(file); } catch (e) { $('info').textContent = /unsupported|format/i.test(e.message) ? 'This file type cannot be read here. MP4, MOV, WebM, and MKV work.' : e.message; return; }
+  try { info = await videoInfo(file); } catch (e) {
+    const why = /unsupported|format/i.test(e.message) ? `The browser's own video tools cannot read this file type. Type the start and end in seconds, then use the full engine.` : e.message;
+    $('info').textContent = why; $('soundrow').hidden = false; return useEngine(why);
+  }
   $('info').textContent = `${info.width} x ${info.height}, ${Math.round(info.fps)} fps, ${time(info.duration)}, ${formatBytes(file.size)}`;
   $('soundrow').hidden = !info.hasAudio;
   srcUrl = URL.createObjectURL(file); $('srcvideo').src = srcUrl;
@@ -57,12 +63,35 @@ $('files').addEventListener('change', async () => {
   part.reset(info.duration);
 });
 
+// Shows the cut beside the original, with its download row.
+function show(blob, name, detail) {
+  resultItem($('out').appendChild(el('li')), blob, name, `${detail}, ${formatBytes(blob.size)}`, { from: file.size });
+  if (outUrl) URL.revokeObjectURL(outUrl);
+  outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
+  $('outcap').textContent = `The cut, ${formatBytes(blob.size)}`;
+}
+
+// The browser's own tools cannot cut this one: offer the full engine with the same start, end, and settings.
+function useEngine(why) {
+  offerFfmpeg($('out'), why, async opts => {
+    const start = Math.max(0, +$('start').value || 0), end = +$('end').value > start ? +$('end').value : 0;
+    const exact = $('cut').value === 'exact', sound = $('sound').value === 'keep' || $('soundrow').hidden;
+    const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+    // Fast keeps the file kind and copies; Exact makes an MP4 that plays everywhere.
+    const args = exact ? ffVideoArgs({ start, end, crf: 20, audioBitrate: sound ? 160000 : 0 })
+      : [...(start ? ['-ss', String(start)] : []), ...(end ? ['-to', String(end)] : []), '-i', 'IN', '-map', '0', ...(sound ? [] : ['-an']), '-c', 'copy', 'OUT'];
+    const outExt = exact ? 'mp4' : ext;
+    const blob = await runFfmpeg(file, args, { ...opts, out: 'out.' + outExt, type: exact ? 'video/mp4' : file.type || 'video/' + outExt });
+    show(blob, `${file.name.replace(/\.[^.]+$/, '')}-cut.${outExt}`, `From ${time(start)}${end ? ` to ${time(end)}` : ' to the end'}, ${exact ? 're-encoded' : 'copied, nothing lost'}${sound ? '' : ', no sound'}, made with the full engine`);
+  });
+}
+
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
-  if (!info) { out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
+  if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   if (p.length < 0.1) { out.textContent = 'The end has to come after the start.'; return; }
-  if (p.exact && !info.canDecode) { out.textContent = 'This browser cannot read this video, so it cannot re-encode it. Pick Fast, or try another browser.'; return; }
+  if (p.exact && !info.canDecode) return useEngine('This browser cannot read this video on its own, so it cannot re-encode it. Pick Fast, or use the full engine.');
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0; label.textContent = 'Starting...';
   try {
     job = trimVideo(file, { start: p.start, end: p.end, exact: p.exact, sound: p.sound, videoBitrate: p.videoBitrate }, share => {
@@ -72,12 +101,9 @@ $('go').addEventListener('click', async () => {
     });
     const { blob, ext } = await job.done;
     const name = `${file.name.replace(/\.[^.]+$/, '')}-cut.${ext}`;
-    resultItem(out.appendChild(el('li')), blob, name, `${time(p.length)} from ${time(p.start)}, ${p.exact ? 're-encoded' : 'copied, nothing lost'}${p.sound || !info.hasAudio ? '' : ', no sound'}, ${formatBytes(blob.size)}`, { from: file.size });
-    if (outUrl) URL.revokeObjectURL(outUrl);
-    outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false;
-    $('outcap').textContent = `The cut, ${formatBytes(blob.size)}`;
+    show(blob, name, `${time(p.length)} from ${time(p.start)}, ${p.exact ? 're-encoded' : 'copied, nothing lost'}${p.sound || !info.hasAudio ? '' : ', no sound'}`);
   } catch (e) {
-    out.textContent = /cancel|stopp?ed/i.test(e.message || e) ? 'Stopped.' : (e.message || String(e));
+    if (/cancel|stopp?ed/i.test(e.message || e)) out.textContent = 'Stopped.'; else useEngine(e.message || String(e));
   }
   job = null; go.disabled = false; $('progress').hidden = true;
 });

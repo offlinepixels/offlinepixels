@@ -3,12 +3,17 @@ import { videoInfo } from '../lib/videoInfo.js';
 import { compressVideo } from '../lib/compressVideo.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
+import { ffVideoArgs } from '../lib/ffVideoArgs.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const MB = 1024 * 1024;
 // Bits for each pixel of each frame: enough for H.264 to look good, fine, or just acceptable.
 const BPP = { high: 0.09, balanced: 0.055, small: 0.03 };
+// The same three qualities for the full engine (ffmpeg's x264, lower is sharper).
+const CRF = { high: 23, balanced: 27, small: 31 };
 let file = null, info = null, job = null, srcUrl = null, outUrl = null;
 
 const time = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -58,11 +63,12 @@ $('files').addEventListener('change', async () => {
   if (srcUrl) URL.revokeObjectURL(srcUrl);
   if (!file) { $('stagehint').hidden = false; $('vview').hidden = true; return; }
   $('info').textContent = 'Reading the video...';
-  if (!('VideoEncoder' in window)) { $('info').textContent = 'This browser cannot make video files. Use a current Chrome, Edge, Safari, or Firefox.'; return; }
-  try { info = await videoInfo(file); } catch (e) { $('info').textContent = /unsupported|format/i.test(e.message) ? 'This file type cannot be read here. MP4, MOV, WebM, and MKV work.' : e.message; return; }
-  if (!info.canDecode) { $('info').textContent = `This browser cannot read the ${info.videoCodec || 'video'} inside this file. Try another browser.`; info = null; return; }
-  $('info').textContent = `${info.width} x ${info.height}, ${Math.round(info.fps)} fps, ${time(info.duration)}, ${formatBytes(file.size)}`;
   srcUrl = URL.createObjectURL(file); $('srcvideo').src = srcUrl;
+  const cannot = why => { $('info').textContent = why; useEngine(why); };
+  if (!('VideoEncoder' in window)) return cannot('This browser cannot make video files on its own.');
+  try { info = await videoInfo(file); } catch (e) { return cannot(/unsupported|format/i.test(e.message) ? `The browser's own video tools cannot read this file type (${formatBytes(file.size)}).` : e.message); }
+  if (!info.canDecode) { const codec = { hevc: 'HEVC (H.265)', av1: 'AV1', vp9: 'VP9' }[info.videoCodec] || 'video'; info = null; return cannot(`This browser cannot read the ${codec} inside this file on its own.`); }
+  $('info').textContent = `${info.width} x ${info.height}, ${Math.round(info.fps)} fps, ${time(info.duration)}, ${formatBytes(file.size)}`;
   // Sizes bigger than the video are left out of the list.
   const short = Math.min(info.width, info.height);
   for (const o of $('res').options) o.hidden = !!o.value && +o.value >= short;
@@ -71,9 +77,30 @@ $('files').addEventListener('change', async () => {
   settings();
 });
 
+// Shows the finished video beside the original, with its download row.
+function show(blob, name, detail, started) {
+  resultItem($('out').appendChild(el('li')), blob, name, `${detail}, ${formatBytes(blob.size)}, made in ${time((performance.now() - started) / 1000)}`, { from: file.size });
+  if (outUrl) URL.revokeObjectURL(outUrl);
+  outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
+  $('outsize').textContent = formatBytes(blob.size);
+}
+
+// The browser's own encoder cannot do this one: offer the full engine with the same settings.
+function useEngine(why) {
+  offerFfmpeg($('out'), why, async opts => {
+    const started = performance.now(), dur = info?.duration || $('srcvideo').duration;
+    const audioBitrate = { keep: 128000, small: 64000, none: 0 }[$('audio').value];
+    const bySize = $('aim').value === 'size' && dur > 0 && isFinite(dur);
+    const videoBitrate = bySize ? Math.max(60000, Math.max(0.2, +$('target').value || 10) * MB * 8 * 0.93 / dur - audioBitrate) : 0;
+    const blob = await runFfmpeg(file, ffVideoArgs({ short: +$('res').value || 0, fps: +$('fps').value || 0, crf: CRF[$('quality').value], videoBitrate, audioBitrate }), opts);
+    const odd = $('aim').value === 'size' && !bySize ? ', at Balanced quality (this browser cannot read the length the size aim needs)' : '';
+    show(blob, `${file.name.replace(/\.[^.]+$/, '')}-small.mp4`, `MP4 (H.264), made with the full engine${odd}`, started);
+  });
+}
+
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
-  if (!info) { out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
+  if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now();
   go.disabled = true; $('progress').hidden = false; $('bar').value = 0;
   const label = $('progress').querySelector('span');
@@ -101,12 +128,9 @@ $('go').addEventListener('click', async () => {
     p.width = size.width; p.height = size.height;
     if (shrunk) $('out').dataset.note = `To fit ${formatBytes(target)}, the picture was made smaller: ${size.width} x ${size.height}.`; else delete $('out').dataset.note;
     const ext = blob.type === 'video/webm' ? 'webm' : 'mp4', name = `${file.name.replace(/\.[^.]+$/, '')}-small.${ext}`;
-    resultItem(out.appendChild(el('li')), blob, name, `${p.width} x ${p.height}, ${time(info.duration)}, ${formatBytes(blob.size)}, made in ${time((performance.now() - started) / 1000)}${out.dataset.note ? `. ${out.dataset.note}` : ''}`, { from: file.size });
-    if (outUrl) URL.revokeObjectURL(outUrl);
-    outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false;
-    $('outsize').textContent = formatBytes(blob.size);
+    show(blob, name, `${p.width} x ${p.height}, ${time(info.duration)}${out.dataset.note ? `. ${out.dataset.note}` : ''}`, started);
   } catch (e) {
-    out.textContent = /cancel|stopp?ed/i.test(e.message || e) ? 'Stopped.' : (e.message || String(e));
+    if (/cancel|stopp?ed/i.test(e.message || e)) out.textContent = 'Stopped.'; else useEngine(e.message || String(e));
   }
   job = null; go.disabled = false; $('progress').hidden = true;
 });

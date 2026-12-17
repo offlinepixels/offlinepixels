@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Screen Recorder, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Record your screen, a window, or a tab with sound and microphone, saved as MP4. No install, no watermark, no time limit. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Screen Recorder, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Record your screen, a window, or a tab with sound and microphone, saved as MP4. No install, no watermark, no time limit. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/screen-recorder/">
+<meta property="og:url" content="https://offlinepixels.com/screen-recorder/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Screen recorder","description":"Record your screen, a window, or a tab with sound and microphone, saved as MP4. No install, no watermark, no time limit. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a desktop browser that can share the screen","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Record the whole screen, one window, or one tab","Tab or computer sound, and your microphone, mixed together","Pause and resume","Time and file size shown while recording","MP4 (H.264 and AAC) that plays everywhere","Send the recording to Trim video or Compress video","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark, no time limit"],"url":"https://offlinepixels.com/screen-recorder/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a time limit or a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. Record as long as you like; the time and the file size grow as you go, so you can see how big it is getting. There is no watermark and no sign up. The recording is held in the browser's memory until you save it, so very long recordings need a computer with plenty of memory."}},{"@type":"Question","name":"Can it record sound?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you share a tab, Chrome and Edge can include the tab's sound; when you share the whole screen on Windows or ChromeOS, they can include the computer's sound. Tick Microphone to add your voice too; both are mixed into one track. Safari and Firefox can record the microphone but not the screen's sound."}},{"@type":"Question","name":"Does it work on phones?","acceptedAnswer":{"@type":"Answer","text":"No. Phone browsers do not let web pages record the screen. Use a computer with Chrome, Edge, Firefox, or Safari. Phones have their own screen recorder in the quick settings."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Video","item":"https://offlinepixels.com/#video"},{"@type":"ListItem","position":3,"name":"Screen recorder","item":"https://offlinepixels.com/screen-recorder/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w53">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#video">Video</a> / Screen recorder</p>
+<h1>Screen recorder</h1>
+<p class="lead">Record your whole screen, one window, or one browser tab, with its sound and your microphone. Show a bug, make a quick how-to, or keep a meeting. No app to install.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your recording never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<p class="estnote" id="cannot" hidden>This browser cannot record the screen. Phones do not allow it; on a computer, use Chrome, Edge, Firefox, or Safari.</p>
+<label class="tickline"><input type="checkbox" id="tabsound" checked> Sound from the tab or screen</label>
+<label class="tickline"><input type="checkbox" id="mic"> Microphone (your voice)</label>
+<div class="row2">
+<label>Frame rate
+<select id="fps">
+<option value="15">15 (small, for slides)</option>
+<option value="30" selected>30</option>
+<option value="60">60 (smooth, for games)</option>
+</select></label>
+<label>Quality
+<select id="quality">
+<option value="sharp">Sharp</option>
+<option value="balanced" selected>Balanced</option>
+<option value="small">Small file</option>
+</select></label>
+</div>
+<div class="sidego"><button id="go">Start recording</button></div>
+<div class="recbar" id="recbar" hidden><button type="button" id="pause">Pause</button><button type="button" id="stoprec" class="recstop">Stop and save</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Press Start recording, then pick what to share in your browser's window: a whole screen, one window, or a tab. To record a tab's sound, pick the tab and keep Share tab audio on.</p>
+<div id="live" hidden>
+<p class="reclive"><span class="recdot" id="recdot"></span> Recording <b id="rectime">0:00</b> <span id="recsize"></span><span id="soundstate"></span></p>
+<video id="livevideo" class="livevideo" autoplay muted playsinline></video>
+</div>
+<figure id="outbox" hidden><figcaption id="outcap"></figcaption><video id="outvideo" class="livevideo" controls playsinline preload="metadata"></video>
+<div class="trimbar"><button type="button" id="totrim">Trim it</button><button type="button" id="tocompress">Compress it</button></div></figure>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">Keep this tab open while recording; you can work in other windows and tabs. Stopping from the browser's own "Stop sharing" bar saves the recording too.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w48" href="/trim-video/">Trim video</a></li>
+<li><a class="w52" href="/compress-video/">Compress video</a></li>
+<li><a class="w54" href="/video-to-gif/">Video to GIF</a></li>
+</ul>
+</section>
+<section>
+<h2>How to record your screen</h2>
+<ol class="steps">
+<li>Choose the sound: the tab or screen sound, your microphone, or both.</li>
+<li>Press Start recording and pick a screen, window, or tab in your browser's window, then press Share.</li>
+<li>Do what you want to show. Pause when you need a break; the time and size count up as you go.</li>
+<li>Press Stop and save, play it back, and download it, or send it to Trim video or Compress video.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Screen recordings show your email, files, and chats. Most online recorders send them to their servers. Here your browser records the screen and its own video encoder makes the file on your device, so nothing is sent anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Is there a time limit or a watermark?</h3>
+<p>No. Record as long as you like; the time and the file size grow as you go, so you can see how big it is getting. There is no watermark and no sign up. The recording is held in the browser's memory until you save it, so very long recordings need a computer with plenty of memory.</p>
+<h3>Can it record sound?</h3>
+<p>Yes. When you share a tab, Chrome and Edge can include the tab's sound; when you share the whole screen on Windows or ChromeOS, they can include the computer's sound. Tick Microphone to add your voice too; both are mixed into one track. Safari and Firefox can record the microphone but not the screen's sound.</p>
+<h3>Does it work on phones?</h3>
+<p>No. Phone browsers do not let web pages record the screen. Use a computer with Chrome, Edge, Firefox, or Safari. Phones have their own screen recorder in the quick settings.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initScreenRecorder.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

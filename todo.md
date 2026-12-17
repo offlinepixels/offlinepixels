@@ -75,7 +75,7 @@ Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and lo
 - [x] 8 Video to GIF (done), MP4 to MP3 (done), MOV to MP4 (done), MP3 to MP4 (done), Extract audio (done), Video to text with Chrome on-device speech (done), trim video (done)
 - [ ] 9 Image to text (OCR, Tesseract.js)
 - [ ] 10 Remove background (AI, optional)
-- [ ] 11 Screen recorder
+- [x] 11 Screen recorder
 - [ ] 12 QR code generator and reader
 - [x] 13 Add text to image (text on photo mode in the quote and meme maker, with its own page)
 - [x] 14 Passport photo maker (country sizes, print sheet)

@@ -967,6 +967,10 @@ ol#list li::before{content:counter(fl) ".";min-width:1.4em;font-weight:700;color
 /* PDF to images: picked pages outlined in the tool color, the rest faded. */
 .imggrid li.chosen canvas{outline:3px solid var(--w,var(--accent))}
 .imggrid li.skip canvas{opacity:.4}
+.ffoffer{display:block;padding:12px;border:1px dashed var(--line);border-radius:8px;list-style:none}
+.ffoffer p{margin:0 0 10px}
+.ffoffer small{display:block;margin-top:8px;color:var(--mute)}
+.ffoffer .progress{margin:0}
 .progress{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:13px}
 .progress progress{flex:1;min-width:140px;margin:0}
 .progress button{font-size:13px;padding:5px 12px;min-height:0}
@@ -1313,6 +1317,17 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 .scriptbox{display:block;font-weight:700}
 .scriptbox textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;line-height:1.55;font-family:inherit;color:var(--ink);resize:vertical}
 .heard{min-height:1.4em;margin:6px 0 0;color:var(--mute);font-style:italic}
+.recbar{display:flex;gap:8px;margin-top:12px}
+.recbar button{flex:1}
+.recbar .recstop{background:#c62f2f;color:#fff}
+.reclive{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-weight:600}
+.reclive b{font:700 18px/1 var(--mono)}
+.reclive #recsize{color:var(--mute);font-weight:400}
+.recdot{width:12px;height:12px;border-radius:50%;background:#d32f2f}
+.recdot.off{background:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.recdot:not(.off){animation:recblink 1.2s steps(2,start) infinite}}
+@keyframes recblink{to{visibility:hidden}}
+.livevideo{display:block;width:100%;max-height:60vh;border-radius:8px;background:#000}
 .trimbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 .trimbar button{padding:7px 11px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}
 .trimbar button:hover{border-color:var(--w,var(--accent))}
