@@ -1275,3 +1275,19 @@ ul#out li.zipslot,ul#out li.listwrap{border:0;padding:0;background:none}
 #trot{width:100%}
 .demo .txtdemo{position:relative;font:900 clamp(18px,4.2vw,30px)/1 Georgia,"Times New Roman",serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;rotate:-6deg}
 @media (prefers-reduced-motion:no-preference){.grid a:is(:hover,.play) .demo .txtdemo{animation-name:popsize}}
+/* Video tools */
+.demo .playmark{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(14,14,17,.72);outline:2px solid rgba(255,255,255,.85)}
+.demo .playmark::after{content:"";position:absolute;left:18px;top:14px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.estbox{padding:14px 16px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line)}
+.estline{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0;font-size:15px}
+.estline b{font-size:22px;letter-spacing:-.01em}
+.estarrow{color:var(--mute)}
+.estdetail{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.estnote{margin:8px 0 0;font-size:13px;color:#9a3412}
+.vpair{display:grid;gap:12px;margin-top:12px}
+@media (min-width:720px){.vpair:has(#outbox:not([hidden])){grid-template-columns:1fr 1fr}}
+.vpair figure{margin:0}
+.vpair figcaption{font-size:13px;font-weight:700;margin-bottom:4px}
+.vpair video{display:block;width:100%;max-height:60vh;border-radius:8px;background:#000}
+.targets{margin:4px 0 0;justify-content:flex-start;gap:6px}
+.targets button{border:1.5px solid var(--line);border-radius:6px;color:var(--ink);padding:4px 8px}

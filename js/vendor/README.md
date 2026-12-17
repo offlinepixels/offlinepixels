@@ -15,6 +15,8 @@ Copied from npm (checksums verified against the registry) so the site never depe
 | @jsquash/avif | 2.1.1 | Apache-2.0 (libavif, BSD-2-Clause) | convert image: AVIF output, `avif/avif_enc.js` and `avif/avif_enc.wasm` (single-thread build) |
 | qrcode-generator | 2.0.4 | MIT (license in the file header) | send to another device: draws the QR codes, `qrcode.mjs` |
 | jsQR (jsqr) | 1.4.0 | Apache-2.0 | send to another device: reads QR codes with the camera where the browser has no BarcodeDetector, `jsQR.js` |
+| mediabunny | 1.66.8 | MPL-2.0 | compress video and the other video tools: reads MP4, MOV, WebM, MKV and writes MP4 or WebM with the browser's own encoder (WebCodecs). `mediabunny.min.mjs`, loaded only on video pages |
+| @mediabunny/mp3-encoder | 1.66.8 | MPL-2.0 | MP3 output for the video tools. Patched: its `from"mediabunny"` import points to `./mediabunny.min.mjs` (no build step); redo when updating |
 | Fonts (Google Fonts, latin subset woff2) | fetched 2026-12-16 | SIL OFL 1.1 (`fonts/OFL.txt`), Permanent Marker Apache-2.0 | watermark image: text fonts. Montserrat, Roboto, Roboto Mono, Playfair Display, Merriweather, Oswald, Bebas Neue, Anton, Abril Fatface, Cinzel, Lobster, Pacifico, Dancing Script, Great Vibes, Caveat, Permanent Marker. Loaded only when the font drawer opens (`js/lib/watermarkFonts.js`) |
 
 pdfjs: only build/pdf.min.mjs, build/pdf.worker.min.mjs, cmaps, standard_fonts, iccs and the image decoder wasm files are kept. The QuickJS form scripting engine is left out because pages are only rendered.

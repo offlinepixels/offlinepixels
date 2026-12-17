@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Compress Video, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Make a video smaller for email or chat apps. See the new size before you start, and pick a size in MB or a quality. Free, and nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Compress Video, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Make a video smaller for email or chat apps. See the new size before you start, and pick a size in MB or a quality. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/compress-video/">
+<meta property="og:url" content="https://offlinepixels.com/compress-video/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compress video","description":"Make a video smaller for email or chat apps. See the new size before you start, and pick a size in MB or a quality. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with WebCodecs","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["The new file size shows before you start","Aim for a file size in MB, or for a quality","Smaller picture size, lower frame rate, smaller or no sound","Uses the device's own video encoder","Progress, time left, and Stop","MP4 (H.264) output that plays almost everywhere","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/compress-video/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"Your device does the work with its own video encoder, so it depends on the device and on how long and sharp the video is. Progress and the time left show while it works. Keep the page open until it is done; Stop ends it at any time."}},{"@type":"Question","name":"Can I make it fit a size limit?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose A file size and press 10, 25, 50, or 100 MB, or type your own. The quality is worked out from the video's length, and if the first try comes out a little over, it is made again a bit smaller. Long videos squeezed very small look blocky, so pick a smaller picture size for them."}},{"@type":"Question","name":"Which videos work?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV (including iPhone videos), WebM, and MKV that your browser can play. The new file is an MP4 with H.264 video, which plays almost everywhere; a browser that cannot make H.264 saves a WebM instead. Older formats such as AVI and WMV are not supported yet."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Video","item":"https://offlinepixels.com/#video"},{"@type":"ListItem","position":3,"name":"Compress video","item":"https://offlinepixels.com/compress-video/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w39">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#video">Video</a> / Compress video</p>
+<h1>Compress video</h1>
+<p class="lead">Make a video small enough to email, send in a chat app, or upload. You see the new file size before anything starts, and your device's own video encoder does the work.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your video never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Video (choose or drop here) <input type="file" id="files" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv"> <span id="info"></span></label>
+<label>Aim for
+<select id="aim">
+<option value="quality">A quality</option>
+<option value="size">A file size</option>
+</select></label>
+<label id="qualityrow">Quality
+<select id="quality">
+<option value="high">High (a little smaller)</option>
+<option value="balanced" selected>Balanced</option>
+<option value="small">Small file (softer picture)</option>
+</select></label>
+<div id="targetrow" hidden>
+<label>File size (MB) <input type="number" id="target" min="0.2" max="4000" step="0.1" value="25"></label>
+<div class="ticknums targets" id="targets"><button type="button" data-mb="10">10 MB</button><button type="button" data-mb="25">25 MB</button><button type="button" data-mb="50">50 MB</button><button type="button" data-mb="100">100 MB</button></div>
+</div>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Picture and sound</b><span>Size, frame rate, and sound</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Picture size
+<select id="res">
+<option value="">Keep as it is</option>
+<option value="1080">1080p (Full HD)</option>
+<option value="720">720p (HD)</option>
+<option value="480">480p</option>
+<option value="360">360p</option>
+</select></label>
+<div class="row2">
+<label>Frame rate
+<select id="fps">
+<option value="">Keep</option>
+<option value="30">30 fps</option>
+<option value="24">24 fps</option>
+<option value="15">15 fps</option>
+</select></label>
+<label>Sound
+<select id="audio">
+<option value="keep">Keep (128 kbps)</option>
+<option value="small">Smaller (64 kbps)</option>
+<option value="none">Remove</option>
+</select></label>
+</div>
+</details>
+<div class="sidego"><button id="go">Compress video</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a video. The new file size shows here before anything starts.</p>
+<div id="vview" hidden>
+<div class="estbox" aria-live="polite">
+<p class="estline"><span id="estfrom"></span> <span class="estarrow" aria-hidden="true">&rarr;</span> <b id="estto"></b> <span id="estshare" class="sizechg"></span></p>
+<p id="estdetail" class="estdetail"></p>
+<p id="estnote" class="estnote" hidden></p>
+</div>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
+<div class="vpair">
+<figure><figcaption>Original</figcaption><video id="srcvideo" controls playsinline preload="metadata"></video></figure>
+<figure id="outbox" hidden><figcaption>Compressed, <span id="outsize"></span></figcaption><video id="outvideo" controls playsinline preload="metadata"></video></figure>
+</div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">The size shown first is an estimate worked out from the video's length; the real file size shows when it is done. Keep this page open while it works.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+<li><a class="w34" href="/share-files/">Share between devices</a></li>
+<li><a class="w17" href="/create-zip/">Create ZIP</a></li>
+</ul>
+</section>
+<section>
+<h2>How to compress a video</h2>
+<ol class="steps">
+<li>Choose or drop a video: MP4, MOV, WebM, or MKV.</li>
+<li>Aim for a quality, or for a file size such as 25 MB. The new size shows right away.</li>
+<li>To go smaller, pick a smaller picture size, a lower frame rate, or less sound.</li>
+<li>Press Compress video, wait for it to finish, watch the result next to the original, and download it.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Videos are big and personal, and most compressors upload them first. Here your browser reads the file and your device's own video encoder makes the new one, so nothing is sent anywhere and there is no upload to wait for. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How long does it take?</h3>
+<p>Your device does the work with its own video encoder, so it depends on the device and on how long and sharp the video is. Progress and the time left show while it works. Keep the page open until it is done; Stop ends it at any time.</p>
+<h3>Can I make it fit a size limit?</h3>
+<p>Yes. Choose A file size and press 10, 25, 50, or 100 MB, or type your own. The quality is worked out from the video's length, and if the first try comes out a little over, it is made again a bit smaller. Long videos squeezed very small look blocky, so pick a smaller picture size for them.</p>
+<h3>Which videos work?</h3>
+<p>MP4, MOV (including iPhone videos), WebM, and MKV that your browser can play. The new file is an MP4 with H.264 video, which plays almost everywhere; a browser that cannot make H.264 saves a WebM instead. Older formats such as AVI and WMV are not supported yet.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initCompressVideo.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>
