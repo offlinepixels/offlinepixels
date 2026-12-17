@@ -39,6 +39,7 @@ Key facts:
 - [Magic resize](https://offlinepixels.com/magic-resize/): Turn one photo and a headline into every social media size at once: Instagram, Story, YouTube, X, LinkedIn, Pinterest. Free, and nothing is uploaded.
 - [Quote and meme maker](https://offlinepixels.com/quote-maker/): Make quote cards and memes for Instagram, Stories, and WhatsApp status. Ready themes or your own photo, every social size at once. Nothing is uploaded.
 - [Compress video](https://offlinepixels.com/compress-video/): Make a video smaller for free: see the new size before starting, aim for a file size in MB or a quality, with smaller picture size, frame rate, or sound. Uses the device's own video encoder. Nothing is uploaded.
+- [Video to GIF](https://offlinepixels.com/video-to-gif/): Turn part of a video into an animated GIF for free: pick start and end, width, frames a second, speed, and loop, and see the GIF size first. Nothing is uploaded.
 
 ## Image converters
 

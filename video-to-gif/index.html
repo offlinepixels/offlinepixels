@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Video to GIF, Free, No Upload | OfflinePixels</title>
+<meta name="description" content="Turn part of a video into an animated GIF. Pick the start, end, width, and speed, and see the size before you start. Free, and nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Video to GIF, Free, No Upload | OfflinePixels">
+<meta property="og:description" content="Turn part of a video into an animated GIF. Pick the start, end, width, and speed, and see the size before you start. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/video-to-gif/">
+<meta property="og:url" content="https://offlinepixels.com/video-to-gif/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Video to GIF","description":"Turn part of a video into an animated GIF. Pick the start, end, width, and speed, and see the size before you start. Free, and nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with WebCodecs","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Pick the start and end, or set them from where the video is playing","The GIF size shows before you start","Width, frames a second, speed, and loop","Smaller GIFs: unchanged pixels are left out of each frame","Progress and Stop","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/video-to-gif/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long can the GIF be?","acceptedAnswer":{"@type":"Answer","text":"Up to 1500 frames, which is 100 seconds at 15 frames a second. GIFs get big fast, so a few seconds at 480 pixels wide is best for chat apps. The size shows before you start, and changes as you change the settings."}},{"@type":"Question","name":"Why is the GIF bigger than the video?","acceptedAnswer":{"@type":"Answer","text":"GIF is a very old format that stores every frame as a picture, while video formats are made to squeeze moving pictures. Here, pixels that did not change are left out of each frame, which helps a lot. A shorter part, a smaller width, or fewer frames a second helps most."}},{"@type":"Question","name":"Which videos work?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV (including iPhone videos), WebM, and MKV that your browser can play. The sound is left out, since GIFs have no sound. Older formats such as AVI and WMV are not supported yet."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Video","item":"https://offlinepixels.com/#video"},{"@type":"ListItem","position":3,"name":"Video to GIF","item":"https://offlinepixels.com/video-to-gif/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w36">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#video">Video</a> / Video to GIF</p>
+<h1>Video to GIF</h1>
+<p class="lead">Turn a moment from a video into an animated GIF that plays anywhere, with no sound and no play button. Pick the part, the width, and the speed, and see how big it will be first.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your video never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Video (choose or drop here) <input type="file" id="files" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv"> <span id="info"></span></label>
+<div class="row2 timepair">
+<label>Start (seconds) <input type="number" id="start" min="0" step="0.1" value="0"></label>
+<label>End (seconds) <input type="number" id="end" min="0" step="0.1" value="5"></label>
+</div>
+<label>Width
+<select id="width">
+<option value="320">320 pixels (small)</option>
+<option value="480" selected>480 pixels</option>
+<option value="640">640 pixels</option>
+<option value="800">800 pixels</option>
+<option value="">Same as the video</option>
+</select></label>
+<div class="row2">
+<label>Frames a second
+<select id="fps">
+<option value="8">8 (choppy, small)</option>
+<option value="10">10</option>
+<option value="12">12</option>
+<option value="15" selected>15</option>
+<option value="20">20</option>
+<option value="25">25 (smooth)</option>
+</select></label>
+<label>Quality
+<select id="quality">
+<option value="high">High</option>
+<option value="balanced" selected>Balanced</option>
+<option value="small">Small file</option>
+</select></label>
+</div>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Speed and loop</b><span>Faster, slower, or play once</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div class="row2">
+<label>Speed
+<select id="speed">
+<option value="0.5">Half speed</option>
+<option value="1" selected>Normal</option>
+<option value="1.5">1.5 times</option>
+<option value="2">2 times</option>
+<option value="4">4 times</option>
+</select></label>
+<label>Play
+<select id="loop">
+<option value="forever">Over and over</option>
+<option value="once">Once</option>
+</select></label>
+</div>
+</details>
+<div class="sidego"><button id="go">Make GIF</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a video. You can pick the part to use, and the GIF size shows here before anything starts.</p>
+<div id="vview" hidden>
+<div class="estbox" aria-live="polite">
+<p class="estline"><span id="estfrom"></span> <span class="estarrow" aria-hidden="true">&rarr;</span> <b id="estto"></b> <span id="estshare" class="sizechg"></span></p>
+<p id="estdetail" class="estdetail"></p>
+<p id="estnote" class="estnote" hidden></p>
+</div>
+<div id="progress" class="progress" hidden><progress id="bar" max="1" value="0"></progress><span></span> <button type="button" id="stop">Stop</button></div>
+<div class="vpair">
+<figure><figcaption>Video</figcaption><video id="srcvideo" controls playsinline preload="metadata" muted></video>
+<div class="trimbar"><button type="button" id="setstart">Start here</button><button type="button" id="setend">End here</button><button type="button" id="playpart">Play the part</button><span id="cliplen"></span></div></figure>
+<figure id="outbox" hidden><figcaption>GIF, <span id="outsize"></span></figcaption><img id="outgif" alt="The GIF made from the video"></figure>
+</div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<p class="note">Pause the video where the GIF should start and press Start here, then do the same with End here. The size shown first is worked out from a few frames; the real size shows when it is done.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w39" href="/compress-video/">Compress video</a></li>
+<li><a class="w38" href="/add-text-to-image/">Add text to image</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to make a GIF from a video</h2>
+<ol class="steps">
+<li>Choose or drop a video: MP4, MOV, WebM, or MKV.</li>
+<li>Pick the part to use: type the start and end, or pause the video and press Start here and End here.</li>
+<li>Pick the width and frames a second. The GIF size shows right away, so you can make it smaller before you start.</li>
+<li>Press Make GIF, watch it next to the video, and download it.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Most video to GIF sites upload your video and make the GIF on their server. Here your browser reads the video, your device decodes the frames, and the GIF is put together on the page, so nothing is sent anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How long can the GIF be?</h3>
+<p>Up to 1500 frames, which is 100 seconds at 15 frames a second. GIFs get big fast, so a few seconds at 480 pixels wide is best for chat apps. The size shows before you start, and changes as you change the settings.</p>
+<h3>Why is the GIF bigger than the video?</h3>
+<p>GIF is a very old format that stores every frame as a picture, while video formats are made to squeeze moving pictures. Here, pixels that did not change are left out of each frame, which helps a lot. A shorter part, a smaller width, or fewer frames a second helps most.</p>
+<h3>Which videos work?</h3>
+<p>MP4, MOV (including iPhone videos), WebM, and MKV that your browser can play. The sound is left out, since GIFs have no sound. Older formats such as AVI and WMV are not supported yet.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initVideoToGif.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

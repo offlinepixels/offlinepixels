@@ -72,7 +72,7 @@ Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and lo
 - [ ] 5 Batch editing (chain resize, compress, watermark, convert, rename; recipes)
 - [ ] 6 Compress PDF to a target size (pages to JPG; keep text option)
 - [x] 7 Video compressor with live size estimate (Mediabunny and WebCodecs, not ffmpeg.wasm)
-- [ ] 8 Video to GIF, MP4 to MP3, trim video
+- [ ] 8 Video to GIF (done), MP4 to MP3, trim video
 - [ ] 9 Image to text (OCR, Tesseract.js)
 - [ ] 10 Remove background (AI, optional)
 - [ ] 11 Screen recorder
