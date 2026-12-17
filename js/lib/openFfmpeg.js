@@ -6,7 +6,8 @@ let wasm = null, engine = null;
 async function download(onDownload) {
   const res = await fetch(new URL('ffmpeg-core.wasm', base));
   if (!res.ok) throw new Error('The video engine could not be loaded. Check the connection and try again.');
-  const total = +res.headers.get('content-length') || 0, parts = [];
+  // A compressed download reports its packed size, so the total is only shown when it is the real one.
+  const packed = res.headers.get('content-encoding'), total = packed ? 0 : +res.headers.get('content-length') || 0, parts = [];
   let got = 0;
   for (const reader = res.body.getReader(); ;) {
     const { done, value } = await reader.read();

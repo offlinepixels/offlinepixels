@@ -13,7 +13,7 @@ export function trimVideo(file, { start, end, exact = false, sound = true, video
     const webm = !exact && !fitsAsIs('mp4', 'video', video.codec) && fitsAsIs('webm', 'video', video.codec);
     const format = webm ? 'webm' : 'mp4', copyVideo = !exact && fitsAsIs(format, 'video', video.codec);
     const vcodec = copyVideo ? null : await mb.getFirstEncodableVideoCodec(['avc', 'vp9'], { width: video.displayWidth, height: video.displayHeight });
-    if (!copyVideo && !vcodec) throw new Error('This browser cannot make video files. Try a current Chrome, Edge, Safari, or Firefox.');
+    if (!copyVideo && !vcodec) throw new Error('This browser cannot make video files on its own.');
     // The sound is copied when it fits; otherwise it is re-encoded (or left out if this browser cannot).
     const copyAudio = audio && fitsAsIs(format, 'audio', audio.codec);
     const acodec = sound && audio && !copyAudio ? await mb.getFirstEncodableAudioCodec(webm ? ['opus'] : ['aac', 'opus']) : null;

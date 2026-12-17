@@ -7,7 +7,7 @@ export function compressVideo(file, { width, height, fps, videoBitrate, audioBit
   const done = (async () => {
     const mb = await openMediabunny();
     const vcodec = await mb.getFirstEncodableVideoCodec(['avc', 'vp9', 'av1'], { width, height, bitrate: videoBitrate });
-    if (!vcodec) throw new Error('This browser cannot make video files. Try a current Chrome, Edge, Safari, or Firefox.');
+    if (!vcodec) throw new Error('This browser cannot make video files on its own.');
     const mp4 = vcodec === 'avc', acodec = audioBitrate ? await mb.getFirstEncodableAudioCodec(mp4 ? ['aac', 'opus'] : ['opus', 'vorbis'], { bitrate: audioBitrate }) : null;
     const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
     // A browser that cannot read the sound (some cannot read AAC) copies it as it is instead of dropping it.

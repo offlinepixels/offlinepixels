@@ -3,6 +3,9 @@ import { recordScreen } from '../lib/recordScreen.js';
 import { stashFiles } from '../lib/stashFiles.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
+import { ffVideoArgs } from '../lib/ffVideoArgs.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -35,6 +38,13 @@ async function finish(error) {
     if (outUrl) URL.revokeObjectURL(outUrl);
     outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false; $('stagehint').hidden = true;
     $('outcap').textContent = `Your recording, ${formatBytes(blob.size)}`;
+    // This browser could only make WebM: offer an MP4, which phones and editors take more readily.
+    if (ext === 'webm') offerFfmpeg(out, 'This browser recorded a WebM. Most browsers and VLC play it; for iPhones, Windows apps, and editors, make it an MP4.', async opts => {
+      const mp4 = await runFfmpeg(lastFile, ffVideoArgs({ crf: 23, audioBitrate: hasSound ? 128000 : 0 }), opts);
+      lastFile = new File([mp4], `${name}.mp4`, { type: 'video/mp4' });
+      resultItem(out.appendChild(el('li')), mp4, `${name}.mp4`, `MP4 (H.264), ${formatBytes(mp4.size)}, made with the full engine`);
+      URL.revokeObjectURL(outUrl); outUrl = URL.createObjectURL(mp4); $('outvideo').src = outUrl;
+    }, { label: 'Make it an MP4', add: true });
     if (error) out.prepend(el('p', { className: 'estnote', textContent: `The recording stopped early (${error.message || error}); what was recorded is saved.` }));
   } catch (e) { out.textContent = `The recording could not be saved: ${e.message || e}`; }
 }
@@ -55,7 +65,8 @@ $('go').addEventListener('click', async () => {
     if (!rec) return;
     const s = rec.seconds(), size = rec.size();
     $('rectime').textContent = time(s);
-    $('recsize').textContent = `${formatBytes(size)}${s > 10 ? `, about ${formatBytes(size / s * 60)} a minute` : ''}`;
+    // The built-in recorder some browsers fall back to may hand over nothing until the end.
+    $('recsize').textContent = size ? `${formatBytes(size)}${s > 10 ? `, about ${formatBytes(size / s * 60)} a minute` : ''}` : '';
     $('recdot').classList.toggle('off', rec.paused);
   }, 500);
 });

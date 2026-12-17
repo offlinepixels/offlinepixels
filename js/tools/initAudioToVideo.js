@@ -4,6 +4,8 @@ import { audioToVideo } from '../lib/audioToVideo.js';
 import { drawStillFrame } from '../lib/drawStillFrame.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -45,8 +47,9 @@ $('files').addEventListener('change', async () => {
   if (srcUrl) URL.revokeObjectURL(srcUrl);
   if (!file) { $('stagehint').hidden = false; $('vview').hidden = true; return; }
   $('info').textContent = 'Reading the file...';
-  if (!('AudioDecoder' in window) || !('VideoEncoder' in window)) { $('info').textContent = 'This browser cannot make videos. Use a current Chrome, Edge, Safari, or Firefox.'; return; }
-  try { info = await audioInfo(file); } catch (e) { $('info').textContent = /unsupported|format/i.test(e.message) ? 'This file type cannot be read here. MP3, M4A, WAV, OGG, and FLAC work.' : e.message; return; }
+  const cannot = why => { $('info').textContent = why; if (!$('title').value) $('title').value = file.name.replace(/\.[^.]+$/, ''); useEngine(why); };
+  if (!('AudioDecoder' in window) || !('VideoEncoder' in window)) return cannot('This browser cannot make videos on its own.');
+  try { info = await audioInfo(file); } catch (e) { return cannot(/unsupported|format/i.test(e.message) ? `The browser's own tools cannot read this file type (${formatBytes(file.size)}).` : e.message); }
   if (!info.hasAudio) { $('info').textContent = 'There is no sound in this file.'; info = null; return; }
   $('info').textContent = `${time(info.duration)}, ${(info.codec || 'sound').toUpperCase()}${info.bitrate ? ` ${Math.round(info.bitrate / 1000)} kbps` : ''}, ${formatBytes(file.size)}`;
   srcUrl = URL.createObjectURL(file); $('srcaudio').src = srcUrl;
@@ -60,9 +63,31 @@ $('files').addEventListener('change', async () => {
   draw();
 });
 
+// Shows the finished video with its download row.
+function show(blob, detail, started) {
+  const [w, h] = FRAMES[$('frame').value];
+  const name = `${($('title').value.trim() || file.name.replace(/\.[^.]+$/, '')).replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'video'}.mp4`;
+  resultItem($('out').appendChild(el('li')), blob, name, `MP4, ${w} x ${h}${detail}, ${formatBytes(blob.size)}, made in ${time((performance.now() - started) / 1000)}`);
+  if (outUrl) URL.revokeObjectURL(outUrl);
+  outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false;
+  $('outcap').textContent = `MP4, ${formatBytes(blob.size)}`;
+}
+
+// The browser cannot make this on its own: the full engine joins the same frame (drawn here) with the sound.
+function useEngine(why) {
+  $('stagehint').hidden = true; $('vview').hidden = false; draw();
+  offerFfmpeg($('out'), why, async opts => {
+    if ($('picture').value === 'own' && !own) throw new Error('Choose your picture first, or pick another background.');
+    draw();
+    const started = performance.now(), frame = await new Promise(r => $('frameview').toBlob(r, 'image/png'));
+    const args = ['-loop', '1', '-framerate', '5', '-i', 'frame.png', '-i', 'IN', '-map', '0:v', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '28', '-pix_fmt', 'yuv420p', '-g', '50', '-c:a', 'aac', '-b:a', String(AUDIO), '-shortest', '-fflags', '+shortest', '-max_interleave_delta', '100M', '-movflags', '+faststart', 'OUT'];
+    show(await runFfmpeg(file, args, { ...opts, files: { 'frame.png': frame } }), ', made with the full engine', started);
+  });
+}
+
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
-  if (!info) { out.textContent = file ? $('info').textContent : 'Choose a sound file first.'; return; }
+  if (!info) { if (file && !/no sound/.test($('info').textContent)) useEngine($('info').textContent); else out.textContent = file ? $('info').textContent : 'Choose a sound file first.'; return; }
   if ($('picture').value === 'own' && !own) { out.textContent = 'Choose your picture first, or pick another background.'; return; }
   draw();
   const go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
@@ -73,14 +98,9 @@ $('go').addEventListener('click', async () => {
       const spent = (performance.now() - started) / 1000, left = share > 0.05 ? spent / share - spent : 0;
       label.textContent = `${Math.round(share * 100)}%${left > 1 ? `, about ${time(left)} left` : ''}`;
     });
-    const blob = await job.done, [w, h] = FRAMES[$('frame').value];
-    const name = `${($('title').value.trim() || file.name.replace(/\.[^.]+$/, '')).replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'video'}.mp4`;
-    resultItem(out.appendChild(el('li')), blob, name, `MP4, ${w} x ${h}, ${time(info.duration)}, ${formatBytes(blob.size)}, made in ${time((performance.now() - started) / 1000)}`);
-    if (outUrl) URL.revokeObjectURL(outUrl);
-    outUrl = URL.createObjectURL(blob); $('outvideo').src = outUrl; $('outbox').hidden = false;
-    $('outcap').textContent = `MP4, ${formatBytes(blob.size)}`;
+    show(await job.done, `, ${time(info.duration)}`, started);
   } catch (e) {
-    out.textContent = /cancel|stopp?ed/i.test(e.message || e) ? 'Stopped.' : (e.message || String(e));
+    if (/cancel|stopp?ed/i.test(e.message || e)) out.textContent = 'Stopped.'; else useEngine(e.message || String(e));
   }
   job = null; go.disabled = false; $('progress').hidden = true;
 });

@@ -6,6 +6,8 @@ import { quantize } from '../vendor/gifenc.esm.js';
 import { formatBytes } from '../lib/formatBytes.js';
 import { resultItem } from '../lib/resultItem.js';
 import { partPicker } from '../lib/partPicker.js';
+import { offerFfmpeg } from '../lib/offerFfmpeg.js';
+import { runFfmpeg } from '../lib/runFfmpeg.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -75,9 +77,10 @@ $('files').addEventListener('change', async () => {
   if (srcUrl) URL.revokeObjectURL(srcUrl);
   if (!file) { $('stagehint').hidden = false; $('vview').hidden = true; return; }
   $('info').textContent = 'Reading the video...';
-  if (!('VideoDecoder' in window)) { $('info').textContent = 'This browser cannot read video frames. Use a current Chrome, Edge, Safari, or Firefox.'; return; }
-  try { info = await videoInfo(file); } catch (e) { $('info').textContent = /unsupported|format/i.test(e.message) ? 'This file type cannot be read here. MP4, MOV, WebM, and MKV work.' : e.message; return; }
-  if (!info.canDecode) { $('info').textContent = `This browser cannot read the ${info.videoCodec || 'video'} inside this file. Try another browser.`; info = null; return; }
+  const cannot = why => { $('info').textContent = why; useEngine(why); };
+  if (!('VideoDecoder' in window)) return cannot('This browser cannot read video frames on its own. Type the start and end in seconds, then use the full engine.');
+  try { info = await videoInfo(file); } catch (e) { return cannot(/unsupported|format/i.test(e.message) ? `The browser's own video tools cannot read this file type. Type the start and end in seconds, then use the full engine.` : e.message); }
+  if (!info.canDecode) { const codec = { hevc: 'HEVC (H.265)', av1: 'AV1', vp9: 'VP9' }[info.videoCodec] || 'video'; info = null; return cannot(`This browser cannot read the ${codec} inside this file on its own. Type the start and end in seconds, then use the full engine.`); }
   $('info').textContent = `${info.width} x ${info.height}, ${Math.round(info.fps)} fps, ${secs(info.duration)}, ${formatBytes(file.size)}`;
   srcUrl = URL.createObjectURL(file); $('srcvideo').src = srcUrl;
   // Widths bigger than the video are left out of the list.
@@ -87,9 +90,24 @@ $('files').addEventListener('change', async () => {
   part.reset(info.duration, 5);
 });
 
+// The browser cannot read this video's frames on its own: offer the full engine with the same width, frames, speed, and colors.
+function useEngine(why) {
+  offerFfmpeg($('out'), why, async opts => {
+    const start = Math.max(0, +$('start').value || 0), end = +$('end').value > start ? +$('end').value : 0;
+    const fps = +$('fps').value, speed = +$('speed').value, q = QUALITY[$('quality').value], width = +$('width').value || 0;
+    const filter = `${speed !== 1 ? `setpts=PTS/${speed},` : ''}fps=${fps}${width ? `,scale='min(iw,${width})':-2:flags=lanczos` : ''},split[a][b];[a]palettegen=max_colors=${q.colors + 1}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`;
+    const args = [...(start ? ['-ss', String(start)] : []), ...(end ? ['-to', String(end)] : []), '-i', 'IN', '-an', '-vf', filter, '-frames:v', String(MAX_FRAMES), '-loop', $('loop').value === 'forever' ? '0' : '-1', 'OUT'];
+    const blob = await runFfmpeg(file, args, { ...opts, out: 'out.gif', type: 'image/gif' });
+    resultItem($('out').appendChild(el('li')), blob, `${file.name.replace(/\.[^.]+$/, '')}.gif`, `${fps} frames a second, ${formatBytes(blob.size)}, made with the full engine`);
+    if (outUrl) URL.revokeObjectURL(outUrl);
+    outUrl = URL.createObjectURL(blob); $('outgif').src = outUrl; $('outbox').hidden = false; $('vview').hidden = false; $('stagehint').hidden = true;
+    $('outsize').textContent = formatBytes(blob.size);
+  });
+}
+
 $('go').addEventListener('click', async () => {
   const out = $('out'); out.textContent = '';
-  if (!info) { out.textContent = file ? $('info').textContent : 'Choose a video first.'; return; }
+  if (!info) { if (file) useEngine($('info').textContent); else out.textContent = 'Choose a video first.'; return; }
   const p = plan(), go = $('go'), started = performance.now(), label = $('progress').querySelector('span');
   busy = true; stopped = false; estimateRun++; go.disabled = true; $('progress').hidden = false; $('bar').value = 0;
   try {
@@ -110,7 +128,7 @@ $('go').addEventListener('click', async () => {
     outUrl = URL.createObjectURL(blob); $('outgif').src = outUrl; $('outbox').hidden = false;
     $('outsize').textContent = formatBytes(blob.size);
   } catch (e) {
-    out.textContent = /stopp?ed|cancel/i.test(e.message || e) ? 'Stopped.' : (e.message || String(e));
+    if (/stopp?ed|cancel/i.test(e.message || e)) out.textContent = 'Stopped.'; else useEngine(e.message || String(e));
   }
   busy = false; go.disabled = false; $('progress').hidden = true;
   settings();

@@ -18,7 +18,7 @@ export function convertVideo(file, { format = 'mp4', everywhere = false, videoBi
     const keepAudio = !audio || fitsAsIs(format, 'audio', audio.codec, everywhere);
     const vcodec = keepVideo ? null : await mb.getFirstEncodableVideoCodec(SAFE[format].video, { width: video.displayWidth, height: video.displayHeight });
     const acodec = keepAudio ? null : await mb.getFirstEncodableAudioCodec(SAFE[format].audio);
-    if (!keepVideo && !vcodec) throw new Error(`This browser cannot make ${format === 'webm' ? 'WebM' : 'H.264'} video. Try a current Chrome, Edge, Safari, or Firefox.`);
+    if (!keepVideo && !vcodec) throw new Error(`This browser cannot make ${format === 'webm' ? 'WebM' : 'H.264'} video on its own.`);
     conversion = await mb.Conversion.init({
       input, output, showWarnings: false,
       video: keepVideo ? {} : { codec: vcodec, bitrate: videoBitrate || mb.QUALITY_HIGH, forceTranscode: true, keyFrameInterval: 4 },

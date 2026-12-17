@@ -16,7 +16,7 @@ export function audioToVideo(file, canvas, { audioBitrate = 192000, fps = 5 } = 
       const duration = sound ? sound.duration : await input.computeDuration();
       const vcodec = await mb.getFirstEncodableVideoCodec(['avc'], { width: canvas.width, height: canvas.height });
       const acodec = await mb.getFirstEncodableAudioCodec(['aac', 'opus'], { bitrate: audioBitrate, numberOfChannels: sound ? Math.min(2, track.numberOfChannels) : track.numberOfChannels, sampleRate: sound ? 44100 : track.sampleRate });
-      if (!vcodec || !acodec) throw new Error('This browser cannot make MP4 files. Try a current Chrome, Edge, Safari, or Firefox.');
+      if (!vcodec || !acodec) throw new Error('This browser cannot make MP4 files on its own.');
       const output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
       // A still picture: the frames between key frames cost a few bytes each, so a key frame every 10 seconds keeps long recordings small and seeking still quick.
       const video = new mb.CanvasSource(canvas, { codec: vcodec, bitrate: 1_500_000, keyFrameInterval: 10 });
