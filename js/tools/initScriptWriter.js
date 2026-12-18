@@ -10,6 +10,7 @@ import * as ex from '../scriptwriter/exporter.js';
 import { createPeer, makeClock } from '../scriptwriter/peer.js';
 import { track } from '../lib/track.js';
 import { addFullScreen } from '../lib/addFullScreen.js';
+import { growToFit } from '../lib/growToFit.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -349,6 +350,8 @@ function blockCard(b, i) {
     oninput: (e) => { b.directorNote = e.target.value; stampBlock(b); persist(false); broadcast(); },
   });
   dirTa.value = b.directorNote || '';
+  // Phones: each box grows with its text, so only the page scrolls.
+  const fits = [scriptTa, visTa, dirTa].map(growToFit);
 
   const pinIn = el('input', {
     type: 'text', inputmode: 'decimal', placeholder: 'auto',
@@ -371,7 +374,7 @@ function blockCard(b, i) {
   if (hasNotes) wrap.classList.add('notes-on');
   const notesToggle = el('button', {
     class: 'btn btn-sm btn-ghost notes-toggle',
-    onclick: () => wrap.classList.toggle('notes-on'),
+    onclick: () => { wrap.classList.toggle('notes-on'); fits.forEach((f) => f()); },
   }, 'Notes');
 
   wrap.append(

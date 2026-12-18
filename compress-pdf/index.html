@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Compress PDF to 200 KB or 1 MB, No Upload | OfflinePixels</title>
+<meta name="description" content="Make a PDF smaller, or under a size like 100 KB, 200 KB, or 1 MB for an upload form. Keep the text or shrink it all. Your PDF is never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Compress PDF to 200 KB or 1 MB, No Upload | OfflinePixels">
+<meta property="og:description" content="Make a PDF smaller, or under a size like 100 KB, 200 KB, or 1 MB for an upload form. Keep the text or shrink it all. Your PDF is never uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/compress-pdf/">
+<meta property="og:url" content="https://offlinepixels.com/compress-pdf/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compress PDF","description":"Make a PDF smaller, or under a size like 100 KB, 200 KB, or 1 MB for an upload form. Keep the text or shrink it all. Your PDF is never uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Compress to a size: 100 KB, 200 KB, 500 KB, 1 MB, 2 MB, or your own","Keep text: shrink only the photos and scans","Smallest: every page as a picture","Black and white for scanned documents","Many PDFs at once, download all as ZIP","Stop at any time","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/compress-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I compress a PDF to 200 KB or 1 MB?","acceptedAnswer":{"@type":"Answer","text":"Pick Under 200 KB or Under 1 MB (or Under a size I type) and press Compress PDF. The tool tries stronger settings until the file fits and keeps the best looking one that does. If Keep text cannot get that small, switch to Smallest, and tick Black and white for scans."}},{"@type":"Question","name":"Which should I pick, Keep text or Smallest?","acceptedAnswer":{"@type":"Answer","text":"Keep text when the PDF was made on a computer (a letter, a report, an invoice): the words stay sharp and searchable, and only its photos shrink. Smallest when the PDF is a scan or full of photos: each page becomes one compressed picture, which gives the biggest savings."}},{"@type":"Question","name":"Why did my PDF barely get smaller?","acceptedAnswer":{"@type":"Answer","text":"With Keep text, only JPEG photos inside the PDF can shrink. A PDF of plain text is usually small already, and some PDFs store their pictures in other ways. Smallest works on any PDF."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Compress PDF","item":"https://offlinepixels.com/compress-pdf/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w56">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Compress PDF</p>
+<h1>Compress PDF</h1>
+<p class="lead">Make a PDF smaller, or make it fit a size limit like 200 KB or 1 MB for an upload form. Keep the text and shrink only the photos and scans inside, or turn every page into a picture for the smallest file.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your PDFs never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>PDF files (choose or drop here) <input type="file" id="files" accept="application/pdf,.pdf" multiple> <span id="info"></span></label>
+<p class="choosehead">How should it be made smaller?</p>
+<div class="modechips" role="group" aria-label="How to compress">
+<button type="button" class="modechip" data-mode="text" aria-pressed="true"><b>Keep text</b><span>Shrinks the photos and scans inside. Text stays sharp and can still be selected.</span></button>
+<button type="button" class="modechip" data-mode="pictures" aria-pressed="false"><b>Smallest</b><span>Every page becomes a picture. Best for scans and big files; text can no longer be selected.</span></button>
+</div>
+<div class="cprow">
+<label>How small
+<select id="level">
+<option value="light">A little (best quality)</option>
+<option value="medium" selected>Medium</option>
+<option value="strong">A lot (lower quality)</option>
+<option value="2000">Under 2 MB</option>
+<option value="1000">Under 1 MB</option>
+<option value="500">Under 500 KB</option>
+<option value="200">Under 200 KB</option>
+<option value="100">Under 100 KB</option>
+<option value="own">Under a size I type</option>
+</select></label>
+<label id="ownrow" hidden>Size in KB <input type="number" id="own" min="20" max="100000" value="300"></label>
+</div>
+<label class="tickline"><input type="checkbox" id="gray"> Black and white (much smaller for scanned letters and forms)</label>
+<button id="go">Compress PDF</button> <button type="button" id="stop" hidden>Stop</button>
+<p id="progress" class="mknote" aria-live="polite"></p>
+</div>
+<ul id="out"></ul>
+<p class="note">For a size limit (an upload form that takes at most 1 MB, for example), pick it under How small: the tool tries stronger settings until the file fits, and keeps the best quality that does.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w27" href="/merge-pdf/">Merge PDF</a></li>
+<li><a class="w28" href="/split-pdf/">Split PDF</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to compress a PDF</h2>
+<ol class="steps">
+<li>Choose one or more PDF files.</li>
+<li>Pick Keep text for documents you want to search and copy from, or Smallest for scans and photos.</li>
+<li>Pick how small: a little, medium, a lot, or a size limit like Under 1 MB.</li>
+<li>Press Compress PDF and download the smaller file.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>PDFs are bank statements, contracts, IDs, and medical letters. Most compress PDF sites need you to upload them to their server. Here the PDF is opened and rebuilt by your own browser, so it is never sent anywhere. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I compress a PDF to 200 KB or 1 MB?</h3>
+<p>Pick Under 200 KB or Under 1 MB (or Under a size I type) and press Compress PDF. The tool tries stronger settings until the file fits and keeps the best looking one that does. If Keep text cannot get that small, switch to Smallest, and tick Black and white for scans.</p>
+<h3>Which should I pick, Keep text or Smallest?</h3>
+<p>Keep text when the PDF was made on a computer (a letter, a report, an invoice): the words stay sharp and searchable, and only its photos shrink. Smallest when the PDF is a scan or full of photos: each page becomes one compressed picture, which gives the biggest savings.</p>
+<h3>Why did my PDF barely get smaller?</h3>
+<p>With Keep text, only JPEG photos inside the PDF can shrink. A PDF of plain text is usually small already, and some PDFs store their pictures in other ways. Smallest works on any PDF.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initCompressPdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

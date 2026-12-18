@@ -5,6 +5,8 @@ Copied from npm (checksums verified against the registry) so the site never depe
 | Library | Version | License | Used by |
 |---|---|---|---|
 | pdf-lib | 1.17.1 | MIT | merge, split, rotate PDF, images to PDF |
+| @cantoo/pdf-lib (as `pdf-lib-crypt.esm.min.js`) | 2.11.1 | MIT | protect and unlock PDF: a maintained pdf-lib fork that can encrypt (AES-256) and open password protected PDFs; loaded only on that page, the other PDF tools keep pdf-lib 1.17.1 |
+| tesseract.js + tesseract.js-core + @tesseract.js-data/eng (in `tesseract/`) | 7.0.0, 7.0.0, 1.0.0 (eng best_int) | Apache-2.0 (data MIT) | image to text: the LSTM engine builds only (plain, SIMD, relaxed SIMD; the worker picks one), loaded only when a picture is read |
 | pdfjs (pdfjs-dist) | 6.5.438 | Apache-2.0 | PDF to images |
 | fflate | 0.8.4 | MIT | ZIP tools, download all as ZIP |
 | heic-to | 1.6.7 | LGPL-3.0 (libheif 1.23.7) | HEIC photos in every image tool, `heic-to.js` is the `dist/csp` build (no eval). Safari decodes HEIC natively and skips it. Patched: an extra `heicImage(blob, index)` export decodes any top-level image and reports `count` and `primary` (search the file for `__heicImage` and `self.__count`); redo the patch when updating |

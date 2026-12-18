@@ -6,8 +6,15 @@ import { TEMPLATES, TEMPLATE_IDS, templateLabel } from '../newsletter/templates.
 import { stats } from '../newsletter/stats.js';
 import { track } from '../lib/track.js';
 import { addFullScreen } from '../lib/addFullScreen.js';
+import { growToFit, frameToFit } from '../lib/growToFit.js';
 
 const $ = (id) => document.getElementById(id);
+// Phones: the editor grows with its text instead of scrolling inside the page.
+// The editor and the preview grow to their full length at every width, so only the page scrolls.
+const ONE_COLUMN = 'all';
+const fitMd = growToFit($('md'), ONE_COLUMN);
+// Turning a phone or resizing the window across that width sizes the preview again (or hands it back to its pane).
+matchMedia(ONE_COLUMN).addEventListener('change', () => frameToFit($('preview'), ONE_COLUMN));
 const debounce = (fn, ms) => {
   let t;
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
@@ -93,6 +100,11 @@ function renderPreview() {
 
   const doc = $('preview').contentDocument;
   doc.open(); doc.write(html); doc.close();
+  // Phones: the frame grows to the email's full height, and again once its pictures have loaded.
+  // Text put in by code (a saved block, an opened issue, find and replace) always passes through here.
+  fitMd();
+  frameToFit($('preview'), ONE_COLUMN);
+  doc.defaultView?.addEventListener('load', () => frameToFit($('preview'), ONE_COLUMN));
 
   $('clipWarn').hidden = !out.clipped;
   return out;
@@ -1402,6 +1414,16 @@ $('wipe').addEventListener('click', async () => {
   await store.wipeEverything();
   $('wipemsg').textContent = 'Everything is deleted.';
   setTimeout(() => location.reload(), 900);
+});
+
+// Phones show the editor or the email, one at a time and full height, instead of squeezing both into one screen.
+document.querySelector('.nl-view').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-view]');
+  if (!b) return;
+  const pv = b.dataset.view === 'preview';
+  $('nlapp').classList.toggle('show-pv', pv);
+  for (const x of document.querySelectorAll('.nl-view [data-view]')) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }
+  if (pv) renderPreview();
 });
 
 addFullScreen($('nlapp'));

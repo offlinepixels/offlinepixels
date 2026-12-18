@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Photo to Sketch and Cartoon, No Upload | OfflinePixels</title>
+<meta name="description" content="Turn a photo into a pencil sketch, a color pencil drawing, a cartoon, or comic ink, right in your browser. No AI, no sign up, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Photo to Sketch and Cartoon, No Upload | OfflinePixels">
+<meta property="og:description" content="Turn a photo into a pencil sketch, a color pencil drawing, a cartoon, or comic ink, right in your browser. No AI, no sign up, nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/photo-to-sketch/">
+<meta property="og:url" content="https://offlinepixels.com/photo-to-sketch/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Photo to sketch and cartoon","description":"Turn a photo into a pencil sketch, a color pencil drawing, a cartoon, or comic ink, right in your browser. No AI, no sign up, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Pencil sketch","Color pencil drawing","Cartoon with flat colors and outlines","Black and white comic ink","Line strength and number of colors","Many photos at once, download all as ZIP","JPG, PNG, or WebP","iPhone HEIC photos","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/photo-to-sketch/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this use AI?","acceptedAnswer":{"@type":"Answer","text":"No. It uses the same steps an artist would fake in Photoshop: a blurred negative blended over the photo for pencil, and outlines found from changes in brightness over flat color bands for cartoon. That is why it works offline and in a second."}},{"@type":"Question","name":"Which photos work best?","acceptedAnswer":{"@type":"Answer","text":"Clear photos with a plain background: faces, pets, buildings. Busy or dark photos give busy drawings; lower Lines for those."}},{"@type":"Question","name":"Can I print it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick As big as the photo and PNG for the sharpest lines, then print it like any picture. Pencil and Comic ink print well on a black and white printer."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Photo to sketch and cartoon","item":"https://offlinepixels.com/photo-to-sketch/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w53">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Photo to sketch and cartoon</p>
+<h1>Photo to sketch and cartoon</h1>
+<p class="lead">Turn a photo into a pencil sketch, a color pencil drawing, a cartoon with flat colors and outlines, or black comic ink. Set how many lines it draws, then save it.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Photos (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple> <span id="info"></span></label>
+<label>Lines <input type="range" id="lines" min="0" max="100" value="50"> <output id="linesout">50</output><small>Fewer and lighter, or more and darker.</small></label>
+<label id="levelsrow" hidden>Colors <input type="range" id="levels" min="3" max="8" value="5"> <output id="levelsout">5</output><small>Fewer colors look more like a drawing.</small></label>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Save as</b><span>Size and format</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div class="row2"><label>Size (longer side)
+<select id="long">
+<option value="1600" selected>1600 px</option>
+<option value="2400">2400 px</option>
+<option value="0">As big as the photo</option>
+</select></label>
+<label>Format
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select></label></div>
+</details>
+<div class="sidego"><button id="go">Save</button></div>
+</aside>
+<div class="stage">
+<div class="mkbar" id="stylebar" hidden>
+<div class="mktools" role="group" aria-label="Style"><button type="button" data-style="pencil" aria-pressed="true">Pencil</button><button type="button" data-style="color" aria-pressed="false">Color pencil</button><button type="button" data-style="cartoon" aria-pressed="false">Cartoon</button><button type="button" data-style="ink" aria-pressed="false">Comic ink</button></div>
+<div class="mkedit"><button type="button" id="hold" aria-pressed="false">Show the photo</button></div>
+</div>
+<p class="stagehint" id="stagehint">Choose a photo. It shows here as a pencil sketch right away; pick another style above it to compare.</p>
+<div id="view" hidden>
+<div class="mkview"><canvas id="preview" aria-label="Preview of the drawing"></canvas></div>
+<div class="bulkrow ncnav" id="nav" hidden><button type="button" id="prev" aria-label="Previous photo">Previous</button> <span id="which"></span> <button type="button" id="next" aria-label="Next photo">Next</button></div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w16" href="/photo-filters/">Photo filters</a></li>
+<li><a class="w12" href="/adjust-image/">Adjust image</a></li>
+<li><a class="w14" href="/collage-maker/">Collage maker</a></li>
+</ul>
+</section>
+<section>
+<h2>How to turn a photo into a sketch</h2>
+<ol class="steps">
+<li>Choose one or more photos.</li>
+<li>Pick a style: Pencil, Color pencil, Cartoon, or Comic ink.</li>
+<li>Move Lines until it looks right. For Cartoon, fewer colors look more drawn.</li>
+<li>Save, or save them all as a ZIP.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Most photo to sketch sites send your photo to a server, often to an AI service. Here the drawing is worked out pixel by pixel by your own browser, so the photo never leaves your device. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Does this use AI?</h3>
+<p>No. It uses the same steps an artist would fake in Photoshop: a blurred negative blended over the photo for pencil, and outlines found from changes in brightness over flat color bands for cartoon. That is why it works offline and in a second.</p>
+<h3>Which photos work best?</h3>
+<p>Clear photos with a plain background: faces, pets, buildings. Busy or dark photos give busy drawings; lower Lines for those.</p>
+<h3>Can I print it?</h3>
+<p>Yes. Pick As big as the photo and PNG for the sharpest lines, then print it like any picture. Pencil and Comic ink print well on a black and white printer.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initPhotoToSketch.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Screenshot Markup: Arrows, Blur, No Upload | OfflinePixels</title>
+<meta name="description" content="Mark up a screenshot with arrows, boxes, numbered steps, text, highlight, and blur. Paste it in, copy it out. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Screenshot Markup: Arrows, Blur, No Upload | OfflinePixels">
+<meta property="og:description" content="Mark up a screenshot with arrows, boxes, numbered steps, text, highlight, and blur. Paste it in, copy it out. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/screenshot-markup/">
+<meta property="og:url" content="https://offlinepixels.com/screenshot-markup/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Screenshot markup","description":"Mark up a screenshot with arrows, boxes, numbered steps, text, highlight, and blur. Paste it in, copy it out. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Paste a screenshot with Ctrl+V or Cmd+V","Arrows, boxes, numbered steps, and text","Highlighter","Blur or cover passwords, names, and emails","Seven colors, three line sizes","Undo and redo","Copy the result to paste anywhere","PNG, JPG, or WebP","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/screenshot-markup/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I paste a screenshot?","acceptedAnswer":{"@type":"Answer","text":"Take the screenshot (Print Screen or Windows+Shift+S on Windows, Cmd+Shift+4 on a Mac, then Cmd+Ctrl+Shift+4 to copy it), then press Ctrl+V or Cmd+V anywhere on this page. On a phone, choose the screenshot from your photos."}},{"@type":"Question","name":"Can someone undo the blur?","acceptedAnswer":{"@type":"Answer","text":"Blur here replaces the area with big solid blocks made from the picture, so the text under it is gone from the saved file. For passwords and card numbers, Cover is safest: a solid box in the color you pick."}},{"@type":"Question","name":"Why does Copy picture not work?","acceptedAnswer":{"@type":"Answer","text":"Copying pictures needs a recent browser and a secure page. If your browser does not allow it, press Save and attach the file instead."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Photo editing","item":"https://offlinepixels.com/#edit"},{"@type":"ListItem","position":3,"name":"Screenshot markup","item":"https://offlinepixels.com/screenshot-markup/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w15">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#edit">Photo editing</a> / Screenshot markup</p>
+<h1>Screenshot markup</h1>
+<p class="lead">Paste a screenshot and point things out: arrows, boxes, numbered steps, text, a highlighter, and blur or cover for anything private. Then copy it straight into a chat or save it.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Screenshot (choose, drop, or paste with Ctrl+V) <input type="file" id="files" accept="image/*,.heic,.heif"> <span id="info"></span></label>
+<label>Line size
+<select id="size">
+<option value="0.6">Thin</option>
+<option value="1" selected>Medium</option>
+<option value="1.6">Thick</option>
+</select></label>
+<label id="textrow" hidden>Text to place <input type="text" id="text" value="Click here" maxlength="120"><small>Click the picture to place it. Changing this changes the last text you placed.</small></label>
+<details class="sidefold">
+<summary><span class="foldtitle"><b>Save as</b><span>Format</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Format
+<select id="format">
+<option value="image/png">PNG (sharp text)</option>
+<option value="image/jpeg">JPG (smaller)</option>
+<option value="image/webp">WebP</option>
+</select></label>
+</details>
+<div class="sidego"><button id="go">Save</button> <button type="button" id="copy">Copy picture</button></div>
+</aside>
+<div class="stage">
+<div class="mkbar" id="marksbar" hidden>
+<div class="mktools" role="group" aria-label="Mark"><button type="button" data-tool="arrow" aria-pressed="true">Arrow</button><button type="button" data-tool="box" aria-pressed="false">Box</button><button type="button" data-tool="step" aria-pressed="false">Steps</button><button type="button" data-tool="text" aria-pressed="false">Text</button><button type="button" data-tool="highlight" aria-pressed="false">Highlight</button><button type="button" data-tool="blur" aria-pressed="false">Blur</button><button type="button" data-tool="cover" aria-pressed="false">Cover</button></div>
+<div class="mkcolors" role="group" aria-label="Color"><button type="button" class="swatch" data-color="#e5322d" style="--c:#e5322d" aria-label="Red" title="Red" aria-pressed="true"></button><button type="button" class="swatch" data-color="#f6a531" style="--c:#f6a531" aria-label="Orange" title="Orange" aria-pressed="false"></button><button type="button" class="swatch" data-color="#ffd60a" style="--c:#ffd60a" aria-label="Yellow" title="Yellow" aria-pressed="false"></button><button type="button" class="swatch" data-color="#22a45d" style="--c:#22a45d" aria-label="Green" title="Green" aria-pressed="false"></button><button type="button" class="swatch" data-color="#2f6fed" style="--c:#2f6fed" aria-label="Blue" title="Blue" aria-pressed="false"></button><button type="button" class="swatch" data-color="#111111" style="--c:#111111" aria-label="Black" title="Black" aria-pressed="false"></button><button type="button" class="swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="White" title="White" aria-pressed="false"></button></div>
+<div class="mkedit"><button type="button" id="undo" disabled>Undo</button><button type="button" id="redo" disabled>Redo</button><button type="button" id="clear" disabled>Clear marks</button></div>
+</div>
+<p class="stagehint" id="stagehint">Choose a screenshot, drop it here, or paste it with Ctrl+V (Cmd+V on a Mac). Then drag on it to draw arrows, boxes, highlights, and blur.</p>
+<div class="mkview" id="view" hidden><canvas id="canvas" aria-label="Screenshot with your marks. Drag to draw."></canvas></div>
+<p class="mknote" id="note" hidden></p>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w49" href="/before-after/">Before and after maker</a></li>
+<li><a class="w38" href="/add-text-to-image/">Add text to image</a></li>
+<li><a class="w7" href="/crop-image/">Crop image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to mark up a screenshot</h2>
+<ol class="steps">
+<li>Take a screenshot and press Ctrl+V (Cmd+V on a Mac) on this page, or choose the file.</li>
+<li>Pick a mark and a color, then drag on the picture. Steps count up by themselves with each click.</li>
+<li>Use Blur or Cover on passwords, names, emails, and anything else private.</li>
+<li>Press Copy picture and paste it into a chat, email, or ticket, or Save it as a file.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Screenshots often show things nobody else should see: messages, emails, account numbers, the tabs you have open. Here the picture is drawn on and saved by your own browser, so the unblurred original never goes to a server. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I paste a screenshot?</h3>
+<p>Take the screenshot (Print Screen or Windows+Shift+S on Windows, Cmd+Shift+4 on a Mac, then Cmd+Ctrl+Shift+4 to copy it), then press Ctrl+V or Cmd+V anywhere on this page. On a phone, choose the screenshot from your photos.</p>
+<h3>Can someone undo the blur?</h3>
+<p>Blur here replaces the area with big solid blocks made from the picture, so the text under it is gone from the saved file. For passwords and card numbers, Cover is safest: a solid box in the color you pick.</p>
+<h3>Why does Copy picture not work?</h3>
+<p>Copying pictures needs a recent browser and a secure page. If your browser does not allow it, press Save and attach the file instead.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initScreenshotMarkup.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

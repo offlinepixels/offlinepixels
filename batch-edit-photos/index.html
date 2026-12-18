@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Batch Edit Photos: Resize, Rename, No Upload | OfflinePixels</title>
+<meta name="description" content="Resize, restyle, watermark, convert, compress, and rename many photos in one go, with recipes you can save. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Batch Edit Photos: Resize, Rename, No Upload | OfflinePixels">
+<meta property="og:description" content="Resize, restyle, watermark, convert, compress, and rename many photos in one go, with recipes you can save. Nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/batch-edit-photos/">
+<meta property="og:url" content="https://offlinepixels.com/batch-edit-photos/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Batch edit photos","description":"Resize, restyle, watermark, convert, compress, and rename many photos in one go, with recipes you can save. Nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Resize to a longest side","Color looks: black and white, warm, vivid, and more","Text watermark on every photo","JPG, PNG, WebP, or same as original","A size limit per photo for JPG","Rename with numbers and the new size","Ready made recipes for Instagram, email, websites, and online shops","Save your own recipes in this browser","Download all as ZIP","Location and camera details are removed","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/batch-edit-photos/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many photos can I edit at once?","acceptedAnswer":{"@type":"Answer","text":"As many as your device has memory for. Photos are done one at a time, so hundreds work on a computer; on a phone, batches of about 50 are comfortable."}},{"@type":"Question","name":"Where are my recipes kept?","acceptedAnswer":{"@type":"Answer","text":"In this browser on this device, like a bookmark. They are never sent anywhere, so they do not show up on your other devices."}},{"@type":"Question","name":"Are location and camera details kept?","acceptedAnswer":{"@type":"Answer","text":"No. Every photo is redrawn, so the saved files carry no GPS location, camera, or date details. That is usually what you want before posting or sending photos."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Batch edit photos","item":"https://offlinepixels.com/batch-edit-photos/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w33">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Batch edit photos</p>
+<h1>Batch edit photos</h1>
+<p class="lead">Run many photos through the same steps at once: resize, a color look, a watermark, a format and size limit, and new file names. Start from a recipe, see the result on the first photo, and save your own recipe for next time.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your files never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>Photos (choose or drop here) <input type="file" id="files" accept="image/*,.heic,.heif" multiple> <span id="info"></span></label>
+<label>Recipe
+<select id="recipe"></select><small>Ready made steps to start from. Change anything, then save it as your own.</small></label>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b><input type="checkbox" id="resizeon" checked aria-label="Use this step"> Resize</b><span>Longest side</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Longest side in pixels <input type="number" id="long" min="16" max="10000" value="1600"></label><small>Smaller photos are left at their size.</small>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b><input type="checkbox" id="lookon"  aria-label="Use this step"> Look</b><span>Color style</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Look <select id="look"><option value="original">None</option><option value="bw">Black and white</option><option value="mono">Mono</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="vivid">Vivid</option><option value="fade">Fade</option><option value="vintage">Vintage</option><option value="sepia">Sepia</option></select></label>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b><input type="checkbox" id="markon"  aria-label="Use this step"> Watermark</b><span>Text on every photo</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Text <input type="text" id="marktext" value="" placeholder="Your name or shop" maxlength="80"></label>
+<div class="row2"><label>Where <select id="where"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option><option value="middle-center">Center</option><option value="tile">Repeat across</option></select></label>
+<label>Size <select id="marksize"><option value="3">Small</option><option value="5" selected>Medium</option><option value="8">Large</option></select></label></div>
+<div class="row2"><label>See-through <select id="opacity"><option value="0.35">A lot</option><option value="0.6" selected>Some</option><option value="0.9">Hardly</option></select></label>
+<label>Color <select id="markcolor"><option value="#ffffff">White</option><option value="#000000">Black</option></select></label></div>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Save as</b><span>Format, quality, size limit</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<div class="row2"><label>Format
+<select id="format">
+<option value="same">Same as original</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WebP</option>
+</select></label>
+<label>Quality
+<select id="quality">
+<option value="0.92">High</option>
+<option value="0.82" selected>Good</option>
+<option value="0.7">Smaller</option>
+</select></label></div>
+<label>JPG size limit per photo, KB <input type="number" id="under" min="0" max="50000" value="0"><small>0 means no limit. Only for JPG.</small></label>
+</details>
+<details class="sidefold" open>
+<summary><span class="foldtitle"><b>Rename</b><span>File names</span></span><span class="foldact" aria-hidden="true"></span></summary>
+<label>Name pattern <input type="text" id="pattern" value="{name}" maxlength="80"><small>{name} is the old name, {n} a number (01, 02...), {w} and {h} the new size. For example: holiday-{n}</small></label>
+<p class="mknote" id="nameshow"></p>
+</details>
+<div class="recipesave"><label>Save these steps as a recipe <input type="text" id="recipename" placeholder="Recipe name, like Etsy photos" maxlength="60"></label><button type="button" id="saverecipe">Save recipe</button> <button type="button" id="delrecipe" hidden>Delete this recipe</button></div>
+<div class="sidego"><button id="go">Apply to all photos</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose your photos. The first one shows here with every step applied, so you can see the result before running them all.</p>
+<div id="view" hidden>
+<div class="mkview"><canvas id="preview" aria-label="Preview of the first photo with the recipe applied"></canvas></div>
+<p class="mknote" id="previewinfo"></p>
+<div class="bulkrow ncnav" id="nav" hidden><button type="button" id="prev" aria-label="Previous photo">Previous</button> <span id="which"></span> <button type="button" id="next" aria-label="Next photo">Next</button></div>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w9" href="/resize-image/">Resize image</a></li>
+<li><a class="w1" href="/compress-image/">Compress image</a></li>
+<li><a class="w10" href="/watermark-image/">Watermark image</a></li>
+</ul>
+</section>
+<section>
+<h2>How to edit many photos at once</h2>
+<ol class="steps">
+<li>Choose all the photos you want to change.</li>
+<li>Pick a recipe, like Instagram or Email, or set the steps yourself: resize, look, watermark, format, names.</li>
+<li>Check the first photo in the preview, and its file size.</li>
+<li>Press Apply to all photos, then Download all as ZIP. Save the recipe to use it again next time.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>A batch is often a whole shoot, a product range, or a family event. Here every photo is edited by your own browser, one after another, so none of them is uploaded. Your saved recipes stay in this browser too. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How many photos can I edit at once?</h3>
+<p>As many as your device has memory for. Photos are done one at a time, so hundreds work on a computer; on a phone, batches of about 50 are comfortable.</p>
+<h3>Where are my recipes kept?</h3>
+<p>In this browser on this device, like a bookmark. They are never sent anywhere, so they do not show up on your other devices.</p>
+<h3>Are location and camera details kept?</h3>
+<p>No. Every photo is redrawn, so the saved files carry no GPS location, camera, or date details. That is usually what you want before posting or sending photos.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initBatchEdit.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

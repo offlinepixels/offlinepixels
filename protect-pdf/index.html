@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Protect or Unlock a PDF, No Upload | OfflinePixels</title>
+<meta name="description" content="Add a password to a PDF with AES-256 encryption, or remove a password you know. Limit printing and copying. Your PDF is never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Protect or Unlock a PDF, No Upload | OfflinePixels">
+<meta property="og:description" content="Add a password to a PDF with AES-256 encryption, or remove a password you know. Limit printing and copying. Your PDF is never uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/protect-pdf/">
+<meta property="og:url" content="https://offlinepixels.com/protect-pdf/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Protect or unlock a PDF","description":"Add a password to a PDF with AES-256 encryption, or remove a password you know. Limit printing and copying. Your PDF is never uploaded.","applicationCategory":"SecurityApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Password protect a PDF with AES-256 encryption","Remove a password you know","Lift print and copy limits","Choose whether people can print, copy, or change it","Many PDFs at once with the same password","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/protect-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How strong is the protection?","acceptedAnswer":{"@type":"Answer","text":"The PDF is encrypted with AES-256, the strongest kind PDFs support, which current versions of Adobe Reader, Chrome, Edge, Safari, and phone PDF apps all open. A long password made of several words is far harder to guess than a short one."}},{"@type":"Question","name":"Can this remove a password I do not know?","acceptedAnswer":{"@type":"Answer","text":"No. It removes a password only when you type it, and it does not try to guess. If a PDF opens without a password but will not let you print or copy, Remove the password lifts those limits with the password box left empty."}},{"@type":"Question","name":"Do the print and copy limits really stop people?","acceptedAnswer":{"@type":"Answer","text":"Mostly. Adobe Reader and most apps obey them, but some PDF programs ignore them. The password to open the file is the real protection; the limits are a polite request on top of it."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Protect or unlock a PDF","item":"https://offlinepixels.com/protect-pdf/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w9">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Protect or unlock a PDF</p>
+<h1>Protect or unlock a PDF</h1>
+<p class="lead">Add a password to a PDF so only people who know it can open it, with strong AES-256 encryption. Or remove a password you know, to get a copy that opens without it.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your PDFs and passwords never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<label>PDF files (choose or drop here) <input type="file" id="files" accept="application/pdf,.pdf" multiple> <span id="info"></span></label>
+<p class="choosehead">What do you want to do?</p>
+<div class="modechips" role="group" aria-label="Protect or unlock">
+<button type="button" class="modechip" data-mode="lock" aria-pressed="true"><b>Protect with a password</b><span>Nobody can open the PDF without the password.</span></button>
+<button type="button" class="modechip" data-mode="unlock" aria-pressed="false"><b>Remove the password</b><span>Type the password once, get a copy that opens without it. Also lifts print and copy limits.</span></button>
+</div>
+<div class="cprow">
+<label>Password <input type="password" id="password" autocomplete="new-password" maxlength="127" data-nokeep></label>
+<label id="againrow">Type it again <input type="password" id="again" autocomplete="new-password" maxlength="127" data-nokeep></label>
+</div>
+<label class="tickline"><input type="checkbox" id="show"> Show the password</label>
+<div id="limits">
+<p class="choosehead">Once it is open, people can:</p>
+<label class="tickline"><input type="checkbox" id="print" checked> Print it</label>
+<label class="tickline"><input type="checkbox" id="copy" checked> Copy text from it</label>
+<label class="tickline"><input type="checkbox" id="edit" checked> Change it (add pages, notes, edits)</label>
+</div>
+<p id="pwnote" class="mknote" aria-live="polite"></p>
+<button id="go">Protect PDF</button>
+</div>
+<ul id="out"></ul>
+<p class="note">Write the password down somewhere safe. It is not stored anywhere, so if it is lost, nobody (this site included) can open the PDF again.</p>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w56" href="/compress-pdf/">Compress PDF</a></li>
+<li><a class="w27" href="/merge-pdf/">Merge PDF</a></li>
+<li><a class="w21" href="/split-pdf/">Split PDF</a></li>
+</ul>
+</section>
+<section>
+<h2>How to put a password on a PDF</h2>
+<ol class="steps">
+<li>Choose one or more PDF files.</li>
+<li>Pick Protect with a password, and type the password twice.</li>
+<li>Untick anything people should not do once it is open, like printing or copying.</li>
+<li>Press Protect PDF and download it. To remove a password later, pick Remove the password and type it.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Putting a password on a PDF on a website usually means sending the PDF, and the password, to that site. Here both stay on your device: the encryption runs in your browser, and the password is never stored or sent. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How strong is the protection?</h3>
+<p>The PDF is encrypted with AES-256, the strongest kind PDFs support, which current versions of Adobe Reader, Chrome, Edge, Safari, and phone PDF apps all open. A long password made of several words is far harder to guess than a short one.</p>
+<h3>Can this remove a password I do not know?</h3>
+<p>No. It removes a password only when you type it, and it does not try to guess. If a PDF opens without a password but will not let you print or copy, Remove the password lifts those limits with the password box left empty.</p>
+<h3>Do the print and copy limits really stop people?</h3>
+<p>Mostly. Adobe Reader and most apps obey them, but some PDF programs ignore them. The password to open the file is the real protection; the limits are a polite request on top of it.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initProtectPdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

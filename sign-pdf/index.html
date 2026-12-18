@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Sign PDF: Add Your Signature, No Upload | OfflinePixels</title>
+<meta name="description" content="Sign a PDF in your browser: draw, type, or add a picture of your signature, place it on any page, add the date, and save. Your PDF is never uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Sign PDF: Add Your Signature, No Upload | OfflinePixels">
+<meta property="og:description" content="Sign a PDF in your browser: draw, type, or add a picture of your signature, place it on any page, add the date, and save. Your PDF is never uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/sign-pdf/">
+<meta property="og:url" content="https://offlinepixels.com/sign-pdf/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Sign a PDF","description":"Sign a PDF in your browser: draw, type, or add a picture of your signature, place it on any page, add the date, and save. Your PDF is never uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Draw a signature with a finger, pen, or mouse","Type it in a handwriting font","Use a picture of your signature","Place it on any page, as many times as needed","Move and resize it","Add today's date under it","Black or blue ink","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/sign-pdf/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a legal signature?","acceptedAnswer":{"@type":"Answer","text":"In most places a picture of your handwritten signature on a document is an electronic signature and is accepted for everyday forms, leases, and letters, as long as you meant to sign. It is not a certified digital signature with an ID certificate, which some banks and governments ask for."}},{"@type":"Question","name":"Can I sign on more than one page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Go to each page and tap where the signature goes. Every page you tap gets it, and you can put it on the same page more than once (for initials, for example)."}},{"@type":"Question","name":"Does it change anything else in the PDF?","acceptedAnswer":{"@type":"Answer","text":"No. The pages, text, and links stay as they were; the signature (and the date, if ticked) is added on top as a picture. Form fields stay fillable."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://offlinepixels.com/#pdf"},{"@type":"ListItem","position":3,"name":"Sign a PDF","item":"https://offlinepixels.com/sign-pdf/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w40">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#pdf">PDF tools</a> / Sign a PDF</p>
+<h1>Sign a PDF</h1>
+<p class="lead">Draw your signature with a finger, mouse, or pen, type it in a handwriting font, or use a picture of it. Tap where it goes on the page, on as many pages as you need, add the date if you like, and save the signed PDF.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. Your PDF and your signature never leave your device.</p>
+</div>
+<!-- tool -->
+<div class="box sidebox">
+<aside class="side">
+<label>PDF (choose or drop here) <input type="file" id="files" accept="application/pdf,.pdf"> <span id="info"></span></label>
+<p class="choosehead">Your signature</p>
+<div class="mktools sigmodes" role="group" aria-label="How to sign">
+<button type="button" data-sig="draw" aria-pressed="true">Draw</button><button type="button" data-sig="type" aria-pressed="false">Type</button><button type="button" data-sig="picture" aria-pressed="false">Picture</button>
+</div>
+<div id="drawbox"><canvas id="pad" width="900" height="360" class="sigpad" aria-label="Sign here with a finger, pen, or mouse"></canvas>
+<div class="mkedit"><button type="button" id="undo">Undo</button><button type="button" id="clear">Clear</button></div></div>
+<div id="typebox" hidden><label>Your name <input type="text" id="name" maxlength="60" autocomplete="name"></label>
+<label>Handwriting <select id="font"></select></label></div>
+<div id="picbox" hidden><label>Picture of your signature (a see-through PNG, or a photo on white paper) <input type="file" id="sigfile" accept="image/*,.heic,.heif"></label></div>
+<div class="row2"><label>Ink
+<select id="ink">
+<option value="#111111">Black</option>
+<option value="#1b3fa6">Blue</option>
+</select></label>
+<label>Size <input type="range" id="size" min="10" max="60" value="26"></label></div>
+<label class="tickline"><input type="checkbox" id="date"> Add today's date under it</label>
+<div class="sidego"><button id="go">Save signed PDF</button></div>
+</aside>
+<div class="stage">
+<p class="stagehint" id="stagehint">Choose a PDF. Its pages show here: tap where your signature goes, drag it to move it, and tap the x to take it off.</p>
+<div id="view" hidden>
+<div class="bulkrow ncnav"><button type="button" id="prev" aria-label="Previous page">Previous</button> <span id="which"></span> <button type="button" id="next" aria-label="Next page">Next</button></div>
+<div class="sigpage" id="sheet"><canvas id="page" aria-label="The page. Tap to place your signature."></canvas></div>
+<p class="mknote" id="placed"></p>
+</div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w40" href="/signature-maker/">Signature maker</a></li>
+<li><a class="w9" href="/protect-pdf/">Protect or unlock PDF</a></li>
+<li><a class="w27" href="/merge-pdf/">Merge PDF</a></li>
+</ul>
+</section>
+<section>
+<h2>How to sign a PDF</h2>
+<ol class="steps">
+<li>Choose the PDF.</li>
+<li>Draw your signature in the box, type your name, or pick a picture of your signature.</li>
+<li>Go to the right page and tap where the signature goes. Drag it into place and set its size.</li>
+<li>Tick Add today's date if the form asks for it, then press Save signed PDF.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>Signing sites usually keep a copy of what you sign: contracts, leases, tax and medical forms. Here the PDF and your signature are put together by your own browser, so neither is uploaded, and nothing is kept once you close the page. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Is this a legal signature?</h3>
+<p>In most places a picture of your handwritten signature on a document is an electronic signature and is accepted for everyday forms, leases, and letters, as long as you meant to sign. It is not a certified digital signature with an ID certificate, which some banks and governments ask for.</p>
+<h3>Can I sign on more than one page?</h3>
+<p>Yes. Go to each page and tap where the signature goes. Every page you tap gets it, and you can put it on the same page more than once (for initials, for example).</p>
+<h3>Does it change anything else in the PDF?</h3>
+<p>No. The pages, text, and links stay as they were; the signature (and the date, if ticked) is added on top as a picture. Form fields stay fillable.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initSignPdf.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

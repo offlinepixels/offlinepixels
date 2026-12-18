@@ -74,19 +74,19 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 
 ## Round 3 (from "Tool Ideas v17", 2026-12-16)
 
-Build order: the top 20 first. Spare pictures for new tools: none left (ask for more). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
+Build order: the top 20 first. Spare pictures: none left, so new tools reuse a picture from another home page section (allowed: only the same section must not share). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
 Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and load only when needed.
 
 - [x] Count tools in code (home total, chips, section headings)
 - [x] 1 Magic resize: one picture plus a headline to every social size, ZIP
 - [x] 2 Quote and meme card maker
-- [ ] 3 Screenshot markup (arrows, boxes, steps, blur, paste and copy)
+- [x] 3 Screenshot markup (arrows, boxes, steps, text, highlight, blur, cover; paste and copy; w15 picture shared with WebP to JPG in Convert)
 - [x] 4 Before and after maker (side by side, slider GIF)
-- [ ] 5 Batch editing (chain resize, compress, watermark, convert, rename; recipes)
-- [ ] 6 Compress PDF to a target size (pages to JPG; keep text option)
+- [x] 5 Batch editing (resize, look, watermark, format, JPG size limit, rename; ready made and saved recipes; w33 shared with Convert)
+- [x] 6 Compress PDF to a target size (keep text: recompress JPEG photos inside; smallest: pages as JPG; size limits in thousands of bytes; w56 shared with Video)
 - [x] 7 Video compressor with live size estimate (Mediabunny and WebCodecs first; ffmpeg.wasm, about 10 MB, is offered only when the browser cannot do a job, on every video tool)
 - [x] 8 Video to GIF (done), MP4 to MP3 (done), MOV to MP4 (done), MP3 to MP4 (done), Extract audio (done), Video to text with Chrome on-device speech (done), trim video (done)
-- [ ] 9 Image to text (OCR, Tesseract.js)
+- [x] 9 Image to text (OCR, Tesseract.js 7 vendored, English only; pictures, pasted screenshots, scanned PDFs; w45 shared with PDF tools). More languages later (each about 3 MB)
 - [ ] 10 Remove background (AI, optional)
 - [x] 11 Screen recorder
 - [x] 12 QR code generator and reader
@@ -95,9 +95,9 @@ Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and lo
 - [x] 15 Form photo and signature resizer (50 KB, 20 KB pages)
 - [x] 16 No crop (fit to square, blurred border)
 - [x] 17 Signature maker (draw or type, transparent PNG)
-- [ ] 18 Protect, unlock, sign PDF
-- [ ] 19 Collage maker
-- [ ] 20 Photo to sketch / cartoon
+- [x] 18 Protect, unlock, sign PDF: protect-pdf (AES-256 via @cantoo/pdf-lib, checked in pdf.js and Apple PDFKit; w9 shared with Image tools) and sign-pdf (draw, type, or picture; tap to place on any page, rotated pages too; w40 shared with the signature maker in Image tools)
+- [x] 19 Collage maker (grid, one big, side by side, stacked; drag to frame, tap two to swap; w14 shared with Files)
+- [x] 20 Photo to sketch / cartoon (pencil, color pencil, cartoon, comic ink; no AI; w53 shared with Video)
 
 Later: watermark PDF, fill PDF forms, PDF to text, JPG to PDF page, extract images from PDF, crop and grayscale PDF;
 blur faces and redact, Instagram grid splitter, color picker and palette, upscale, screenshot beautifier, SVG optimizer,
