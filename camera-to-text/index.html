@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Camera to Text: Live Text Reader, No Upload | OfflinePixels</title>
+<meta name="description" content="Point your camera at printed text and the words show live, with no photo taken. Keep, copy, or save the text. Runs in your browser; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Camera to Text: Live Text Reader, No Upload | OfflinePixels">
+<meta property="og:description" content="Point your camera at printed text and the words show live, with no photo taken. Keep, copy, or save the text. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/camera-to-text/">
+<meta property="og:url" content="https://offlinepixels.com/camera-to-text/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Camera to text","description":"Point your camera at printed text and the words show live, with no photo taken. Keep, copy, or save the text. Runs in your browser; nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reads printed text live from the camera (OCR)","No photo is taken or saved","Keep, edit, copy, or save the text as .txt","Back or front camera","Pause to hold the text on screen","Works offline once loaded","Runs entirely in the browser","Files are never uploaded to a server","No sign up, no watermark"],"url":"https://offlinepixels.com/camera-to-text/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it take or save photos?","acceptedAnswer":{"@type":"Answer","text":"No. It looks at the live camera view about once a second, reads the words, and throws the picture away. Only the text you choose to keep stays, in the box on this page."}},{"@type":"Question","name":"Why does the text jump around?","acceptedAnswer":{"@type":"Answer","text":"Each read is a fresh look, so moving the camera changes it. Hold the camera still and straight on, with the text filling most of the view, and press Pause when it looks right."}},{"@type":"Question","name":"Which languages and kinds of text does it read?","acceptedAnswer":{"@type":"Answer","text":"Printed English: books, letters, labels, signs, receipts, and screens. Handwriting and stylized logos are not read reliably. For a photo you already have, use Image to text."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://offlinepixels.com/#images"},{"@type":"ListItem","position":3,"name":"Camera to text","item":"https://offlinepixels.com/camera-to-text/"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w30">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#images">Image tools</a> / Camera to text</p>
+<h1>Camera to text</h1>
+<p class="lead">Point your phone or laptop camera at printed text and the words show at the bottom of the screen as you hold it, with no photo taken. Keep the text you want, then copy it or save it.</p>
+<p class="private"><strong>No upload, no server.</strong> This tool runs in your browser. The camera picture never leaves your device.</p>
+</div>
+<!-- tool -->
+<div class="box">
+<p class="note">Point your camera at printed text: a page, a sign, a label, a screen. The words show at the bottom of the camera view as you hold it, with no photo taken. Press Keep this text to save what you see.</p>
+<button id="go">Start camera</button>
+<p id="progress" class="mknote" aria-live="polite"></p>
+<div class="livecam" id="cam" hidden>
+<video id="video" muted playsinline aria-label="Camera view"></video>
+<div class="livetext" id="live" aria-live="polite"><span class="livehint">Point at printed text and hold still...</span></div>
+</div>
+<div class="bulkrow" id="camctl" hidden><button type="button" id="keep">Keep this text</button> <button type="button" id="pause" aria-pressed="false">Pause</button> <button type="button" id="flip">Switch camera</button> <button type="button" id="stopcam">Stop camera</button></div>
+<div id="keptbox" hidden>
+<label for="kept">Kept text (you can edit it)</label>
+<textarea id="kept" rows="4" spellcheck="true" data-nokeep></textarea>
+<div class="bulkrow"><button type="button" id="copy">Copy text</button> <button type="button" id="savetxt">Save as .txt</button> <button type="button" id="clearkept">Clear</button> <span id="copied" class="mknote" aria-live="polite"></span></div>
+</div>
+</div>
+<ul id="out"></ul>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w45" href="/image-to-text/">Image to text</a></li>
+<li><a class="w20" href="/qr-code/">QR code generator and reader</a></li>
+<li><a class="w15" href="/screenshot-markup/">Screenshot markup</a></li>
+</ul>
+</section>
+<section>
+<h2>How to read text with your camera</h2>
+<ol class="steps">
+<li>Press Start camera and allow the camera when the browser asks.</li>
+<li>Point it at printed text and hold still for a moment. The words show at the bottom of the camera view.</li>
+<li>Press Pause to hold the text on screen, or Keep this text to add it to the box below.</li>
+<li>Copy the kept text or save it as a .txt file.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The camera view goes from your camera to this page's text reader, both on your device. No photo is taken, nothing is recorded, and no picture or text is sent anywhere. The camera turns off when you press Stop camera or leave the page. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>Does it take or save photos?</h3>
+<p>No. It looks at the live camera view about once a second, reads the words, and throws the picture away. Only the text you choose to keep stays, in the box on this page.</p>
+<h3>Why does the text jump around?</h3>
+<p>Each read is a fresh look, so moving the camera changes it. Hold the camera still and straight on, with the text filling most of the view, and press Pause when it looks right.</p>
+<h3>Which languages and kinds of text does it read?</h3>
+<p>Printed English: books, letters, labels, signs, receipts, and screens. Handwriting and stylized logos are not read reliably. For a photo you already have, use Image to text.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initCameraToText.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

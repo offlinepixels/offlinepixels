@@ -4,8 +4,8 @@ import Tesseract from '../vendor/tesseract/tesseract.esm.min.js';
 const BASE = '/js/vendor/tesseract/';
 let ready = null, report = () => {};
 
-// source: a canvas or image. onProgress(share 0 to 1, words) follows loading and reading.
-export async function readImageText(source, { onProgress = () => {} } = {}) {
+// source: a canvas or image. onProgress(share 0 to 1, words) follows loading and reading. enlarge: false skips doubling small pictures (live camera reading, where speed matters more).
+export async function readImageText(source, { onProgress = () => {}, enlarge = true } = {}) {
   report = onProgress;
   ready ??= Tesseract.createWorker('eng', 1, {
     workerPath: BASE + 'worker.min.js', corePath: BASE + 'core', langPath: BASE + 'lang', gzip: true,
@@ -14,7 +14,7 @@ export async function readImageText(source, { onProgress = () => {} } = {}) {
   }).catch(e => { ready = null; throw e; });
   const worker = await ready;
   // Small text reads better a little bigger: pictures under about 1800 pixels are doubled first.
-  const w = source.naturalWidth || source.width, h = source.naturalHeight || source.height, k = Math.max(w, h) < 1800 ? 2 : 1;
+  const w = source.naturalWidth || source.width, h = source.naturalHeight || source.height, k = enlarge && Math.max(w, h) < 1800 ? 2 : 1;
   let input = source;
   if (k > 1) {
     input = document.createElement('canvas'); input.width = w * k; input.height = h * k;

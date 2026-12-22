@@ -87,6 +87,7 @@ Big libraries (ffmpeg.wasm, OpenCV.js, Tesseract.js, models) are vendored and lo
 - [x] 7 Video compressor with live size estimate (Mediabunny and WebCodecs first; ffmpeg.wasm, about 10 MB, is offered only when the browser cannot do a job, on every video tool)
 - [x] 8 Video to GIF (done), MP4 to MP3 (done), MOV to MP4 (done), MP3 to MP4 (done), Extract audio (done), Video to text with Chrome on-device speech (done), trim video (done)
 - [x] 9 Image to text (OCR, Tesseract.js 7 vendored, English only; pictures, pasted screenshots, scanned PDFs; w45 shared with PDF tools). More languages later (each about 3 MB)
+- [x] Camera to text (asked for 2026-12-21): live text from the camera with no photo taken, Tesseract on a frame about once a second; w30 shared with PDF tools
 - [ ] 10 Remove background (AI, optional)
 - [x] 11 Screen recorder
 - [x] 12 QR code generator and reader
