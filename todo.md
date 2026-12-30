@@ -72,6 +72,14 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 - [ ] Invite an editor between two real devices still needs a hands-on test
 - [ ] Paste the copied HTML into a real newsletter platform once
 
+## Online sound recorder (2026-12-29)
+
+- [x] Brought in from ~/car-noise, restyled to the site, in Creators and first on the home page slides, with FAQ
+- [x] Learns the visitor's sounds from hand fixes, and edits are heard while the beat plays
+- [ ] Try it on a real iPhone and Android phone (mic, playback with the silent switch on, saving files)
+- [ ] Try Safari and Firefox on a computer
+- [ ] Open a saved MIDI file in GarageBand or FL Studio
+
 ## Round 3 (from "Tool Ideas v17", 2026-12-16)
 
 Build order: the top 20 first. Spare pictures: none left, so new tools reuse a picture from another home page section (allowed: only the same section must not share). sample-42 is kept for the red eye remover. No AI where possible; AI tools are optional and last.
