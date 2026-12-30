@@ -76,7 +76,7 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 
 - [x] Brought in from ~/car-noise, restyled to the site, in Creators and first on the home page slides, with FAQ
 - [x] Learns the visitor's sounds from hand fixes, and edits are heard while the beat plays
-- [x] Opens like an app from the home screen (needs a connection to open; no service worker yet)
+- [x] Opens like an app from the home screen and without internet after the first visit
 - [ ] Try it on a real iPhone and Android phone (mic, playback with the silent switch on, saving files)
 - [ ] Try Safari and Firefox on a computer
 - [ ] Open a saved MIDI file in GarageBand or FL Studio

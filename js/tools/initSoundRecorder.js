@@ -1528,3 +1528,14 @@ store('readonly', s => s.getAll())
   })
   .catch(() => { statusEl.textContent = 'Saved recordings could not be opened in this browser.'; })
   .finally(() => { button.disabled = false; });
+
+// Opens without internet from the second visit on: see sound-recorder/sw.js
+if ('serviceWorker' in navigator) {
+  const first = !navigator.serviceWorker.controller;
+  const loaded = new Promise(resolve => { if (document.readyState === 'complete') resolve(); else addEventListener('load', resolve); });
+  Promise.all([navigator.serviceWorker.register('/sound-recorder/sw.js').then(() => navigator.serviceWorker.ready), kitReady, loaded]).then(([worker]) => {
+    if (!first) return;
+    const files = performance.getEntriesByType('resource').map(entry => new URL(entry.name)).filter(url => url.origin === location.origin);
+    worker.active.postMessage({ keep: [...new Set(files.map(url => url.pathname))] });
+  }).catch(() => {});   // private windows may refuse; the page works as before
+}
