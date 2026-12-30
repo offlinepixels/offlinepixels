@@ -2,21 +2,25 @@
 import { fft } from './fft.js';
 import { quantile } from './quantile.js';
 import { trackPitch } from './trackPitch.js';
+import { inPieces } from './inPieces.js';
 
 const OPEN_HAT_SECONDS = 0.13;
 
 // A hit is a sudden rise across the spectrum. Each is labelled by where its energy sits.
-export function findHits({ samples, rate }, { sensitivity, gate = 0, kickTop, hatFrom }) {
+export const findHits = (recording, tuning) => inPieces(recording, piece => hitsIn(piece, tuning));
+
+function hitsIn({ samples, rate }, { sensitivity, gate = 0, kickTop, hatFrom }) {
   const strict = 2 ** ((5 - sensitivity) / 2);   // 1 in the middle, higher ignores more
   const size = 1024, hop = 256, bins = size / 2, count = Math.floor((samples.length - size) / hop);
   const re = new Float64Array(size), im = new Float64Array(size), frames = [], power = [];
+  if (count < 3) return [];
   let top = 1e-9;
   for (let f = 0; f < count; f++) {
     for (let i = 0; i < size; i++) {
       re[i] = samples[f * hop + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / size)); im[i] = 0;
     }
     fft(re, im);
-    const mag = new Float64Array(bins);
+    const mag = new Float32Array(bins);
     let sum = 0;
     for (let i = 1; i < bins; i++) { mag[i] = Math.hypot(re[i], im[i]); sum += mag[i] ** 2; if (mag[i] > top) top = mag[i]; }
     frames.push(mag); power.push(sum);

@@ -99,6 +99,7 @@ Also: the sound recorder itself is live as a beta and still needs its own phone 
 - [x] Learns the visitor's sounds from hand fixes, and edits are heard while the beat plays
 - [x] Opens like an app from the home screen and without internet after the first visit
 - [x] "Turn it into" (2026-12-30, owner request): any beat, hum or whistle becomes drums only (real kit or 808), 808 drums and bass, guitar, piano, bass, whistle, synth, or the visitor's own sound; whistles are followed up to 4,500 Hz and become notes or drums (low kick, middle snare, high hat); throat kicks stay kicks; tongue clicks are their own drum (Click, a rimshot). Tested only with made-up sounds; tests in `parked/tests/turn/`
+- [x] No more 10 second limit (2026-12-30, owner request): Record, then Stop whenever you like, in every mode; lyrics can still use a set number of bars. Takes over two and a half minutes are sorted in pieces (`js/soundrecorder/inPieces.js`)
 - [ ] The owner tries it with their own throat kicks, tongue clicks and whistles (published 2026-12-30 so they can test on a phone)
 - [ ] Try it on a real iPhone and Android phone (mic, playback with the silent switch on, saving files)
 - [ ] Try Safari and Firefox on a computer

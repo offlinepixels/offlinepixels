@@ -1952,7 +1952,7 @@ html.fs-on .swprompter{z-index:97}
 .sr .words{margin:0 0 12px;font-size:17px}
 .sr .words:empty{display:none}
 .sr .beat p{margin:12px 0 0}
-.sr .hits{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sr .hits{max-height:300px;overflow:auto;padding:2px;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .sr .hits button,.sr .hits select{appearance:none;field-sizing:content;min-width:60px;height:40px;margin:0;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-align:center;cursor:pointer}
 /* Safari on iPhone zooms the page in on a field with small text */
 @media (pointer:coarse){.sr .hits select{font-size:16px}}
@@ -1976,7 +1976,7 @@ html.fs-on .swprompter{z-index:97}
 .sr .beat-tools input[type=number]{width:110px}
 .sr .beat-tools button{min-height:44px}
 .sr .lock[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.sr .pattern{overflow-x:auto;padding:12px;border-radius:8px;background:#0e0e11;color:#f2f2f5;font:15px/1.7 var(--mono);white-space:pre}
+.sr .pattern{max-height:320px;overflow:auto;padding:12px;border-radius:8px;background:#0e0e11;color:#f2f2f5;font:15px/1.7 var(--mono);white-space:pre}
 .sr .layer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
 .sr .layer label{display:flex;align-items:center;gap:8px;min-height:40px}
 .sr .bar{grid-template-columns:32px minmax(0,1fr);align-items:center;margin-top:8px;color:var(--mute)}

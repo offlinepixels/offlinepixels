@@ -1,7 +1,7 @@
 // The plain words behind the tooltips, the steps, and the list of buttons.
 // [modes, CSS selector, name, what it does]
 export const TIPS = [
-  ['car beat hum lyrics', '#go', 'Record', 'Starts recording. It stops by itself.'],
+  ['car beat hum lyrics', '#go', 'Record', 'Starts recording. Tap it again to stop, whenever you like.'],
   ['car beat hum lyrics', '#sr-undo', 'Undo last take', 'Removes the take you just made. Press again to bring it back.'],
   ['car beat hum lyrics', '.card header .play', 'Play', 'Plays your recording exactly as you made it.'],
   ['car beat hum lyrics', '.save-sound', 'Save sound', 'Saves this recording as a WAV sound file.'],
@@ -13,7 +13,7 @@ export const TIPS = [
   ['beat hum', '#sr-count', 'Count-in', 'Speed of the four clicks before recording. Higher is faster. Leave it empty for no clicks.'],
   ['beat hum lyrics', '.check:has(#sr-metronome)', 'Click while recording', 'Keeps clicking so you stay on the beat. Wear headphones, or the clicks get recorded too.'],
   ['hum lyrics', '#sr-backing', 'Beat behind it', 'One of your beats, played while you record. Wear headphones.'],
-  ['lyrics', '#sr-bars', 'Length', 'How long to record. One bar is four beats.'],
+  ['lyrics', '#sr-bars', 'Length', 'Until I stop records as long as you like. Or pick a number of bars, and it stops by itself. One bar is four beats.'],
   ['lyrics', '.check:has(#sr-typing)', 'Type my words out', 'Turns what you say into text while you record.'],
   ['lyrics', '#sr-speech-local', 'Keep it on this computer', 'Downloads speech to text, so your voice is not sent out.'],
   ['beat', '.card .beat > .hits select', 'Kick, Snare, Hat, Bass, Huh, Click', 'What each sound was heard as. Tap one to change it, and the page learns your sound for next time. A hummed mmm is a bass note. A tongue click is Click. Skip leaves it out.'],
@@ -38,12 +38,12 @@ export const TIPS = [
 ];
 
 export const STEPS = {
-  car: ['Say what it is and where you hold the phone. For a car, add the RPM and the gear.', 'Press Record and hold still near the sound for 10 seconds.',
+  car: ['Say what it is and where you hold the phone. For a car, add the RPM and the gear.', 'Press Record and hold still near the sound. Tap Stop when you have it.',
     'Look at the chart: low sounds are at the bottom, brighter is louder.', 'Press Save sound to keep it as a file. Record again later, and the two charts appear side by side.'],
-  beat: ['Press Record and wait for four clicks.', 'Beatbox for 10 seconds. It stops by itself.',
+  beat: ['Press Record and wait for four clicks.', 'Beatbox as long as you like, then tap Stop.',
     'Under Turn it into, pick Drums, 808 drums, or an instrument. Then press Play.', 'A hit has the wrong name? Tap it and fix it. The page learns your sounds, so the next take comes out better.', 'Leave the beat playing while you move the sliders or change sounds, and hear it change.', 'Press Save audio or Save MIDI to use it in a music app.'],
-  hum: ['Pick a beat to hum over, or No beat.', 'Press Record and wait for four clicks.', 'Hum one clear note at a time, like doo doo doo, or whistle a tune.',
+  hum: ['Pick a beat to hum over, or No beat.', 'Press Record and wait for four clicks.', 'Hum one clear note at a time, like doo doo doo, or whistle a tune. Tap Stop when you are done.',
     'Under Turn it into, pick an instrument or drums. Then press Play.', 'A note is wrong? Tap it, then move it up or down.'],
-  lyrics: ['Make a beat in Beat mode first, then pick it here.', 'Put on headphones and choose a length.', 'Want your words typed out for you? Tick Type my words out.', 'Press Record, wait for four clicks, and rap or sing.',
+  lyrics: ['Make a beat in Beat mode first, then pick it here.', 'Put on headphones and choose a length.', 'Want your words typed out for you? Tick Type my words out.', 'Press Record, wait for four clicks, and rap or sing. Tap Stop when you are done.',
     'Fix or write the words, one line per bar.', 'Press Play with the beat to hear it all together.']
 };

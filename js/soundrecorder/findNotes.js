@@ -2,11 +2,15 @@
 import { quantile } from './quantile.js';
 import { trackPitch } from './trackPitch.js';
 import { trackWhistle } from './trackWhistle.js';
+import { inPieces } from './inPieces.js';
 
-export function findNotes(recording) {
+export const findNotes = recording => inPieces(recording, notesIn);
+
+function notesIn(recording) {
   // A whistle is too high for the voice tracker. Whichever tracker follows more of the loud sound is believed.
   const sounding = ({ frames }) => { const gate = gateOf(frames); return frames.filter(f => f.pitch !== null && f.level > gate).length; };
   const sung = trackPitch(recording), whistled = trackWhistle(recording), whistle = sounding(whistled) > sounding(sung);
+  if (!sung.frames.length) return [];
   const { frames, step, lead } = whistle ? whistled : sung;
   const loud = quantile(frames.map(f => f.level), 0.95), gate = gateOf(frames);
   const voiced = frames.map(f => f.pitch !== null && f.level > gate);

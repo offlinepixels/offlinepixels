@@ -14,7 +14,7 @@ import { wavFile } from '../soundrecorder/wavFile.js';
 import { TIPS, STEPS } from '../soundrecorder/help.js';
 
 const app = document.getElementById('sr');
-const SECONDS = 10;
+const lasts = recording => recording.samples.length / recording.rate;   // seconds
 const LONG_SLICE = 16384;       // long enough to separate engine multiples at idle; about 340 ms of sound per slice at 48 kHz
 const LOW_END = { min: 5, max: 300, ticks: [50, 100, 150, 200, 250, 300] };   // even steps, so engine multiples are evenly spaced
 const FULL = { min: 10, max: 16000, log: true, ticks: [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000] };
@@ -34,15 +34,21 @@ const mode = () => $('mode').value;                       // car, beat, hum or l
 const kindOf = recording => recording.kind || 'car';
 const madeIn = recording => recording.madeIn || kindOf(recording);   // a hum turned into drums still belongs to Hum mode
 const chosenBeat = () => cards.map(c => c.recording).find(rec => kindOf(rec) === 'beat' && String(rec.at) === $('backing').value);
-const idleLabel = () => mode() === 'lyrics' ? `Record ${$('bars').value} bars` : 'Record 10 seconds';
+const idleLabel = () => mode() === 'lyrics' ? `Record${Number($('bars').value) ? ` ${$('bars').value} bars` : ''}` : 'Record';
 
 let lastTake = null;   // { card } after a recording, { recording } once undone
 
-button.addEventListener('click', () => take());
+let stopTake = null;   // while recording: ends the take, keeping what was recorded
+let pressed = null;    // how much was recorded when the press began, so the tap itself is not on the take
+const pressing = () => { pressed = stopTake?.recorded() ?? null; };
+button.addEventListener('pointerdown', pressing);
+button.addEventListener('keydown', e => { if (!e.repeat) pressing(); });
+button.addEventListener('click', () => { if (stopTake) stopTake(pressed); else if (!lastingTake) take(); });
+let lastingTake = false;
 
 // base: the beat to layer a new take onto, if any
 async function take(base) {
-  button.disabled = true;
+  button.disabled = lastingTake = true;
   lockPlayback(true);
   statusEl.textContent = 'Allow the microphone if your browser asks.';
   try {
@@ -57,14 +63,18 @@ async function take(base) {
     const typing = mode() === 'lyrics' && $('typing').checked && Speech;
     const recording = await record({
       count, metronome, base, listen: typing ? listen : null,
-      seconds: mode() === 'lyrics' ? Number($('bars').value) * 240 / count + 0.5 : SECONDS
+      seconds: mode() === 'lyrics' && Number($('bars').value) ? Number($('bars').value) * 240 / count + 0.5 : Infinity
     });
     recording.at = Date.now();
+    if (musical) {
+      statusEl.textContent = 'Sorting your sounds…';
+      await new Promise(resolve => setTimeout(resolve, 30));   // lets the words show before the work starts
+    }
     if (mode() === 'hum') {
       const notes = findNotes(recording), bpm = count || findTempo(notes.map(n => n.time)) || 120;
       Object.assign(recording, { kind: 'hum', notes, bpm, snap: true, backing: base?.at, withBeat: !!base });
     } else if (mode() === 'lyrics') {
-      Object.assign(recording, { kind: 'lyrics', bpm: count, bars: Number($('bars').value), backing: base.at, words: recording.words || [] });
+      Object.assign(recording, { kind: 'lyrics', bpm: count, bars: Math.max(1, Math.ceil((lasts(recording) - 0.5 - (recording.downbeat || 0)) * count / 240)), backing: base.at, words: recording.words || [] });
     } else if (mode() === 'beat') {
       Object.assign(recording, { kind: 'beat' }, findBeat(recording, count, { ...TUNING, ...lockedTuning() }));
       // Played to a click or another take: the tempo is known exactly
@@ -88,11 +98,12 @@ async function take(base) {
       : layer ? 'Done. The new layer is added to your beat.'
       : mode() === 'lyrics' ? recording.speechProblem || (recording.words.length ? 'Done. Fix any wrong words in the lines below.' : typing ? 'Done. No words were heard, so write them in below.' : 'Done. Write your words in the lines below.')
       : 'Done. Brighter means louder.') +
+      (recording.cutShort ? ' The microphone stopped early, so this is what was recorded until then.' : '') +
       (saved ? '' : ' This browser could not save it, so it will be gone when you close the page.');
   } catch (err) {
     statusEl.textContent = explain(err);
   }
-  button.disabled = false;
+  button.disabled = lastingTake = false;
   lockPlayback(false);
   button.textContent = idleLabel();
 }
@@ -345,6 +356,7 @@ function addCard(recording) {
 
 function explain(err) {
   if (err.name === 'NotAllowedError') return 'The microphone is blocked. Allow it in your browser settings, then try again.';
+  if (err.name === 'Stopped') return 'Stopped before anything was recorded.';
   if (err.name === 'NotFoundError') return 'No microphone was found.';
   return 'Recording failed: ' + err.message;
 }
@@ -359,7 +371,7 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
   }
   soundFor('play-and-record');
   const ctx = new AudioContext();
-  let stream, timer, watchdog, listening;
+  let stream, timer, listening, awake;
   try {
     // Voice clean-up would erase the steady hums and rattles we want to see.
     stream = await navigator.mediaDevices.getUserMedia({
@@ -372,58 +384,78 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
 
-    const samples = new Float32Array(Math.round(seconds * ctx.sampleRate));
-    let filled = 0;
+    const parts = [], most = seconds * ctx.sampleRate;
+    let filled = 0, heardAt = performance.now();
+    navigator.wakeLock?.request('screen').then(lock => { awake = lock; if (ctx.state === 'closed') lock.release(); }).catch(() => {});
     const tap = new AudioWorkletNode(ctx, 'tap', { channelCount: 1, channelCountMode: 'explicit' });
     // Recording opens just before beat one, after the last click has died away
     const beat = countBpm ? 60 / countBpm : 0, firstClick = ctx.currentTime + 0.2;
     const startAt = countBpm ? firstClick + 4 * beat - 0.06 : 0;
-    const clicks = metronome ? 4 + Math.ceil(seconds / beat) : 4;
-    for (let i = 0; countBpm && i < clicks; i++) {
+    // Booked a little ahead, since nobody knows how long the take will be
+    let clicked = 0;
+    const bookClicks = () => { for (; countBpm && (metronome || clicked < 4) && firstClick + clicked * beat < ctx.currentTime + 2; clicked++) {
+      const i = clicked;
       const at = firstClick + i * beat, gain = new GainNode(ctx, { gain: 0 });
       const click = new OscillatorNode(ctx, { frequency: i % 4 ? 1000 : 1500 });
       gain.gain.setValueAtTime(0.4, at);
       gain.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
       click.connect(gain).connect(ctx.destination);
       click.start(at); click.stop(at + 0.05);
-    }
+    } };
     if (base) playDrums(ctx, base, true, firstClick + 4 * beat);
     let told = !countBpm;
+    const label = text => { if (button.textContent !== text) button.textContent = text; };
     const showTime = () => {
-      if (ctx.currentTime < startAt) {
-        button.textContent = `Count ${Math.min(4, Math.max(1, 1 + Math.floor((ctx.currentTime - firstClick) / beat)))}`;
-        return;
-      }
+      bookClicks();
+      if (ctx.currentTime < startAt) return label(`Count ${Math.min(4, Math.max(1, 1 + Math.floor((ctx.currentTime - firstClick) / beat)))}`);
       if (!told) {
         told = true;
-        statusEl.textContent = `Recording now. It stops by itself after ${Math.round(seconds)} seconds.`;
+        statusEl.textContent = 'Recording. Tap Stop when you are done.';
       }
-      button.textContent = `Recording… ${Math.max(1, Math.ceil(seconds - filled / ctx.sampleRate))}`;
+      const now = Math.floor(filled / ctx.sampleRate);
+      label(`Stop  ${Math.floor(now / 60)}:${String(now % 60).padStart(2, '0')}`);
     };
     statusEl.textContent = {
-      car: 'Listening. Hold still near the sound.',
-      beat: countBpm ? 'Start your beat right after four clicks.' : 'Go. Make your beat.',
-      hum: countBpm ? 'Start humming right after four clicks.' : 'Go. Hum your tune.',
+      car: 'Listening. Hold still near the sound, and tap Stop when you have it.',
+      beat: countBpm ? 'Start your beat right after four clicks.' : 'Go. Make your beat, and tap Stop when you are done.',
+      hum: countBpm ? 'Start humming right after four clicks.' : 'Go. Hum or whistle your tune, and tap Stop when you are done.',
       lyrics: 'Start right after four clicks.'
     }[mode()];
     listening = listen?.(() => ctx.currentTime - startAt, stream.getAudioTracks()[0]);
     showTime();
+    let cut = Infinity, cutShort = false;
     await new Promise((resolve, reject) => {
-      timer = setInterval(showTime, 50);
-      watchdog = setTimeout(() => reject(new Error('the microphone stopped sending sound.')), (startAt + seconds + 5) * 1000);
-      stream.getAudioTracks()[0].onended = () => reject(new Error('the microphone was disconnected.'));
+      // A lost microphone or a locked phone ends the take, but what was recorded is kept
+      const lost = problem => { if (filled > ctx.sampleRate) { cutShort = true; resolve(); } else reject(new Error(problem)); };
+      timer = setInterval(() => {
+        showTime();
+        if (performance.now() - heardAt > 6000) lost('the microphone stopped sending sound.');
+      }, 50);
+      stream.getAudioTracks()[0].onended = () => lost('the microphone was disconnected.');
+      stopTake = at => { cut = (at ?? filled) - Math.round(0.04 * ctx.sampleRate); resolve(); };
+      stopTake.recorded = () => filled;
+      button.disabled = false;
       tap.port.onmessage = ({ data }) => {
-        if (data.time < startAt) return;
-        const part = data.part.subarray(0, samples.length - filled);
-        samples.set(part, filled);
-        filled += part.length;
-        if (filled === samples.length) resolve();
+        heardAt = performance.now();
+        if (data.time < startAt || filled >= most) return;
+        parts.push(data.part);
+        filled += data.part.length;
+        if (filled >= most) resolve();
       };
       ctx.createMediaStreamSource(stream).connect(tap);
       tap.connect(ctx.destination);   // keeps the node running; its output is silent
     });
+    stopTake = null;
+    clearInterval(timer);
+    button.disabled = true;
+    label('One moment…');
+    const samples = new Float32Array(Math.max(0, Math.min(filled, most, cut)));
+    let at = 0;
+    for (const part of parts) { if (at >= samples.length) break; samples.set(part.subarray(0, samples.length - at), at); at += part.length; }
+    if (samples.length < 0.3 * ctx.sampleRate) throw Object.assign(new Error(), { name: 'Stopped' });
     if (samples.every(v => v === 0)) throw new Error('the microphone sent only silence. Check that it is not muted.');
     const recording = { samples, rate: ctx.sampleRate };
+    Object.defineProperty(recording, 'cutShort', { value: cutShort });   // not stored
     // Where beat one falls in the recording, allowing for the delay out to the ears and in from the mic
     if (countBpm) recording.downbeat = 0.06 + (ctx.outputLatency || ctx.baseLatency || 0) +
       (stream.getAudioTracks()[0].getSettings().latency || 0);
@@ -434,7 +466,8 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
     return recording;
   } finally {
     clearInterval(timer);
-    clearTimeout(watchdog);
+    stopTake = null;
+    awake?.release().catch(() => {});
     listening?.stop();
     if (stream) stream.getTracks().forEach(t => t.stop());
     ctx.close();
@@ -449,12 +482,17 @@ function analyse({ samples, rate, kind }, cols, rows, scale) {
   const re = new Float64Array(FFT_SIZE), im = new Float64Array(FFT_SIZE), mag = new Float64Array(FFT_SIZE / 2 + 1);
   const edge = y => scale.at(1 - y / rows) * FFT_SIZE / rate;
   const offset = samples.reduce((sum, v) => sum + v, 0) / samples.length;   // a mic's constant offset is not sound
+  // In a long take one column covers more time than one slice: look at several and keep the loudest
+  const slices = Math.min(8, Math.max(1, Math.round(samples.length / cols / FFT_SIZE)));
   let peakDb = -Infinity;
   for (let x = 0; x < cols; x++) {
-    const start = Math.round((x + 0.5) / cols * samples.length) - FFT_SIZE / 2;
-    for (let i = 0; i < FFT_SIZE; i++) { re[i] = ((samples[start + i] ?? offset) - offset) * win[i]; im[i] = 0; }
-    fft(re, im);
-    for (let i = 0; i < mag.length; i++) mag[i] = Math.hypot(re[i], im[i]) * 4 / FFT_SIZE;
+    mag.fill(0);
+    for (let k = 0; k < slices; k++) {
+      const start = Math.round((x + (k + 0.5) / slices) / cols * samples.length) - FFT_SIZE / 2;
+      for (let i = 0; i < FFT_SIZE; i++) { re[i] = ((samples[start + i] ?? offset) - offset) * win[i]; im[i] = 0; }
+      fft(re, im);
+      for (let i = 0; i < mag.length; i++) mag[i] = Math.max(mag[i], Math.hypot(re[i], im[i]) * 4 / FFT_SIZE);
+    }
     for (let y = 0; y < rows; y++) {
       const mid = edge(y + 0.5), i = Math.min(Math.floor(mid), mag.length - 2);
       let m = mag[i] + (mag[i + 1] - mag[i]) * (mid - i);
@@ -526,8 +564,9 @@ function paint(chart, loudest, loudestName) {
     g.fillRect(PAD.left - 6, Math.round(y), 5, 1);
   }
   g.textAlign = 'center'; g.textBaseline = 'top';
-  for (let s = 0; s <= SECONDS; s += 2) {
-    const x = PAD.left + w * s / SECONDS;
+  const long = lasts(recording), every = [0.5, 1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1200].find(s => long / s <= Math.max(3, w / 48)) || 3600;
+  for (let s = 0; s <= long + 0.01; s += every) {
+    const x = PAD.left + w * s / long;
     g.fillRect(Math.round(x), PAD.top + h + 1, 1, 5);
     g.fillText(s, x, PAD.top + h + 9);
   }
@@ -557,7 +596,7 @@ function paint(chart, loudest, loudestName) {
   g.fillStyle = '#ffb020';
   for (const hit of recording.kind === 'beat' ? recording.hits : []) {
     if (hit.drum === 'none') continue;
-    const x = Math.round(PAD.left + w * hit.time / SECONDS);
+    const x = Math.round(PAD.left + w * hit.time / long);
     g.fillRect(x, PAD.top, 1, 10);
     g.textAlign = 'center'; g.textBaseline = 'top';
     g.fillText(DRUMS[heardAs(recording, hit)].letter, x, PAD.top + 12);
@@ -567,7 +606,7 @@ function paint(chart, loudest, loudestName) {
   for (const n of recording.kind === 'hum' ? recording.notes : []) {
     const y = PAD.top + h * (1 - scale.height(noteHz(n.midi)));
     if (y < PAD.top || y > PAD.top + h) continue;
-    g.fillRect(PAD.left + w * n.time / SECONDS, y - 1.5, w * n.length / SECONDS, 3);
+    g.fillRect(PAD.left + w * n.time / long, y - 1.5, w * n.length / long, 3);
   }
 
   chart.rpmNote.textContent = turns > 0
@@ -588,13 +627,13 @@ function paint(chart, loudest, loudestName) {
   readout.textContent = HINT;
 }
 
-function readPoint({ canvas, view, readout }, e) {
+function readPoint({ canvas, view, readout, recording }, e) {
   const box = canvas.getBoundingClientRect();
   const x = Math.floor(e.clientX - box.left - PAD.left), y = Math.floor(e.clientY - box.top - PAD.top);
   if (!view || x < 0 || y < 0 || x >= view.w || y >= view.h) { readout.textContent = HINT; return; }
   const hz = view.scale.at(1 - (y + 0.5) / view.h);
   const below = Math.round(view.loudest - view.db[y * view.w + x]);
-  readout.textContent = `${((x + 0.5) / view.w * SECONDS).toFixed(1)} s · ${hz < 100 ? hz.toFixed(1) : Math.round(hz).toLocaleString('en-US')} Hz · ` +
+  readout.textContent = `${((x + 0.5) / view.w * lasts(recording)).toFixed(1)} s · ${hz < 100 ? hz.toFixed(1) : Math.round(hz).toLocaleString('en-US')} Hz · ` +
     (below ? `${below} dB below ${view.loudestName}` : view.loudestName);
 }
 
@@ -1596,7 +1635,7 @@ function fillBeats() {
 function showControls() {
   app.querySelectorAll('[data-for]').forEach(el => el.classList.toggle('off', !el.dataset.for.split(' ').includes(mode())));
   if (mode() === 'hum' && $('backing').value) $('count-row').classList.add('off');   // the beat sets the tempo
-  if (!button.disabled || button.textContent.startsWith('Record ')) button.textContent = idleLabel();
+  if (!lastingTake) button.textContent = idleLabel();
 }
 $('backing').addEventListener('change', () => { pickedBeat = $('backing').value; showControls(); });
 $('bars').addEventListener('change', showControls);
