@@ -1,4 +1,4 @@
-// Computes the sound of one piano or bass note, so no instrument files are needed.
+// Computes the sound of one piano, bass or whistle note, so no instrument files are needed.
 export const noteHz = midi => 440 * 2 ** ((midi - 69) / 12);
 
 export function noteSamples(instrument, midi, rate) {
@@ -21,6 +21,18 @@ export function noteSamples(instrument, midi, rate) {
       top = Math.max(top, Math.abs(now));
     }
     return out.map(v => v / top);
+  }
+  if (instrument === 'whistle') {
+    // One clean tone with a little breath, and a gentle wobble once it has settled
+    let turn = 0, air = 0;
+    for (let i = 0; i < out.length; i++) {
+      const t = i / rate, wobble = 0.12 * Math.min(1, Math.max(0, t - 0.2) * 4) * Math.sin(2 * Math.PI * 5.2 * t);
+      const slide = -0.5 * Math.exp(-t / 0.02);   // whistles slide up into a note
+      turn += 2 * Math.PI * hz * 2 ** ((wobble + slide) / 12) / rate;
+      air += 0.3 * (Math.random() * 2 - 1 - air);
+      out[i] = Math.min(1, t / 0.025) * (0.9 * Math.sin(turn) + 0.04 * Math.sin(2 * turn) + 0.05 * air * (1 + Math.sin(turn)));
+    }
+    return out;
   }
   // Piano: overtones slightly sharp of whole multiples, the high ones fading first
   const length = 1.6 * 2 ** ((60 - midi) / 24);

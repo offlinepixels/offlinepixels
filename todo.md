@@ -98,6 +98,8 @@ Also: the sound recorder itself is live as a beta and still needs its own phone 
 - [x] Brought in from ~/car-noise, restyled to the site, in Creators and first on the home page slides, with FAQ
 - [x] Learns the visitor's sounds from hand fixes, and edits are heard while the beat plays
 - [x] Opens like an app from the home screen and without internet after the first visit
+- [x] "Turn it into" (2026-12-30, owner request): any beat, hum or whistle becomes drums only (real kit or 808), 808 drums and bass, guitar, piano, bass, whistle, synth, or the visitor's own sound; whistles are followed up to 4,500 Hz and become notes or drums (low kick, middle snare, high hat); throat kicks stay kicks; tongue clicks are their own drum (Click, a rimshot). Tested only with made-up sounds; tests in `parked/tests/turn/`
+- [ ] The owner tries it with their own throat kicks, tongue clicks and whistles (published 2026-12-30 so they can test on a phone)
 - [ ] Try it on a real iPhone and Android phone (mic, playback with the silent switch on, saving files)
 - [ ] Try Safari and Firefox on a computer
 - [ ] Open a saved MIDI file in GarageBand or FL Studio

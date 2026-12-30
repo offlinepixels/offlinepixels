@@ -1968,6 +1968,10 @@ html.fs-on .swprompter{z-index:97}
 .sr .slide{position:relative;padding-bottom:20px}
 .sr .defmark{position:absolute;bottom:0;transform:translateX(-50%);padding-top:8px;color:var(--mute);font-size:12px;font-weight:400;line-height:1;white-space:nowrap}
 .sr .defmark::before{content:"";position:absolute;top:0;left:50%;width:2px;height:6px;background:#b4500a}
+.sr .turn:not(:empty){display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sr .turn p{flex:1 0 100%;margin:0;font-weight:700}
+.sr .turn button{min-height:44px;margin:0;padding:8px 14px;border-color:var(--edge);background:#fff;font-size:15px}
+.sr .turn button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .sr .beat-tools{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:12px}
 .sr .beat-tools input[type=number]{width:110px}
 .sr .beat-tools button{min-height:44px}

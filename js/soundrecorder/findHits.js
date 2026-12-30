@@ -86,9 +86,17 @@ export function findHits({ samples, rate }, { sensitivity, gate = 0, kickTop, ha
   }
   // Voice: a closed-mouth "mmm" stays low all through and is a bass note; "huh" opens up after its start.
   // A sound that starts with a deep thump, like "bam", stays a kick.
+  // A tongue click: one hollow knock in the middle pitches, gone within about 40 ms, with hardly any hiss or thump
+  const isClick = f => {
+    const body = range(f, f + Math.round(0.03 * rate / hop)), top = Math.max(...body.map(k => power[k])), peak = body.find(k => power[k] === top);
+    const later = Math.max(...range(peak + Math.round(0.045 * rate / hop), peak + Math.round(0.07 * rate / hop)).map(k => power[k]), 0);
+    const all = band(peak, 0, 20000) + 1e-12;
+    return later < top * 0.02 && band(peak, 500, 3500) > all * 0.75 && band(peak, hatFrom, 20000) < all * 0.15;
+  };
   hits.forEach((hit, n) => {
     const { low, frame } = hit;
     delete hit.low;
+    if (isClick(frame)) hit.drum = 'click';
     hit.print = soundPrint(k => k < Math.min(count, hits[n + 1]?.frame ?? count) ? frames[k] : null, frame, floor, rate / size, rate / hop);
     const until = Math.min(hits[n + 1]?.time ?? Infinity, hit.time + 1.5);
     const voice = heldVoice({ samples, rate }, hit.time, until);
@@ -97,8 +105,10 @@ export function findHits({ samples, rate }, { sensitivity, gate = 0, kickTop, ha
     const body = range(frame + hold, Math.min(count, frame + Math.max(hold + 1, Math.round(voice.length * rate / hop))));
     const total = body.reduce((sum, f) => sum + power[f], 1e-12);
     const share = (from, to) => body.reduce((sum, f) => sum + band(f, from, to), 0) / total;
-    if (voice.length >= 0.16 && share(0, 600) > 0.93) hit.drum = 'bass';
+    // A throat kick is low and voiced too, but it dies away at once; a hummed note is held
+    if (voice.length >= 0.16 && voice.held > 0.5 && share(0, 600) > 0.93) hit.drum = 'bass';
     else if (voice.length >= 0.09 && low < 0.8 && share(300, 3500) > 0.55 && share(hatFrom, 20000) < 0.2) hit.drum = 'huh';
+    else if (voice.length >= 0.16 && share(0, 600) > 0.93) hit.drum = 'kick';
   });
   // A hiss that rings on is an open hat. Its length counts only up to the next hit.
   hits.forEach((hit, n) => {
@@ -147,5 +157,6 @@ function heldVoice({ samples, rate }, from, until) {
   if (n < 0) n = used.length;
   const pitches = used.slice(0, n).map(f => f.pitch).filter(p => p !== null);
   if (n < 5 || pitches.length < n * 0.6) return null;
-  return { midi: Math.round(quantile(pitches, 0.5)), length: n * step };
+  const middle = used.slice(Math.floor(n / 3), Math.ceil(n * 2 / 3)).map(f => f.level);
+  return { midi: Math.round(quantile(pitches, 0.5)), length: n * step, held: quantile(middle, 0.5) / top };
 }

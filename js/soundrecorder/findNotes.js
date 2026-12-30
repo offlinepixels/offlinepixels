@@ -1,11 +1,14 @@
 // Turns a hummed recording into notes.
 import { quantile } from './quantile.js';
 import { trackPitch } from './trackPitch.js';
+import { trackWhistle } from './trackWhistle.js';
 
 export function findNotes(recording) {
-  const { frames, step, lead } = trackPitch(recording);
-  const loud = quantile(frames.map(f => f.level), 0.95), hushed = quantile(frames.map(f => f.level), 0.05);
-  const gate = Math.max(loud * 0.08, Math.min(hushed * 3, loud * 0.4));
+  // A whistle is too high for the voice tracker. Whichever tracker follows more of the loud sound is believed.
+  const sounding = ({ frames }) => { const gate = gateOf(frames); return frames.filter(f => f.pitch !== null && f.level > gate).length; };
+  const sung = trackPitch(recording), whistled = trackWhistle(recording), whistle = sounding(whistled) > sounding(sung);
+  const { frames, step, lead } = whistle ? whistled : sung;
+  const loud = quantile(frames.map(f => f.level), 0.95), gate = gateOf(frames);
   const voiced = frames.map(f => f.pitch !== null && f.level > gate);
   // A 5-frame median removes single-frame octave slips
   const pitch = frames.map((f, i) => {
@@ -24,7 +27,8 @@ export function findNotes(recording) {
       const inside = pitch.slice(from, end).filter(p => p !== null);
       notes.push({
         midi: Math.round(quantile(inside, 0.5) - drift), time: from * step + lead, length: (end - from) * step,
-        level: Math.min(1, Math.max(...frames.slice(from, end).map(f => f.level)) / loud)
+        level: Math.min(1, Math.max(...frames.slice(from, end).map(f => f.level)) / loud),
+        ...(whistle && { whistle })
       });
     }
     from = -1; away = gap = top = 0; dipped = false;
@@ -44,4 +48,10 @@ export function findNotes(recording) {
   }
   close(frames.length);
   return notes;
+}
+
+// How loud a moment must be to count: well over the room, and not far below the loudest parts
+function gateOf(frames) {
+  const levels = frames.map(f => f.level), loud = quantile(levels, 0.95), hushed = quantile(levels, 0.05);
+  return Math.max(loud * 0.08, Math.min(hushed * 3, loud * 0.4));
 }

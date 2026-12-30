@@ -6,6 +6,8 @@ import { quantile } from '../soundrecorder/quantile.js';
 import { findHits } from '../soundrecorder/findHits.js';
 import { findTempo, gridSteps } from '../soundrecorder/findTempo.js';
 import { findNotes } from '../soundrecorder/findNotes.js';
+import { hitsToNotes } from '../soundrecorder/hitsToNotes.js';
+import { notesToHits } from '../soundrecorder/notesToHits.js';
 import { noteHz, noteSamples } from '../soundrecorder/noteSamples.js';
 import { midiFile } from '../soundrecorder/midiFile.js';
 import { wavFile } from '../soundrecorder/wavFile.js';
@@ -17,7 +19,7 @@ const LONG_SLICE = 16384;       // long enough to separate engine multiples at i
 const LOW_END = { min: 5, max: 300, ticks: [50, 100, 150, 200, 250, 300] };   // even steps, so engine multiples are evenly spaced
 const FULL = { min: 10, max: 16000, log: true, ticks: [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000] };
 const BEAT = { min: 40, max: 16000, log: true, ticks: [50, 100, 200, 500, 1000, 2000, 5000, 10000] };
-const HUM = { min: 60, max: 2000, log: true, ticks: [100, 200, 500, 1000, 2000] };
+const HUM = { min: 60, max: 4500, log: true, ticks: [100, 200, 500, 1000, 2000, 4000] };
 const RANGE_DB = 70;            // darkest color = this far below the loudest point
 const MULTIPLES = 8;            // engine speed lines: 1x to 8x
 const PAD = { left: 64, right: 34, top: 30, bottom: 46 };
@@ -30,6 +32,7 @@ const button = document.getElementById('go'), statusEl = $('status'), list = $('
 const cards = [];
 const mode = () => $('mode').value;                       // car, beat, hum or lyrics
 const kindOf = recording => recording.kind || 'car';
+const madeIn = recording => recording.madeIn || kindOf(recording);   // a hum turned into drums still belongs to Hum mode
 const chosenBeat = () => cards.map(c => c.recording).find(rec => kindOf(rec) === 'beat' && String(rec.at) === $('backing').value);
 const idleLabel = () => mode() === 'lyrics' ? `Record ${$('bars').value} bars` : 'Record 10 seconds';
 
@@ -46,6 +49,7 @@ async function take(base) {
     const musical = mode() !== 'car', layer = base;
     if (mode() === 'hum' || mode() === 'lyrics') base = chosenBeat();
     if (mode() === 'lyrics' && !base) throw new Error('make a beat in Beat mode first, then pick it here.');
+    if (base) await Promise.all(setsFor(base).map(loadSounds));
     const count = base ? base.bpm : musical ? Number($('count').value) : 0;
     if (count && (count < 40 || count > 240)) throw new Error('the count-in must be between 40 and 240 BPM, or empty.');
     const metronome = musical && $('metronome').checked;
@@ -70,6 +74,10 @@ async function take(base) {
     else Object.assign(recording, {
       car: $('car').value.trim(), spot: $('spot').value.trim(), rpm: $('rpm').value, gear: $('gear').value
     });
+    if ((mode() === 'beat' && !layer) || mode() === 'hum') {
+      const usual = usualTurn(mode());
+      if (usual || recording.notes?.some(n => n.whistle)) applyTurn(recording, usual || 'whistle');
+    }
     track('sound_recorder', { action: 'record', mode: mode() });
     let saved = true;
     try { recording.id = await store('readwrite', s => s.add(recording)); } catch { saved = false; }
@@ -233,10 +241,10 @@ function fillCompare(keep = true) {
   // Open for newcomers, folded once there is something to look at
   if ($('help').dataset.mode !== mode()) {
     $('help').dataset.mode = mode();
-    $('help').open = !cards.some(c => kindOf(c.recording) === mode());
+    $('help').open = !cards.some(c => madeIn(c.recording) === mode());
     showHelp();
   }
-  $('empty').hidden = cards.some(c => kindOf(c.recording) === mode());
+  $('empty').hidden = cards.some(c => madeIn(c.recording) === mode());
   $('empty').textContent = {
     car: 'Make a recording. Its chart, Play button, RPM lines and pitch range will appear here. With two recordings you also get before and after.',
     beat: 'Record a beat with your mouth. Its drum pattern, tempo, Play beat and Save MIDI will appear here.',
@@ -281,7 +289,7 @@ function addCard(recording) {
   el.className = 'card';
   el.innerHTML = `<header><div><h2></h2><p class="when"></p></div><div class="actions"><button type="button" class="play">Play</button><button type="button" class="save-sound">Save sound</button><button type="button" class="delete">Delete</button></div></header>
     <p class="words"></p><canvas role="img"></canvas><p class="readout"></p><p class="rpm-note"></p>
-    <div class="beat"></div><label class="fix">What fixed it <input type="text" maxlength="200" autocomplete="off" placeholder="Fill in once it is fixed"><span role="status"></span></label>`;
+    <div class="turn"></div><div class="beat"></div><label class="fix">What fixed it <input type="text" maxlength="200" autocomplete="off" placeholder="Fill in once it is fixed"><span role="status"></span></label>`;
   const notes = describe(recording);
   el.querySelector('h2').textContent = notes;
   el.querySelector('.when').textContent = when(recording);
@@ -324,8 +332,9 @@ function addCard(recording) {
   fix.addEventListener('change', saveFix);
   const kind = kindOf(recording);
   el.querySelector('.fix').classList.toggle('hidden', kind !== 'car');
-  el.classList.toggle('hidden', kind !== mode());
+  el.classList.toggle('hidden', madeIn(recording) !== mode());
   if (kind === 'lyrics') for (const q of ['canvas', '.readout', '.rpm-note']) el.querySelector(q).classList.add('hidden');
+  if (kind === 'beat' || kind === 'hum') buildTurn(card);
   if (kind !== 'car') ({ beat: buildBeat, hum: buildHum, lyrics: buildLyrics })[kind](card);
   list.prepend(el);
   cards.push(card);
@@ -546,16 +555,16 @@ function paint(chart, loudest, loudestName) {
   }
   // Beat hits: a tick and letter at the top of the plot
   g.fillStyle = '#ffb020';
-  for (const hit of recording.hits || []) {
+  for (const hit of recording.kind === 'beat' ? recording.hits : []) {
     if (hit.drum === 'none') continue;
     const x = Math.round(PAD.left + w * hit.time / SECONDS);
     g.fillRect(x, PAD.top, 1, 10);
     g.textAlign = 'center'; g.textBaseline = 'top';
-    g.fillText(DRUMS[hit.drum].letter, x, PAD.top + 12);
+    g.fillText(DRUMS[heardAs(recording, hit)].letter, x, PAD.top + 12);
   }
 
   // Hummed notes: a line at the pitch each one was heard as
-  for (const n of recording.notes || []) {
+  for (const n of recording.kind === 'hum' ? recording.notes : []) {
     const y = PAD.top + h * (1 - scale.height(noteHz(n.midi)));
     if (y < PAD.top || y > PAD.top + h) continue;
     g.fillRect(PAD.left + w * n.time / SECONDS, y - 1.5, w * n.length / SECONDS, 3);
@@ -597,10 +606,14 @@ const DRUMS = {
   open:  { name: 'Open hat', letter: 'o', note: 46 },
   bass:  { name: 'Bass',  letter: 'M' },              // a hummed note, on its own MIDI track
   huh:   { name: 'Huh',   letter: 'H', note: 39 },
+  click: { name: 'Click', letter: 'C', note: 37 },    // a tongue click
   none:  { name: 'Skip',  letter: '.' }
 };
 
 // sensitivity 1 to 10; gate in % of the loudest hits; kickTop and hatFrom are the cutoffs in Hz
+const drumsOnly = recording => recording.kit === '808' || recording.kit === 'real';
+// With drums alone, a low "mmm" is played, shown and saved as a kick
+const heardAs = (recording, { drum }) => drum === 'bass' && drumsOnly(recording) ? 'kick' : drum;
 const TUNING = { sensitivity: 5, gate: 16, kickTop: 300, hatFrom: 3500 };
 // Locked settings are used for every new take; otherwise each take starts from the defaults
 function lockedTuning() {
@@ -652,8 +665,15 @@ function learnedText() {
     : 'A sound got the wrong name? Tap it and pick the right one. The page remembers how you make it and uses that on your next takes.';
 }
 
+// A whistled take has no drum sounds in it, so its notes become the drums
+const whistles = new WeakMap();
+function whistledNotes(recording) {
+  if (!whistles.has(recording.samples)) whistles.set(recording.samples, findNotes(recording).filter(n => n.whistle));
+  return whistles.get(recording.samples);
+}
 function findBeat(recording, countBpm, tuning = TUNING) {
-  const hits = useLearned(findHits(recording, tuning)), bpm = findTempo(hits.map(h => h.time), countBpm);
+  const whistled = whistledNotes(recording);
+  const hits = whistled.length > 2 ? notesToHits(whistled) : useLearned(findHits(recording, tuning)), bpm = findTempo(hits.map(h => h.time), countBpm);
   return { hits, bpm: bpm || countBpm || 120, tempoFound: !!bpm, snap: !!bpm, countBpm, tuning };
 }
 
@@ -676,8 +696,8 @@ function bassMidi({ midi = 36 }) {
 }
 
 // The hits as played back and saved: seconds from the first hit, snapped to sixteenths if asked
-function pattern({ hits, bpm, snap }) {
-  const used = hits.filter(h => h.drum !== 'none'), beat = 60 / bpm;
+function pattern({ hits, bpm, snap, kit }) {
+  const used = hits.filter(h => h.drum !== 'none').map(h => ({ ...h, drum: heardAs({ kit }, h) })), beat = 60 / bpm;
   const steps = gridSteps(used.map(h => h.time), beat);
   return used.map((h, i) => ({ ...h, heardAt: h.time, step: steps[i], time: snap ? steps[i] * beat / 4 : h.time - used[0].time }));
 }
@@ -693,7 +713,7 @@ function arrangement(recording) {
     const used = rec.hits.filter(h => h.drum !== 'none');
     if (!used.length) return [];
     const first = Math.round((used[0].time - (rec.downbeat || 0)) * rec.bpm / 15) + (rec.shift || 0);
-    return pattern({ ...rec, snap: recording.snap }).map(h =>
+    return pattern({ ...rec, snap: recording.snap, kit: recording.kit }).map(h =>
       ({ ...h, source: rec, step: h.step + first, time: h.time * rec.bpm / recording.bpm + first * sixteenth }));
   }).filter(hits => hits.length);
   if (!layers.length) return { hits: own, bars: ownBars, layered: false };
@@ -715,7 +735,7 @@ function arrangement(recording) {
 
 // One row per drum, for beats where drums sound together
 function lanesText({ hits, bars }) {
-  return ['huh', 'open', 'hat', 'snare', 'kick', 'bass'].filter(drum => hits.some(h => h.drum === drum)).map(drum => {
+  return ['click', 'huh', 'open', 'hat', 'snare', 'kick', 'bass'].filter(drum => hits.some(h => h.drum === drum)).map(drum => {
     const on = new Set(hits.filter(h => h.drum === drum).map(h => h.step));
     const cells = Array.from({ length: bars * 16 }, (_, k) =>
       (on.has(k) ? DRUMS[drum].letter : '.') + (k % 16 === 15 ? '  | ' : k % 4 === 3 ? '  ' : ' '));
@@ -794,26 +814,55 @@ function hitLength(source, heardAt) {
   return most;
 }
 
-// Recorded Roland TR-808 hits (public domain, see kit808/README.md)
-const kit808 = {};
-const kitReady = Promise.all(['kick', 'snare', 'hat', 'open', 'clap'].map(async drum => {
-  const file = await fetch(`/sound-recorder/kit808/${drum}.wav`);
-  if (!file.ok) throw new Error(drum);
-  const buffer = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await file.arrayBuffer());
-  // A raw 808 kick sits near 50 Hz, which laptop and phone speakers barely play. Driving it like an
-  // overloaded amp adds higher tones, so it can be heard anywhere. ring: seconds before it fades.
-  const { drive, ring, volume } = {
-    kick: { drive: 7, ring: 0.28, volume: 0.85 }, snare: { drive: 4, ring: 0.15, volume: 0.75 },
-    hat: { drive: 2, ring: 1, volume: 0.45 }, open: { drive: 2, ring: 1, volume: 0.45 }, clap: { drive: 2.5, ring: 0.5, volume: 0.8 }
-  }[drum];
-  const data = buffer.getChannelData(0), top = () => data.reduce((most, v) => Math.max(most, Math.abs(v)), 0.001);
-  const before = top();
-  data.forEach((v, i) => {
-    const x = v / before;
-    data[i] = Math.tanh(drive * x + 0.25 * drive * x * x) * Math.exp(-i / buffer.sampleRate / ring);
-  });
-  kit808[drum === 'clap' ? 'huh' : drum] = { buffer, volume: volume / top() };
-})).catch(() => { statusEl.textContent = 'The 808 sounds could not be loaded, so simple drum sounds are used. Reload the page to try again.'; });
+// Recorded drums and guitar, all public domain (see the README.md in each folder)
+// A raw 808 kick sits near 50 Hz, which laptop and phone speakers barely play. Driving it like an
+// overloaded amp adds higher tones, so it can be heard anywhere. ring: seconds before it fades.
+const KITS = {
+  808: { folder: 'kit808', name: '808', drums: {
+    kick: { drive: 7, ring: 0.28, volume: 0.85 }, snare: { drive: 4, ring: 0.15, volume: 0.75 }, hat: { drive: 2, ring: 1, volume: 0.45 },
+    open: { drive: 2, ring: 1, volume: 0.45 }, huh: { file: 'clap', drive: 2.5, ring: 0.5, volume: 0.8 }, click: { drive: 1.5, ring: 1, volume: 0.6 }
+  } },
+  real: { folder: 'kitreal', name: 'drum kit', drums: {
+    kick: { drive: 2.5, ring: 1, volume: 0.9 }, snare: { drive: 1.2, ring: 1, volume: 0.75 }, hat: { drive: 1, ring: 1, volume: 0.4 },
+    open: { drive: 1, ring: 1, volume: 0.4 }, huh: { file: 'tom', drive: 1.5, ring: 1, volume: 0.8 }, click: { drive: 1, ring: 1, volume: 0.6 }
+  } }
+};
+const GUITAR = [40, 45, 50, 55, 59, 64, 69, 74];   // the recorded notes; the others are the nearest one, sped up or slowed down
+const loaded = { 808: {}, real: {}, guitar: {} }, loading = {};
+async function soundFile(path) {
+  const file = await fetch('/sound-recorder/' + path);
+  if (!file.ok) throw new Error(path);
+  return new OfflineAudioContext(1, 1, 44100).decodeAudioData(await file.arrayBuffer());
+}
+// Fetches one set of sounds, once. A set that is not used is never downloaded.
+function loadSounds(set) {
+  return loading[set] ??= (set === 'guitar' ? Promise.all(GUITAR.map(async midi => { loaded.guitar[midi] = await soundFile(`guitar/${midi}.wav`); }))
+    : Promise.all(Object.entries(KITS[set].drums).map(async ([drum, { file = drum, drive, ring, volume }]) => {
+      const buffer = await soundFile(`${KITS[set].folder}/${file}.wav`);
+      const data = buffer.getChannelData(0), top = () => data.reduce((most, v) => Math.max(most, Math.abs(v)), 0.001), before = top();
+      data.forEach((v, i) => {
+        const x = v / before;
+        data[i] = Math.tanh(drive * x + 0.25 * drive * x * x * (set === '808')) * Math.exp(-i / buffer.sampleRate / ring);
+      });
+      loaded[set][drum] = { buffer, volume: volume / top() };
+    }))).then(() => { loading[set].done = true; }).catch(() => {
+      delete loading[set];
+      statusEl.textContent = `The ${set === 'guitar' ? 'guitar' : KITS[set].name} sounds could not be loaded, so simple sounds are used. Connect to the internet and try again.`;
+    });
+}
+const setsFor = recording => {
+  const backing = (kindOf(recording) === 'lyrics' || (recording.withBeat && kindOf(recording) === 'hum')) && beatAt(recording.backing);
+  const own = kindOf(recording) === 'hum' ? recording.instrument === 'guitar' && 'guitar' : { 808: '808', drums: '808', real: 'real' }[recording.kit];
+  return [own, ...(backing ? setsFor(backing) : [])].filter(Boolean);
+};
+// Runs at once when the sounds are there, so phones still count it as part of the tap
+function withSounds(recording, then) {
+  const missing = setsFor(recording).filter(set => !loading[set]?.done);
+  if (!missing.length) return then();
+  statusEl.textContent = 'Loading the sounds…';
+  return Promise.all(missing.map(loadSounds)).then(() => { if (statusEl.textContent.startsWith('Loading')) statusEl.textContent = ''; return then(); });
+}
+const kitReady = loadSounds('808');
 
 // after: leave out what comes earlier, for picking up in the middle
 function playDrums(ctx, recording, loop, startAt = ctx.currentTime + 0.1, after = -1) {
@@ -832,7 +881,7 @@ function playDrums(ctx, recording, loop, startAt = ctx.currentTime + 0.1, after 
     const source = new AudioBufferSourceNode(ctx, { buffer: noise });
     return voice(source, at, length, volume, new BiquadFilterNode(ctx, { type, frequency }));
   };
-  const clip = voiceClips(ctx), mine = (recording.kit || 'voice') === 'voice';
+  const clip = voiceClips(ctx), mine = (recording.kit || 'voice') === 'voice', kit = loaded[recording.kit === 'real' ? 'real' : '808'];
   const pass = (start, hits) => hits.forEach(hit => {
     const { time, drum, level, heardAt, source = recording } = hit;
     if (start + time <= after) return;
@@ -847,18 +896,19 @@ function playDrums(ctx, recording, loop, startAt = ctx.currentTime + 0.1, after 
       return;
     }
     if (mine) { last = clip(source, heardAt, hitLength(source, heardAt), start + time); return; }
-    if (kit808[drum]) {
-      last = new AudioBufferSourceNode(ctx, { buffer: kit808[drum].buffer });
-      last.connect(new GainNode(ctx, { gain: kit808[drum].volume * (0.65 + 0.35 * level) })).connect(ctx.destination);
+    if (kit[drum]) {
+      last = new AudioBufferSourceNode(ctx, { buffer: kit[drum].buffer });
+      last.connect(new GainNode(ctx, { gain: kit[drum].volume * (0.65 + 0.35 * level) })).connect(ctx.destination);
       startSound(last, start + time);
       return;
     }
     const at = start + time, volume = 0.3 + 0.5 * level;   // computed drums, if the files are missing
-    if (drum === 'kick') {
-      const tone = new OscillatorNode(ctx, { frequency: 150 });
-      tone.frequency.setValueAtTime(150, at);
-      tone.frequency.exponentialRampToValueAtTime(45, at + 0.12);
-      last = voice(tone, at, 0.3, volume);
+    if (drum === 'kick' || drum === 'click') {
+      const deep = drum === 'kick' ? 1 : 8;
+      const tone = new OscillatorNode(ctx, { frequency: 150 * deep });
+      tone.frequency.setValueAtTime(150 * deep, at);
+      tone.frequency.exponentialRampToValueAtTime(45 * deep, at + 0.12);
+      last = voice(tone, at, 0.3 / deep, volume);
     } else if (drum === 'snare') {
       voice(new OscillatorNode(ctx, { frequency: 190 }), at, 0.1, volume * 0.5);
       last = hiss(at, 0.2, volume * 0.7, 'highpass', 1200);
@@ -960,7 +1010,6 @@ function buildBeat(card) {
     <div class="beat-tools main">
       <label>Tempo (BPM) <input type="number" min="40" max="240" step="0.1"></label>
       <label class="snap"><input type="checkbox"> Snap to the beat</label>
-      <label>Sound <select class="kit"><option value="voice">My voice</option><option value="drums">808 drums</option></select></label>
       <button type="button" class="play">Play beat</button>
       <button type="button" class="play loop"></button>
       <button type="button" class="wav">Save audio</button>
@@ -982,13 +1031,11 @@ function buildBeat(card) {
   }
   snap.checked = recording.snap;
   recording.kit ??= 'voice';
-  find('.kit').value = recording.kit;
-  find('.kit').addEventListener('change', e => { recording.kit = e.target.value; changed(); });
 
   const chip = hit => {
     const pick = document.createElement('select');
-    pick.append(...Object.entries(DRUMS).map(([key, { name }]) => new Option(name, key)));
-    pick.value = hit.drum;
+    pick.append(...Object.entries(DRUMS).filter(([key]) => key !== 'bass' || !drumsOnly(recording)).map(([key, { name }]) => new Option(name, key)));
+    pick.value = heardAs(recording, hit);
     pick.setAttribute('aria-label', `Hit at ${hit.time.toFixed(1)} seconds`);
     pick.classList.toggle('none', hit.drum === 'none');
     pick.addEventListener('change', () => {
@@ -1045,11 +1092,11 @@ function buildBeat(card) {
     // Tempo and the beat in words, above the chart
     el.querySelector('h2').textContent = !any ? name : recording.tempoFound
       ? `${name} · ${recording.bpm} BPM` : `${name} · no steady tempo found`;
-    el.querySelector('.words').textContent = used.map(h => DRUMS[h.drum].name.toLowerCase()).join(', ');
+    el.querySelector('.words').textContent = used.map(h => DRUMS[heardAs(recording, h)].name.toLowerCase()).join(', ');
     find('.tempo-note').textContent = !recording.hits.length
       ? 'No hits found. Slide Catch more hits to the right, or get closer to the mic and make each sound short and sharp.'
       : (recording.tempoFound ? '' : `Could not find a steady tempo, so it is set to ${recording.bpm}. `) +
-        'B is kick, K is snare, t is closed hat, o is open hat, M is bass, H is huh. Tap a hit to change it.';
+        `B is kick, K is snare, t is closed hat, o is open hat, ${drumsOnly(recording) ? '' : 'M is bass, '}H is huh, C is a tongue click. Tap a hit to change it.`;
     find('.pattern').textContent = !any ? '' : arranged.layered ? lanesText(arranged) : patternText(recording);
     find('.pattern').classList.toggle('hidden', !any);
     // Stays in reach while playing, even if a slider leaves no hits for a moment
@@ -1081,6 +1128,7 @@ function buildBeat(card) {
 
   let tuneTimer;
   const applyTuning = () => {
+    if (kindOf(recording) !== 'beat') return;   // turned into an instrument meanwhile
     retune(recording);
     showHits();
     changed();
@@ -1110,13 +1158,13 @@ function buildBeat(card) {
     } else tempo.value = recording.bpm;
   });
   snap.addEventListener('change', () => { recording.snap = snap.checked; changed(); });
-  find('.play').addEventListener('click', () => play(find('.play'),
-    (ctx, start, after) => playDrums(ctx, recording, false, start, after), () => ({ bpm: recording.bpm })));
-  find('.loop').addEventListener('click', () => play(find('.loop'),
-    (ctx, start, after) => playDrums(ctx, recording, true, start, after), () => ({ bpm: recording.bpm, bars: arrangement(recording).bars })));
+  find('.play').addEventListener('click', () => withSounds(recording, () => play(find('.play'),
+    (ctx, start, after) => playDrums(ctx, recording, false, start, after), () => ({ bpm: recording.bpm }))));
+  find('.loop').addEventListener('click', () => withSounds(recording, () => play(find('.loop'),
+    (ctx, start, after) => playDrums(ctx, recording, true, start, after), () => ({ bpm: recording.bpm, bars: arrangement(recording).bars }))));
   find('.wav').addEventListener('click', () => {
     const { hits, bars } = arrangement(recording);
-    saveAudio(find('.wav'), 'beat', recording.bpm, Math.max(bars, barsNeeded(hits.at(-1).time + 0.05, recording.bpm)), ctx => playDrums(ctx, recording, false, 0));
+    withSounds(recording, () => saveAudio(find('.wav'), 'beat', recording.bpm, Math.max(bars, barsNeeded(hits.at(-1).time + 0.05, recording.bpm)), ctx => playDrums(ctx, recording, false, 0)));
   });
   find('.add-layer').addEventListener('click', () => take(recording));
   find('.midi').addEventListener('click', () => {
@@ -1125,6 +1173,75 @@ function buildBeat(card) {
   });
   showHits();
   show();
+}
+
+// ---- Turn it into: any beat, hum or whistle can become drums or an instrument ----
+const TURNS = {
+  real:    { name: 'Drums', kind: 'beat', kit: 'real' },
+  808:     { name: '808 drums', kind: 'beat', kit: '808' },
+  drums:   { name: '808 drums and bass', kind: 'beat', kit: 'drums' },
+  guitar:  { name: 'Guitar', kind: 'hum' },
+  piano:   { name: 'Piano', kind: 'hum' },
+  bass:    { name: 'Bass', kind: 'hum' },
+  whistle: { name: 'Whistle', kind: 'hum' },
+  synth:   { name: 'Synth', kind: 'hum' },
+  voice:   { name: 'My own sound', kit: 'voice' }
+};
+const ORDER = ['real', '808', 'drums', 'guitar', 'piano', 'bass', 'whistle', 'synth', 'voice'];
+const turnOf = recording => kindOf(recording) === 'beat' ? recording.kit || 'voice' : recording.instrument || 'piano';
+// The last choice in each mode is used for the next take
+function usualTurn(from) {
+  try { const turn = localStorage.getItem('sound-turn-' + from); return Object.hasOwn(TURNS, turn || '') ? turn : null; } catch { return null; }
+}
+function applyTurn(recording, turn) {
+  const { kind = madeIn(recording), kit } = TURNS[turn];
+  if (kind !== kindOf(recording)) recording.madeIn ??= kindOf(recording);
+  if (kind === 'beat') {
+    if (!recording.hits) {
+      const { hits, bpm, tuning, tempoFound } = findBeat(recording, recording.countBpm, { ...TUNING, ...lockedTuning() });
+      Object.assign(recording, { hits, tuning, tempoFound: true }, tempoFound && recording.bpm === 120 && { bpm });
+    }
+    recording.kit = kit;
+  } else {
+    if (!recording.notes) {
+      const notes = findNotes(recording), hits = recording.hits.filter(h => h.drum !== 'none');
+      recording.fromHits = notes.length < hits.length * 0.6;
+      recording.notes = recording.fromHits ? hitsToNotes(hits) : notes;
+    }
+    recording.instrument = turn;
+  }
+  recording.kind = kind;
+}
+function buildTurn(card) {
+  const { recording, el } = card, box = el.querySelector('.turn'), now = turnOf(recording);
+  // A layer plays inside its beat, so it can only be drums
+  const choices = ORDER.map(turn => [turn, TURNS[turn]]).filter(([, { kind }]) => recording.layerOf === undefined || kind !== 'hum');
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Turn it into');
+  box.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Turn it into' }), ...choices.map(([turn, { name }]) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name });
+    b.dataset.turn = turn;
+    b.setAttribute('aria-pressed', turn === now);
+    b.addEventListener('click', () => turnInto(card, turn));
+    return b;
+  }));
+}
+function turnInto(card, turn) {
+  const { recording, el } = card, was = playing && el.querySelector('.beat').contains(playing.button) && (playing.button.classList.contains('loop') ? '.loop' : '.play');
+  stopPlaying();
+  applyTurn(recording, turn);
+  if (recording.layerOf === undefined) try { localStorage.setItem('sound-turn-' + madeIn(recording), turn); } catch {}
+  card.showLearned = null;
+  buildTurn(card);
+  (kindOf(recording) === 'beat' ? buildBeat : buildHum)(card);
+  draw(card);
+  fillBeats();
+  cards.filter(c => c.recording.backing === recording.at).forEach(c => c.show());
+  keep(recording);
+  el.querySelector(`[data-turn="${turn}"]`).focus({ preventScroll: true });
+  track('sound_recorder', { action: 'turn_into', turn, mode: mode() });
+  const again = was && (el.querySelector('.beat ' + was) || el.querySelector('.beat .play'));
+  if (again) again.click(); else setsFor(recording).forEach(loadSounds);
 }
 
 // ---- Hum mode ----
@@ -1144,21 +1261,25 @@ function melody({ notes, bpm, snap, downbeat }) {
     .filter(n => n.length > 0.01);
 }
 
-// Instruments are computed, not sampled, so the page needs no sound files.
+// The guitar is recorded; the others are computed, so they need no sound files.
 // program: the General MIDI instrument a music app should pick
 const INSTRUMENTS = {
   piano: { name: 'Piano', program: 0 },
+  guitar: { name: 'Guitar', program: 24 },
+  whistle: { name: 'Whistle', program: 78 },
   bass:  { name: 'Bass',  program: 33 },
   synth: { name: 'Synth', program: 80 },
   voice: { name: 'My voice', program: 53 }
 };
 
-// The melody for its instrument: a bass plays the tune whole octaves lower
+// The melody for its instrument, moved whole octaves to where that instrument sounds like itself.
+// A whistled tune comes down for the others, since few instruments go that high.
 function arrangedMelody(recording) {
-  const notes = melody(recording);
-  if (recording.instrument !== 'bass' || !notes.length) return notes;
-  const middle = quantile(notes.map(n => n.midi), 0.5), drop = 12 * Math.max(0, Math.round((middle - 40) / 12));
-  return notes.map(n => ({ ...n, midi: n.midi - drop }));
+  const notes = melody(recording), { instrument } = recording;
+  if (!notes.length) return notes;
+  const middle = quantile(notes.map(n => n.midi), 0.5), octaves = to => 12 * Math.round((to - middle) / 12);
+  const move = { bass: Math.min(0, octaves(40)), guitar: octaves(57), whistle: octaves(84), piano: middle > 82 ? octaves(72) : 0, synth: middle > 82 ? octaves(72) : 0 }[instrument] || 0;
+  return notes.map(n => ({ ...n, midi: n.midi + move }));
 }
 
 // Computed notes are kept, so playing and editing never wait for them twice
@@ -1172,7 +1293,7 @@ function noteBuffer(instrument, midi) {
   }
   return noteBuffers.get(key);
 }
-const isComputed = instrument => instrument === 'piano' || instrument === 'bass';
+const isComputed = instrument => ['piano', 'bass', 'whistle'].includes(instrument);
 // Before the clock starts, so the first notes are not late
 const prepareNotes = recording => { if (isComputed(recording.instrument)) arrangedMelody(recording).forEach(n => noteBuffer(recording.instrument, n.midi)); };
 
@@ -1192,7 +1313,10 @@ function playMelody(ctx, recording, startAt = ctx.currentTime + 0.15, after = -1
       continue;
     }
     const at = startAt + time, end = at + length, volume = 0.2 + 0.3 * level, gain = new GainNode(ctx, { gain: 0 });
-    const source = isComputed(instrument) ? new AudioBufferSourceNode(ctx, { buffer: noteBuffer(instrument, midi) })
+    const string = instrument === 'guitar' && GUITAR.reduce((best, n) => Math.abs(n - midi) < Math.abs(best - midi) ? n : best);
+    const source = string ? new AudioBufferSourceNode(ctx, loaded.guitar[string]
+      ? { buffer: loaded.guitar[string], playbackRate: 2 ** ((midi - string) / 12) } : { buffer: noteBuffer('bass', midi) })   // a computed string if the files are missing
+      : isComputed(instrument) ? new AudioBufferSourceNode(ctx, { buffer: noteBuffer(instrument, midi) })
       : new OscillatorNode(ctx, { type: 'triangle', frequency: noteHz(midi) });
     gain.gain.setValueAtTime(0, at);
     gain.gain.linearRampToValueAtTime(volume, at + 0.003);
@@ -1204,7 +1328,7 @@ function playMelody(ctx, recording, startAt = ctx.currentTime + 0.15, after = -1
   return last;
 }
 
-const beatAt = at => cards.map(c => c.recording).find(rec => kindOf(rec) === 'beat' && rec.at === at);
+const beatAt = at => cards.map(c => c.recording).find(rec => (kindOf(rec) === 'beat' || madeIn(rec) === 'beat') && rec.at === at);
 
 function buildHum(card) {
   const { recording, el } = card, box = el.querySelector('.beat');
@@ -1214,7 +1338,6 @@ function buildHum(card) {
       <label>Tempo (BPM) <input type="number" min="40" max="240" step="0.1"></label>
       <label class="snap"><input type="checkbox" class="snapped"> Snap to the beat</label>
       <label class="snap with"><input type="checkbox" class="with-beat"> With the beat</label>
-      <label>Instrument <select class="instrument"></select></label>
       <button type="button" class="play">Play as notes</button>
       <button type="button" class="wav">Save audio</button>
       <button type="button" class="midi">Save MIDI</button>
@@ -1222,14 +1345,13 @@ function buildHum(card) {
   const find = q => box.querySelector(q), tempo = find('[type=number]');
   let picked = null;
   recording.instrument ??= 'piano';
-  find('.instrument').append(...Object.entries(INSTRUMENTS).map(([key, { name }]) => new Option(name, key)));
-  find('.instrument').value = recording.instrument;
-  find('.instrument').addEventListener('change', e => { recording.instrument = e.target.value; changed(); });
+  find('.play').textContent = recording.instrument === 'voice' ? 'Play tune' : `Play ${INSTRUMENTS[recording.instrument].name.toLowerCase()}`;
   const show = card.show = () => {
     const { notes } = recording, any = notes.length > 0;
-    el.querySelector('h2').textContent = any ? `Hum · ${recording.bpm} BPM` : 'Hum';
+    const name = notes.some(n => n.whistle) ? 'Whistle' : madeIn(recording) === 'beat' ? 'Tune' : 'Hum';
+    el.querySelector('h2').textContent = any ? `${name} · ${recording.bpm} BPM` : name;
     el.querySelector('.words').textContent = notes.map(n => noteName(n.midi)).join(', ');
-    find('.hint').textContent = any ? 'Tap a note to pick it, then move it up or down.' : 'No notes found. Get closer to the mic and hum steadily.';
+    find('.hint').textContent = any ? (recording.fromHits ? 'These sounds had no clear tune, so each kind of drum sound plays its own note. ' : '') + 'Tap a note to pick it, then move it up or down.' : 'No notes found. Get closer to the mic and hum steadily.';
     find('.main').classList.toggle('hidden', !any);
     find('.edit').classList.toggle('hidden', !picked);
     find('.with').classList.toggle('hidden', !beatAt(recording.backing));
@@ -1259,11 +1381,11 @@ function buildHum(card) {
   find('.with-beat').addEventListener('change', e => { recording.withBeat = e.target.checked; changed(); });
   find('.play').addEventListener('click', () => {
     prepareNotes(recording);
-    play(find('.play'), (ctx, start, after) => playMelody(ctx, recording, start, after), () => ({ bpm: recording.bpm }));
+    withSounds(recording, () => play(find('.play'), (ctx, start, after) => playMelody(ctx, recording, start, after), () => ({ bpm: recording.bpm })));
   });
   find('.wav').addEventListener('click', () => {
     const last = arrangedMelody(recording).at(-1);
-    saveAudio(find('.wav'), 'hum', recording.bpm, barsNeeded(last.time + last.length, recording.bpm), ctx => playMelody(ctx, recording, 0));
+    withSounds(recording, () => saveAudio(find('.wav'), 'hum', recording.bpm, barsNeeded(last.time + last.length, recording.bpm), ctx => playMelody(ctx, recording, 0)));
   });
   find('.midi').addEventListener('click', () => {
     download(melodyMidi(recording), 'audio/midi', `hum-${recording.bpm}bpm.mid`);
@@ -1409,8 +1531,8 @@ function buildLyrics(card) {
   };
   find('.earlier').addEventListener('click', () => shift(-1));
   find('.later').addEventListener('click', () => shift(1));
-  find('.with-drums').addEventListener('click', () => play(find('.with-drums'), ctx => playLyrics(ctx, recording)));
-  find('.wav').addEventListener('click', () => saveAudio(find('.wav'), 'lyrics', recording.bpm, recording.bars, ctx => playLyrics(ctx, recording, 0)));
+  find('.with-drums').addEventListener('click', () => withSounds(recording, () => play(find('.with-drums'), ctx => playLyrics(ctx, recording))));
+  find('.wav').addEventListener('click', () => withSounds(recording, () => saveAudio(find('.wav'), 'lyrics', recording.bpm, recording.bars, ctx => playLyrics(ctx, recording, 0))));
   find('.copy').addEventListener('click', async () => {
     const text = Array.from({ length: recording.bars }, (_, bar) => line(bar)).join('\n').trim();
     try { await navigator.clipboard.writeText(text); statusEl.textContent = 'Lyrics copied.'; }
@@ -1486,7 +1608,7 @@ $('mode').addEventListener('change', () => {
   try { localStorage.setItem('sound-mode', mode()); } catch {}
   showControls();
   for (const card of cards) {
-    card.el.classList.toggle('hidden', kindOf(card.recording) !== mode());
+    card.el.classList.toggle('hidden', madeIn(card.recording) !== mode());
     if (!card.view) draw(card);
   }
   statusEl.textContent = '';
