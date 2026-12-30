@@ -1990,3 +1990,6 @@ body:has(.sr) .head::before{display:none}
 body:has(.sr) .head h1{font-size:24px;margin-bottom:8px}
 body:has(.sr) .srsub{margin:0;font-size:16px}
 }
+/* Beta label: on a new tool's heading and home card until the owner has tested it and takes it off */
+.beta{display:inline-block;margin-left:.4em;padding:.25em .6em;border:1.5px solid currentColor;border-radius:999px;color:var(--w,var(--accent));font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;vertical-align:middle}
+.grid .beta{padding:.2em .5em;color:var(--mute);font-size:10px}
