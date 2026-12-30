@@ -8,6 +8,10 @@ import { findTempo, gridSteps } from '../soundrecorder/findTempo.js';
 import { findNotes } from '../soundrecorder/findNotes.js';
 import { hitsToNotes } from '../soundrecorder/hitsToNotes.js';
 import { notesToHits } from '../soundrecorder/notesToHits.js';
+import { soundGap } from '../soundrecorder/soundGap.js';
+import { alikeSounds } from '../soundrecorder/alikeSounds.js';
+import { openMic } from '../clapcheck/openMic.js';
+import { steadyBeat } from '../soundrecorder/steadyBeat.js';
 import { noteHz, noteSamples } from '../soundrecorder/noteSamples.js';
 import { midiFile } from '../soundrecorder/midiFile.js';
 import { wavFile } from '../soundrecorder/wavFile.js';
@@ -89,6 +93,8 @@ async function take(base) {
       if (usual || recording.notes?.some(n => n.whistle)) applyTurn(recording, usual || 'whistle');
     }
     track('sound_recorder', { action: 'record', mode: mode() });
+    // The next take counts in at this tempo, so a second beat fits the first
+    if (kindOf(recording) === 'beat' && recording.tempoFound && !layer) $('count').value = recording.bpm;
     let saved = true;
     try { recording.id = await store('readwrite', s => s.add(recording)); } catch { saved = false; }
     setLastTake({ card: addCard(recording) });
@@ -670,7 +676,8 @@ function setLock(tuning) {
 
 // ---- Learned sounds: each hit you fix by hand teaches what that sound is like in your voice ----
 const SOUNDS_KEPT = 30;     // per drum, newest first
-const SAME_SOUND = 9;       // average difference in dB below which two prints count as the same sound
+const SAME_SOUND = 9, TAUGHT_SOUND = 14;   // once somebody has taught their sounds, those are trusted further
+                            //       // average difference in dB below which two prints count as the same sound
 let learned = [];           // { drum, print, from }
 let taught = false;         // false until this browser has ever saved any
 try { const saved = JSON.parse(localStorage.getItem('sound-learned')); if (Array.isArray(saved)) { learned = saved; taught = true; } } catch {}
@@ -689,10 +696,11 @@ function learn(recording, hit) {
 }
 // The closest sound you taught wins, if it is close enough. Otherwise the general rules stand.
 function useLearned(hits) {
+  const known = new Set(learned.filter(s => s.from.startsWith('teach')).map(s => s.drum)).size > 1;
   for (const hit of hits) {
-    let nearest = SAME_SOUND;
+    let nearest = known ? TAUGHT_SOUND : SAME_SOUND;
     for (const { drum, print } of learned) {
-      const apart = Math.sqrt(print.reduce((sum, v, i) => sum + (v - hit.print[i]) ** 2, 0) / print.length);
+      const apart = soundGap(print, hit.print);
       if (apart < nearest) { nearest = apart; hit.drum = drum; }
     }
   }
@@ -713,7 +721,11 @@ function whistledNotes(recording) {
 function findBeat(recording, countBpm, tuning = TUNING) {
   const whistled = whistledNotes(recording);
   const hits = whistled.length > 2 ? notesToHits(whistled) : useLearned(findHits(recording, tuning)), bpm = findTempo(hits.map(h => h.time), countBpm);
-  return { hits, bpm: bpm || countBpm || 120, tempoFound: !!bpm, snap: !!bpm, countBpm, tuning };
+  const heardBpm = bpm || countBpm || 120, repeat = bpm && steadyBeat(hits, heardBpm);
+  let kept = repeat ? repeat.bpm : heardBpm;
+  // Close to the count-in: that is the tempo that was meant, so every take at one count-in fits the others
+  if (countBpm && Math.abs(kept / countBpm - 1) < 0.08) kept = countBpm;
+  return { hits, bpm: kept, heardBpm, tempoFound: !!bpm, snap: !!bpm, countBpm, tuning };
 }
 
 // Finds the hits again after a tuning change. Labels and tempo set by hand are kept.
@@ -724,6 +736,7 @@ function retune(recording) {
     if (mine) hit.drum = mine.drum;
   }
   recording.hits = found.hits;
+  recording.heardBpm = found.heardBpm;
   if (!recording.bpmSet) Object.assign(recording, { bpm: found.bpm, tempoFound: found.tempoFound });
 }
 
@@ -734,8 +747,22 @@ function bassMidi({ midi = 36 }) {
   return midi;
 }
 
+// The beat that keeps coming back in a take, or null. Layers keep their own shape, since they have to fit the beat under them.
+function repeating(recording) {
+  if (recording.steady === false || recording.layerOf !== undefined) return null;
+  const fixes = recording.fixes || [];
+  return steadyBeat(recording.hits.map(h => ({ ...h, drum: heardAs(recording, h), fixed: fixes.some(f => Math.abs(f.time - h.time) < 0.035) })), recording.heardBpm || recording.bpm);
+}
+
 // The hits as played back and saved: seconds from the first hit, snapped to sixteenths if asked
-function pattern({ hits, bpm, snap, kit }) {
+function pattern(recording) {
+  const { hits, bpm, snap, kit } = recording, same = repeating(recording);
+  if (same) {
+    return Array.from({ length: same.rounds }, (_, round) => same.hits.map(h => {
+      const step = h.step + round * same.size;
+      return { ...h, heardAt: h.time, step, time: step * 15 / bpm };
+    })).flat();
+  }
   const used = hits.filter(h => h.drum !== 'none').map(h => ({ ...h, drum: heardAs({ kit }, h) })), beat = 60 / bpm;
   const steps = gridSteps(used.map(h => h.time), beat);
   return used.map((h, i) => ({ ...h, heardAt: h.time, step: steps[i], time: snap ? steps[i] * beat / 4 : h.time - used[0].time }));
@@ -747,7 +774,7 @@ const layersOf = recording => cards.map(c => c.recording).filter(rec => rec.laye
 // What is played, looped and saved: the take plus its switched-on layers.
 // A layer keeps its place against beat one; the take under it repeats if the layer is longer.
 function arrangement(recording) {
-  const own = pattern(recording), ownBars = loopBars(own), sixteenth = 15 / recording.bpm;
+  const same = repeating(recording), own = pattern(recording), ownBars = same ? same.rounds * same.size / 16 : loopBars(own), sixteenth = 15 / recording.bpm;
   const layers = layersOf(recording).filter(rec => rec.on).map(rec => {
     const used = rec.hits.filter(h => h.drum !== 'none');
     if (!used.length) return [];
@@ -783,8 +810,9 @@ function lanesText({ hits, bars }) {
 }
 
 function patternText(recording) {
-  const cells = [];
-  for (const h of pattern({ ...recording, snap: true })) cells[h.step] = DRUMS[h.drum].letter;
+  // Every round is the same, so one is enough to show
+  const cells = [], same = repeating(recording), shown = same ? Math.ceil(same.size / 16) * 16 : Infinity;
+  for (const h of pattern({ ...recording, snap: true })) if (h.step < shown) cells[h.step] = DRUMS[h.drum].letter;
   const bars = [];
   for (let i = 0; i < cells.length; i += 16) {
     const bar = Array.from({ length: 16 }, (_, k) => cells[i + k] || '.');
@@ -1045,10 +1073,12 @@ function buildBeat(card) {
       <button type="button" class="reset">Reset to defaults</button>
     </div>
     <p class="lock-note"></p>
+    <p class="steady-note"></p>
     <p class="pattern" tabindex="0" aria-label="Beat as text"></p>
     <div class="beat-tools main">
       <label>Tempo (BPM) <input type="number" min="40" max="240" step="0.1"></label>
       <label class="snap"><input type="checkbox"> Snap to the beat</label>
+      <label class="snap steady"><input type="checkbox"> Keep one steady beat</label>
       <button type="button" class="play">Play beat</button>
       <button type="button" class="play loop"></button>
       <button type="button" class="wav">Save audio</button>
@@ -1056,7 +1086,7 @@ function buildBeat(card) {
       <button type="button" class="add-layer">Record a layer (headphones)</button>
     </div>
     <div class="layers"></div>`;
-  const find = q => box.querySelector(q), tempo = find('[type=number]'), snap = find('[type=checkbox]');
+  const find = q => box.querySelector(q), tempo = find('[type=number]'), snap = find('.snap:not(.steady) input'), steady = find('.steady input');
   const sliders = [...box.querySelectorAll('[type=range]')];
   const nameSlider = slider => {
     const { label } = SLIDERS.find(x => x.name === slider.name), same = Number(slider.value) === TUNING[slider.name];
@@ -1136,6 +1166,12 @@ function buildBeat(card) {
       ? 'No hits found. Slide Catch more hits to the right, or get closer to the mic and make each sound short and sharp.'
       : (recording.tempoFound ? '' : `Could not find a steady tempo, so it is set to ${recording.bpm}. `) +
         `B is kick, K is snare, t is closed hat, o is open hat, ${drumsOnly(recording) ? '' : 'M is bass, '}H is huh, C is a tongue click. Tap a hit to change it.`;
+    const same = any && repeating(recording), canRepeat = same || (any && repeating({ ...recording, steady: true }));
+    steady.checked = !!same;
+    find('.steady').classList.toggle('hidden', !canRepeat);
+    snap.closest('label').classList.toggle('hidden', !!same);
+    find('.steady-note').textContent = base || !any ? '' : same ? `You repeated ${same.size === 8 ? 'half a bar' : same.size % 16 ? `${same.size} steps` : same.size === 16 ? 'one bar' : `${same.size / 16} bars`}, so every round plays the same way, at one tempo.`
+      : canRepeat ? 'Playing every sound just as you made it.' : 'No beat that repeats was found, so everything plays in the order you made it. For a steady beat, repeat the same bar three times or more.';
     find('.pattern').textContent = !any ? '' : arranged.layered ? lanesText(arranged) : patternText(recording);
     find('.pattern').classList.toggle('hidden', !any);
     // Stays in reach while playing, even if a slider leaves no hits for a moment
@@ -1197,6 +1233,7 @@ function buildBeat(card) {
     } else tempo.value = recording.bpm;
   });
   snap.addEventListener('change', () => { recording.snap = snap.checked; changed(); });
+  steady.addEventListener('change', () => { recording.steady = steady.checked; changed(); });
   find('.play').addEventListener('click', () => withSounds(recording, () => play(find('.play'),
     (ctx, start, after) => playDrums(ctx, recording, false, start, after), () => ({ bpm: recording.bpm }))));
   find('.loop').addEventListener('click', () => withSounds(recording, () => play(find('.loop'),
@@ -1282,6 +1319,99 @@ function turnInto(card, turn) {
   const again = was && (el.querySelector('.beat ' + was) || el.querySelector('.beat .play'));
   if (again) again.click(); else setsFor(recording).forEach(loadSounds);
 }
+
+// ---- Teach it my sounds: a few examples of each sound, so new takes are sorted by this voice ----
+const LESSONS = [
+  ['kick', 'Kick', 'Your deep drum sound, like a throat boom.'], ['snare', 'Snare', 'Your sharp drum sound, like kah or psh.'],
+  ['hat', 'Closed hat', 'A short tss or ts.'], ['open', 'Open hat', 'A long tsss.'], ['click', 'Click', 'A tongue click.'],
+  ['huh', 'Huh', 'A short huh or hey.'], ['bass', 'Bass', 'A held mmm, about half a second.']
+];
+const EXAMPLES = 6;
+let teaching = null;
+function lessonText(title, text) { $('teach-title').textContent = title; $('teach-text').textContent = text; }
+function lessonButtons(list) {
+  $('teach-buttons').replaceChildren(...list.map(([textContent, act]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent }); b.addEventListener('click', act); return b; }));
+}
+function dots(done) { $('teach-dots').replaceChildren(...Array.from({ length: done < 0 ? 0 : EXAMPLES }, (_, i) => Object.assign(document.createElement('i'), { className: i < done ? 'on' : '' }))); }
+function endTeaching() {
+  if (teaching) { clearInterval(teaching.timer); teaching.mic?.close(); teaching = null; }
+  button.disabled = lastingTake = false;
+  lockPlayback(false);
+  $('teach').disabled = false;
+}
+async function teach() {
+  if (lastingTake) return;
+  const me = teaching = { got: [], at: -1 };
+  button.disabled = lastingTake = true;
+  lockPlayback(true);
+  $('teach').disabled = true;
+  $('teach-box').hidden = false;
+  dots(-1);
+  lessonText('Teach it your sounds', 'Allow the microphone if your browser asks.');
+  lessonButtons([['Cancel', () => { endTeaching(); $('teach-box').hidden = true; }]]);
+  $('teach-box').scrollIntoView({ block: 'center' });
+  const failed = text => { endTeaching(); dots(-1); lessonText('That did not work', text); lessonButtons([['Close', () => { $('teach-box').hidden = true; }]]); };
+  try {
+    if (!navigator.mediaDevices || !window.AudioWorkletNode) throw new Error('open this page over https in a current browser.');
+    soundFor('play-and-record');
+    me.mic = await openMic(part => me.hear?.(part), () => teaching === me && failed('The microphone stopped. Try again when it is free.'));
+    if (teaching !== me) return me.mic.close();
+  } catch (err) { if (teaching === me) failed(explain(err)); return; }
+  const { rate } = me.mic;
+  let parts = [], length = 0, wait = 0;
+  const finish = () => {
+    endTeaching();
+    dots(-1);
+    const names = [...new Set(me.got.map(s => s.drum))], name = drum => DRUMS[drum].name.toLowerCase();
+    if (!names.length) { $('teach-box').hidden = true; return; }
+    // New examples replace the ones taught before; fixes made by hand stay
+    learned = [...me.got, ...learned.filter(s => !(s.from.startsWith('teach') && names.includes(s.drum)))];
+    learned = learned.filter((sound, i) => learned.slice(0, i).filter(s => s.drum === sound.drum).length < SOUNDS_KEPT);
+    saveLearned();
+    const card = cards.filter(c => kindOf(c.recording) === 'beat').at(-1);
+    if (card) { retune(card.recording); buildBeat(card); keep(card.recording); }
+    cards.forEach(c => c.showLearned?.());
+    const mixed = alikeSounds(me.got)[0];
+    lessonText('Got it', `It knows your ${names.map(name).join(', ')} now.${card ? ' Your newest beat was sorted again with them.' : ''} ` + (mixed
+      ? `Your ${name(mixed.a)} and ${name(mixed.b)} sound a lot alike, so they may get mixed up. Make them more different and teach it again.` : 'They all sound clearly different. Now record a beat.'));
+    lessonButtons([['Done', () => { $('teach-box').hidden = true; }], ['Teach again', teach]]);
+    track('sound_recorder', { action: 'teach', sounds: names.length });
+  };
+  const next = () => {
+    if (++me.at >= LESSONS.length) return finish();
+    const [, title, hint] = LESSONS[me.at];
+    parts = []; length = 0; wait = rate * (me.at ? 1.3 : 0.6);   // a leftover sound does not count for the next one
+    dots(0);
+    lessonText(`${me.at + 1} of ${LESSONS.length}: ${title}`, `${hint} Make it ${EXAMPLES} times, with a short pause after each.`);
+    lessonButtons([['Skip this sound', next], ['Start this one over', () => { me.at--; next(); }], ['Finish now', finish]]);
+  };
+  const examples = () => {
+    const samples = new Float32Array(length);
+    let at = 0;
+    for (const part of parts) { samples.set(part, at); at += part.length; }
+    if (samples.length < rate) return [];
+    const hits = findHits({ samples, rate }, { ...TUNING, gate: 35 });
+    return hits.filter(h => h.print && h.time < length / rate - 0.7);   // only sounds that are over
+  };
+  me.hear = part => { if (wait > 0) { wait -= part.length; return; } parts.push(part); length += part.length; };
+  let heardLength = 0;
+  me.timer = setInterval(() => {
+    if (length < heardLength) heardLength = 0;
+    if (length - heardLength < rate * 0.3) return;
+    heardLength = length;
+    // A long silence before the first sound is dropped, so checking stays quick
+    const found = examples();
+    dots(Math.min(EXAMPLES, found.length));
+    if (!found.length && length > rate * 6) { while (length > rate * 2) length -= parts.shift().length; heardLength = length; }
+    if (found.length < EXAMPLES) return;
+    const [drum] = LESSONS[me.at];
+    me.got.push(...found.slice(0, EXAMPLES).map((h, i) => ({ drum, print: h.print, from: `teach ${drum} ${i}` })));
+    next();
+  }, 150);
+  next();
+}
+$('teach').addEventListener('click', teach);
+document.addEventListener('visibilitychange', () => { if (document.hidden && teaching) { endTeaching(); $('teach-box').hidden = true; } });
 
 // ---- Hum mode ----
 const noteName = midi => ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][midi % 12] + (Math.floor(midi / 12) - 1);
