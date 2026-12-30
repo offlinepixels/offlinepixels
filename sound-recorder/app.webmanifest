@@ -1,0 +1,29 @@
+{
+  "id": "/sound-recorder/",
+  "name": "Online Sound Recorder",
+  "short_name": "Recorder",
+  "description": "Beatbox to MIDI, hum to notes, or record any sound.",
+  "start_url": "/sound-recorder/",
+  "scope": "/sound-recorder/",
+  "display": "standalone",
+  "background_color": "#0e0e11",
+  "theme_color": "#0e0e11",
+  "icons": [
+    {
+      "src": "/sound-recorder/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/sound-recorder/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/sound-recorder/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -11,6 +11,9 @@ import { wavFile } from '../soundrecorder/wavFile.js';
 import { TIPS, STEPS } from '../soundrecorder/help.js';
 
 const app = document.getElementById('sr');
+// An iPhone gives a home screen app its own storage, so the owner switch would be lost there. Added from the
+// owner link, and without a manifest, the icon opens that same link again.
+if ('standalone' in navigator && new URLSearchParams(location.search).has('owner-gradi-7429')) document.querySelector('link[rel=manifest]')?.remove();
 const SECONDS = 10;
 const LONG_SLICE = 16384;       // long enough to separate engine multiples at idle; about 340 ms of sound per slice at 48 kHz
 const LOW_END = { min: 5, max: 300, ticks: [50, 100, 150, 200, 250, 300] };   // even steps, so engine multiples are evenly spaced
@@ -891,7 +894,12 @@ const melodyMidi = recording => midiFile(recording.bpm, [{
   notes: arrangedMelody(recording).map(n => ({ time: n.time, length: n.length, note: n.midi, level: n.level }))
 }]);
 
-function download(data, type, name) {
+async function download(data, type, name) {
+  // Opened from an iPhone's home screen there is no download list, so the share sheet saves the file
+  const file = new File([data], name, { type });
+  if (navigator.standalone && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (err) { if (err.name === 'AbortError') return; }
+  }
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([data], { type }));
   link.download = name;
