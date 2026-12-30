@@ -1,2 +1,2 @@
 // Written by .githooks/pre-commit on every commit; the header shows it so a stale cached copy is easy to spot.
-export const VERSION = { n: 66, at: '2026-12-30 16:52' };
+export const VERSION = { n: 67, at: '2026-12-30 17:11' };

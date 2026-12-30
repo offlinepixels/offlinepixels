@@ -12,6 +12,8 @@ import { soundGap } from '../soundrecorder/soundGap.js';
 import { alikeSounds } from '../soundrecorder/alikeSounds.js';
 import { openMic } from '../clapcheck/openMic.js';
 import { steadyBeat } from '../soundrecorder/steadyBeat.js';
+import { sameOrder } from '../soundrecorder/sameOrder.js';
+import { micLevel } from '../soundrecorder/micLevel.js';
 import { noteHz, noteSamples } from '../soundrecorder/noteSamples.js';
 import { midiFile } from '../soundrecorder/midiFile.js';
 import { wavFile } from '../soundrecorder/wavFile.js';
@@ -83,13 +85,16 @@ async function take(base) {
       Object.assign(recording, { kind: 'beat' }, findBeat(recording, count, { ...TUNING, ...lockedTuning() }));
       // Played to a click or another take: the tempo is known exactly
       if (metronome || layer) Object.assign(recording, { bpm: count, bpmSet: true, tempoFound: true, snap: true });
+      // No clear repeat: your own timing, not a guess at where the beat falls
+      else if (!metronome && !repeating(recording)) recording.snap = false;
       if (layer) Object.assign(recording, { layerOf: layer.at, on: true, shift: 0 });
     }
     else Object.assign(recording, {
       car: $('car').value.trim(), spot: $('spot').value.trim(), rpm: $('rpm').value, gear: $('gear').value
     });
     if ((mode() === 'beat' && !layer) || mode() === 'hum') {
-      const usual = usualTurn(mode());
+      // A new beat starts as drums or your own sound, even if the last one was turned into a guitar
+      const last = usualTurn(mode()), usual = mode() === 'beat' && TURNS[last]?.kind === 'hum' ? null : last;
       if (usual || recording.notes?.some(n => n.whistle)) applyTurn(recording, usual || 'whistle');
     }
     track('sound_recorder', { action: 'record', mode: mode() });
@@ -99,11 +104,13 @@ async function take(base) {
     try { recording.id = await store('readwrite', s => s.add(recording)); } catch { saved = false; }
     setLastTake({ card: addCard(recording) });
     fillCompare(false);
-    statusEl.textContent = (recording.samples.every(v => Math.abs(v) < 0.0005)
+    statusEl.textContent = (musical && recording.unheard ? 'I did not hear you in this one. Get closer to the microphone, end any call, and record again.'
+      : recording.samples.every(v => Math.abs(v) < 0.0005)
       ? 'Done, but the sound was very quiet. Move closer to the sound and try again.'
       : layer ? 'Done. The new layer is added to your beat.'
       : mode() === 'lyrics' ? recording.speechProblem || (recording.words.length ? 'Done. Fix any wrong words in the lines below.' : typing ? 'Done. No words were heard, so write them in below.' : 'Done. Write your words in the lines below.')
-      : 'Done. Brighter means louder.') +
+      : mode() === 'beat' ? 'Done. Press Play my recording first, to check that it heard you.' : 'Done. Brighter means louder.') +
+      (musical && recording.phoneQuality ? ' Your microphone is sending phone-call sound, which loses the sharp parts. End any call, or switch off a Bluetooth headset, and it will work better.' : '') +
       (recording.cutShort ? ' The microphone stopped early, so this is what was recorded until then.' : '') +
       (saved ? '' : ' This browser could not save it, so it will be gone when you close the page.');
   } catch (err) {
@@ -304,7 +311,7 @@ function drawCompare() {
 function addCard(recording) {
   const el = document.createElement('section');
   el.className = 'card';
-  el.innerHTML = `<header><div><h2></h2><p class="when"></p></div><div class="actions"><button type="button" class="play">Play</button><button type="button" class="save-sound">Save sound</button><button type="button" class="delete">Delete</button></div></header>
+  el.innerHTML = `<header><div><h2></h2><p class="when"></p></div><div class="actions"><button type="button" class="play">Play my recording</button><button type="button" class="save-sound">Save sound</button><button type="button" class="delete">Delete</button></div></header>
     <p class="words"></p><canvas role="img"></canvas><p class="readout"></p><p class="rpm-note"></p>
     <div class="turn"></div><div class="beat"></div><label class="fix">What fixed it <input type="text" maxlength="200" autocomplete="off" placeholder="Fill in once it is fixed"><span role="status"></span></label>`;
   const notes = describe(recording);
@@ -367,6 +374,16 @@ function explain(err) {
   return 'Recording failed: ' + err.message;
 }
 
+// The bar under the Record button: moves with your voice, and says so when nothing comes in
+const NOT_HEARD = 'I cannot hear you yet. Get closer to the microphone. If you are on a call, end it first, because a call can take the microphone.';
+function showLevel(level, name) {
+  $('level').hidden = !level;
+  if (!level) return;
+  $('level').querySelector('i').style.width = `${Math.round(level.level * 100)}%`;
+  const text = name ? `Listening with: ${name}` : '';
+  if ($('mic').textContent !== text) $('mic').textContent = text;
+}
+
 // Collects raw samples, so nothing is lost to audio compression.
 // countBpm: play four clicks at this tempo first; 0 for none
 // metronome: keep clicking while recording. base: a beat to play along with.
@@ -411,12 +428,20 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
     if (base) playDrums(ctx, base, true, firstClick + 4 * beat);
     let told = !countBpm;
     const label = text => { if (button.textContent !== text) button.textContent = text; };
+    const heardBy = stream.getAudioTracks()[0], level = micLevel(ctx.sampleRate);
+    let warned = false;
     const showTime = () => {
       bookClicks();
+      showLevel(level, heardBy.label);
       if (ctx.currentTime < startAt) return label(`Count ${Math.min(4, Math.max(1, 1 + Math.floor((ctx.currentTime - firstClick) / beat)))}`);
       if (!told) {
         told = true;
         statusEl.textContent = 'Recording. Tap Stop when you are done.';
+      }
+      const deaf = mode() !== 'car' && level.heard < 0.04;
+      if (deaf !== warned && (!deaf || level.total > 3)) {
+        warned = deaf;
+        statusEl.textContent = deaf ? NOT_HEARD : 'I hear you. Tap Stop when you are done.';
       }
       const now = Math.floor(filled / ctx.sampleRate);
       label(`Stop  ${Math.floor(now / 60)}:${String(now % 60).padStart(2, '0')}`);
@@ -445,6 +470,7 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
         heardAt = performance.now();
         if (data.time < startAt || filled >= most) return;
         parts.push(data.part);
+        level.add(data.part);
         filled += data.part.length;
         if (filled >= most) resolve();
       };
@@ -462,6 +488,9 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
     if (samples.every(v => v === 0)) throw new Error('the microphone sent only silence. Check that it is not muted.');
     const recording = { samples, rate: ctx.sampleRate };
     Object.defineProperty(recording, 'cutShort', { value: cutShort });   // not stored
+    Object.defineProperty(recording, 'unheard', { value: level.heard < 0.04 });
+    // Calls and many Bluetooth headsets send only the lower half of the sound, so hats and snares go missing
+    Object.defineProperty(recording, 'phoneQuality', { value: Math.min(ctx.sampleRate, heardBy.getSettings().sampleRate || Infinity) <= 24000 });
     // Where beat one falls in the recording, allowing for the delay out to the ears and in from the mic
     if (countBpm) recording.downbeat = 0.06 + (ctx.outputLatency || ctx.baseLatency || 0) +
       (stream.getAudioTracks()[0].getSettings().latency || 0);
@@ -472,6 +501,7 @@ async function record({ count: countBpm, metronome, base, listen, seconds }) {
     return recording;
   } finally {
     clearInterval(timer);
+    showLevel(null);
     stopTake = null;
     awake?.release().catch(() => {});
     listening?.stop();
@@ -747,11 +777,18 @@ function bassMidi({ midi = 36 }) {
   return midi;
 }
 
+const AS_MADE = 0.9;
 // The beat that keeps coming back in a take, or null. Layers keep their own shape, since they have to fit the beat under them.
 function repeating(recording) {
   if (recording.steady === false || recording.layerOf !== undefined) return null;
   const fixes = recording.fixes || [];
-  return steadyBeat(recording.hits.map(h => ({ ...h, drum: heardAs(recording, h), fixed: fixes.some(f => Math.abs(f.time - h.time) < 0.035) })), recording.heardBpm || recording.bpm);
+  const hits = recording.hits.map(h => ({ ...h, drum: heardAs(recording, h), fixed: fixes.some(f => Math.abs(f.time - h.time) < 0.035) }));
+  const same = steadyBeat(hits, recording.heardBpm || recording.bpm);
+  if (!same || recording.steady) return same;
+  // Unasked, only when it keeps the sounds you made in the order you made them. Otherwise it is offered, and you hear what you did
+  const made = hits.filter(h => h.drum !== 'none').map(h => h.drum);
+  const played = Array.from({ length: same.rounds }, () => same.hits.map(h => h.drum)).flat().slice(0, made.length);   // the last round may be cut short
+  return sameOrder(made, played) >= AS_MADE ? same : null;
 }
 
 // The hits as played back and saved: seconds from the first hit, snapped to sixteenths if asked
@@ -1171,7 +1208,7 @@ function buildBeat(card) {
     find('.steady').classList.toggle('hidden', !canRepeat);
     snap.closest('label').classList.toggle('hidden', !!same);
     find('.steady-note').textContent = base || !any ? '' : same ? `You repeated ${same.size === 8 ? 'half a bar' : same.size % 16 ? `${same.size} steps` : same.size === 16 ? 'one bar' : `${same.size / 16} bars`}, so every round plays the same way, at one tempo.`
-      : canRepeat ? 'Playing every sound just as you made it.' : 'No beat that repeats was found, so everything plays in the order you made it. For a steady beat, repeat the same bar three times or more.';
+      : canRepeat ? 'Playing every sound you made. Tick Keep one steady beat to make every round the same.' : 'No beat that repeats was found, so everything plays in the order you made it. For a steady beat, repeat the same bar three times or more.';
     find('.pattern').textContent = !any ? '' : arranged.layered ? lanesText(arranged) : patternText(recording);
     find('.pattern').classList.toggle('hidden', !any);
     // Stays in reach while playing, even if a slider leaves no hits for a moment
@@ -1320,13 +1357,12 @@ function turnInto(card, turn) {
   if (again) again.click(); else setsFor(recording).forEach(loadSounds);
 }
 
-// ---- Teach it my sounds: a few examples of each sound, so new takes are sorted by this voice ----
+// ---- Teach it my sounds: pick one, make it three times, hear it back, so new takes are sorted by this voice ----
 const LESSONS = [
-  ['kick', 'Kick', 'Your deep drum sound, like a throat boom.'], ['snare', 'Snare', 'Your sharp drum sound, like kah or psh.'],
-  ['hat', 'Closed hat', 'A short tss or ts.'], ['open', 'Open hat', 'A long tsss.'], ['click', 'Click', 'A tongue click.'],
-  ['huh', 'Huh', 'A short huh or hey.'], ['bass', 'Bass', 'A held mmm, about half a second.']
+  ['kick', 'Kick', 'the deep one, like boom'], ['snare', 'Snare', 'the sharp one, like kah'], ['hat', 'Closed hat', 'a short ts'],
+  ['open', 'Open hat', 'a long tsss'], ['click', 'Tongue click', 'click your tongue'], ['huh', 'Huh', 'a short huh or hey'], ['bass', 'Bass', 'hold an mmm for half a second']
 ];
-const EXAMPLES = 6;
+const EXAMPLES = 3;
 let teaching = null;
 function lessonText(title, text) { $('teach-title').textContent = title; $('teach-text').textContent = text; }
 function lessonButtons(list) {
@@ -1334,81 +1370,106 @@ function lessonButtons(list) {
 }
 function dots(done) { $('teach-dots').replaceChildren(...Array.from({ length: done < 0 ? 0 : EXAMPLES }, (_, i) => Object.assign(document.createElement('i'), { className: i < done ? 'on' : '' }))); }
 function endTeaching() {
-  if (teaching) { clearInterval(teaching.timer); teaching.mic?.close(); teaching = null; }
+  if (teaching) { clearInterval(teaching.timer); teaching.mic?.close(); teaching.out?.close(); teaching = null; }
+  $('teach-level').hidden = true;
   button.disabled = lastingTake = false;
   lockPlayback(false);
   $('teach').disabled = false;
 }
 async function teach() {
   if (lastingTake) return;
-  const me = teaching = { got: [], at: -1 };
+  const me = teaching = { lesson: null, got: [] };
   button.disabled = lastingTake = true;
   lockPlayback(true);
   $('teach').disabled = true;
   $('teach-box').hidden = false;
   dots(-1);
+  const close = () => { endTeaching(); $('teach-box').hidden = true; };
   lessonText('Teach it your sounds', 'Allow the microphone if your browser asks.');
-  lessonButtons([['Cancel', () => { endTeaching(); $('teach-box').hidden = true; }]]);
+  lessonButtons([['Cancel', close]]);
   $('teach-box').scrollIntoView({ block: 'center' });
   const failed = text => { endTeaching(); dots(-1); lessonText('That did not work', text); lessonButtons([['Close', () => { $('teach-box').hidden = true; }]]); };
   try {
     if (!navigator.mediaDevices || !window.AudioWorkletNode) throw new Error('open this page over https in a current browser.');
     soundFor('play-and-record');
-    me.mic = await openMic(part => me.hear?.(part), () => teaching === me && failed('The microphone stopped. Try again when it is free.'));
+    me.out = new AudioContext();
+    me.mic = await openMic(part => me.hear(part), () => teaching === me && failed('The microphone stopped. Try again when it is free.'));
     if (teaching !== me) return me.mic.close();
   } catch (err) { if (teaching === me) failed(explain(err)); return; }
   const { rate } = me.mic;
-  let parts = [], length = 0, wait = 0;
+  let parts = [], length = 0, checked = 0, wait = 0, level = micLevel(rate);
+  me.hear = part => {
+    if (!me.lesson) return;
+    if (wait > 0) { wait -= part.length; return; }   // the tap on the button is not a sound
+    level.add(part);
+    parts.push(part);
+    length += part.length;
+  };
+  const knows = drum => learned.some(s => s.drum === drum && s.from.startsWith('teach'));
   const finish = () => {
-    endTeaching();
-    dots(-1);
-    const names = [...new Set(me.got.map(s => s.drum))], name = drum => DRUMS[drum].name.toLowerCase();
-    if (!names.length) { $('teach-box').hidden = true; return; }
-    // New examples replace the ones taught before; fixes made by hand stay
-    learned = [...me.got, ...learned.filter(s => !(s.from.startsWith('teach') && names.includes(s.drum)))];
-    learned = learned.filter((sound, i) => learned.slice(0, i).filter(s => s.drum === sound.drum).length < SOUNDS_KEPT);
-    saveLearned();
+    close();
+    if (!me.got.length) return;
     const card = cards.filter(c => kindOf(c.recording) === 'beat').at(-1);
     if (card) { retune(card.recording); buildBeat(card); keep(card.recording); }
-    cards.forEach(c => c.showLearned?.());
-    const mixed = alikeSounds(me.got)[0];
-    lessonText('Got it', `It knows your ${names.map(name).join(', ')} now.${card ? ' Your newest beat was sorted again with them.' : ''} ` + (mixed
-      ? `Your ${name(mixed.a)} and ${name(mixed.b)} sound a lot alike, so they may get mixed up. Make them more different and teach it again.` : 'They all sound clearly different. Now record a beat.'));
-    lessonButtons([['Done', () => { $('teach-box').hidden = true; }], ['Teach again', teach]]);
-    track('sound_recorder', { action: 'teach', sounds: names.length });
+    statusEl.textContent = 'It knows your sounds now. Press Record and make a beat.';
+    track('sound_recorder', { action: 'teach', sounds: me.got.length });
   };
-  const next = () => {
-    if (++me.at >= LESSONS.length) return finish();
-    const [, title, hint] = LESSONS[me.at];
-    parts = []; length = 0; wait = rate * (me.at ? 1.3 : 0.6);   // a leftover sound does not count for the next one
+  const choose = said => {
+    me.lesson = null;
+    $('teach-level').hidden = true;
+    dots(-1);
+    lessonText('Pick a sound to teach', said || `Tap one, then make it ${EXAMPLES} times. Only teach the ones you use. Two or three is plenty.`);
+    lessonButtons([...LESSONS.map(lesson => [`${knows(lesson[0]) ? '✓ ' : ''}${lesson[1]}`, () => listenFor(lesson)]), [me.got.length ? 'Done' : 'Close', finish]]);
+  };
+  const listenFor = lesson => {
+    me.lesson = lesson;
+    parts = []; length = checked = 0; wait = rate * 0.5; level = micLevel(rate);
     dots(0);
-    lessonText(`${me.at + 1} of ${LESSONS.length}: ${title}`, `${hint} Make it ${EXAMPLES} times, with a short pause after each.`);
-    lessonButtons([['Skip this sound', next], ['Start this one over', () => { me.at--; next(); }], ['Finish now', finish]]);
+    $('teach-level').hidden = false;
+    lessonText(lesson[1], `Go: ${lesson[2]}. Make it ${EXAMPLES} times, slowly.`);
+    lessonButtons([['Back', () => choose()]]);
   };
-  const examples = () => {
+  const playBack = heard => {
+    me.sound?.stop();
+    me.out.resume();
+    me.sound = playRecording(me.out, heard);
+  };
+  const review = (lesson, hits, samples) => {
+    const [drum, title] = lesson, from = Math.max(0, Math.floor((hits[0].time - 0.1) * rate)), to = Math.ceil((hits.at(-1).time + 0.6) * rate);
+    const heard = { samples: samples.slice(from, to), rate };
+    me.lesson = null;
+    $('teach-level').hidden = true;
+    lessonText(`Is this your ${title.toLowerCase()}?`, 'Playing back what I heard.');
+    lessonButtons([['Yes, keep it', () => {
+      me.sound?.stop();
+      // New examples replace the ones taught before; fixes made by hand stay
+      learned = [...hits.map((h, i) => ({ drum, print: h.print, from: `teach ${drum} ${i}` })), ...learned.filter(s => !(s.from.startsWith('teach') && s.drum === drum))];
+      learned = learned.filter((sound, i) => learned.slice(0, i).filter(s => s.drum === sound.drum).length < SOUNDS_KEPT);
+      saveLearned();
+      if (!me.got.includes(drum)) me.got.push(drum);
+      cards.forEach(c => c.showLearned?.());
+      const mixed = alikeSounds(learned.filter(s => s.from.startsWith('teach'))).find(p => p.a === drum || p.b === drum), name = d => DRUMS[d].name.toLowerCase();
+      choose(mixed ? `Your ${name(mixed.a)} and ${name(mixed.b)} sound a lot alike to me, so I may mix them up. Teach one again, and make it more different.`
+        : `Got your ${title.toLowerCase()}. Pick another, or press Done.`);
+    }], ['Play it again', () => playBack(heard)], ['No, try again', () => { me.sound?.stop(); listenFor(lesson); }]]);
+    playBack(heard);
+  };
+  me.timer = setInterval(() => {
+    if (!me.lesson) return;
+    $('teach-level').querySelector('i').style.width = `${Math.round(level.level * 100)}%`;
+    if (length - checked < rate * 0.3 || length < rate) return;
+    checked = length;
     const samples = new Float32Array(length);
     let at = 0;
     for (const part of parts) { samples.set(part, at); at += part.length; }
-    if (samples.length < rate) return [];
-    const hits = findHits({ samples, rate }, { ...TUNING, gate: 35 });
-    return hits.filter(h => h.print && h.time < length / rate - 0.7);   // only sounds that are over
-  };
-  me.hear = part => { if (wait > 0) { wait -= part.length; return; } parts.push(part); length += part.length; };
-  let heardLength = 0;
-  me.timer = setInterval(() => {
-    if (length < heardLength) heardLength = 0;
-    if (length - heardLength < rate * 0.3) return;
-    heardLength = length;
-    // A long silence before the first sound is dropped, so checking stays quick
-    const found = examples();
-    dots(Math.min(EXAMPLES, found.length));
-    if (!found.length && length > rate * 6) { while (length > rate * 2) length -= parts.shift().length; heardLength = length; }
-    if (found.length < EXAMPLES) return;
-    const [drum] = LESSONS[me.at];
-    me.got.push(...found.slice(0, EXAMPLES).map((h, i) => ({ drum, print: h.print, from: `teach ${drum} ${i}` })));
-    next();
-  }, 150);
-  next();
+    const hits = findHits({ samples, rate }, { ...TUNING, gate: 25 }).filter(h => h.print && h.time < length / rate - 0.7);   // only sounds that are over
+    dots(Math.min(EXAMPLES, hits.length));
+    if (hits.length >= EXAMPLES) return review(me.lesson, hits.slice(0, EXAMPLES), samples);
+    if (!hits.length && level.total > 4) $('teach-text').textContent = level.heard < 0.04 ? NOT_HEARD : `I hear something, but no clear sound yet. Make it short and strong: ${me.lesson[2]}.`;
+    // A long wait before the first sound is dropped, so checking stays quick
+    if (!hits.length && length > rate * 6) { while (length > rate * 2) length -= parts.shift().length; checked = length; }
+  }, 100);
+  choose();
 }
 $('teach').addEventListener('click', teach);
 document.addEventListener('visibilitychange', () => { if (document.hidden && teaching) { endTeaching(); $('teach-box').hidden = true; } });

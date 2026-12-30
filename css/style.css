@@ -1968,6 +1968,10 @@ html.fs-on .swprompter{z-index:97}
 .sr .slide{position:relative;padding-bottom:20px}
 .sr .defmark{position:absolute;bottom:0;transform:translateX(-50%);padding-top:8px;color:var(--mute);font-size:12px;font-weight:400;line-height:1;white-space:nowrap}
 .sr .defmark::before{content:"";position:absolute;top:0;left:50%;width:2px;height:6px;background:#b4500a}
+.sr .level{height:14px;margin-top:14px;border-radius:7px;background:#d9d9e0;overflow:hidden}
+.sr .level i{display:block;width:0;height:100%;border-radius:7px;background:#1b8a4b}
+.sr #sr-mic{margin:6px 0 0;color:var(--mute);font-size:14px}
+.sr #sr-teach-box .level{background:#33333c}
 .sr #sr-teach-box{margin-top:16px;padding:18px 16px;border-radius:10px;background:#0e0e11;color:#f2f2f5}
 .sr #sr-teach-box h2{margin:0 0 6px;color:inherit;font-size:24px}
 .sr #sr-teach-box p{margin:0;color:#c9c9d3}
