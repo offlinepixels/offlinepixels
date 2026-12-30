@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+<script>(function(){var k='owner-gradi-7429';try{var m=new URLSearchParams(location.search).get(k);if(m!==null){if(m==='off')localStorage.removeItem(k);else localStorage.setItem(k,'1')}if(localStorage.getItem(k))return;if(/^#c(=|%3D)/i.test(location.hash))return;if(!/^(www\.)?offlinepixels\.com$/.test(location.hostname)&&!localStorage.getItem('ga-local'))return}catch(e){return}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-M7K23X3B';document.head.appendChild(s)})()</script>
+<script>
+  // A business card holds contact details after the # of its link. The statistics tag above is not added for one; a card opened over this page starts the page again, so the tag never sees it.
+  (function () {
+    const isCard = () => /^#c(=|%3D)/i.test(location.hash);
+    if (isCard()) document.documentElement.classList.add('ch-iscard');
+    for (const type of ['popstate', 'hashchange']) addEventListener(type, e => { if (isCard()) { e.stopImmediatePropagation(); location.reload(); } }, true);
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Send Text Between Phones by Sound: Chirp | OfflinePixels</title>
+<meta name="description" content="Send a message, Wi-Fi password, contact, or link to a phone nearby as sound. No Bluetooth, no app, no sign up. Free, and nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OfflinePixels">
+<meta property="og:title" content="Send Text Between Phones by Sound: Chirp | OfflinePixels">
+<meta property="og:description" content="Send a message, Wi-Fi password, contact, or link to a phone nearby as sound. No Bluetooth, no app, no sign up. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://offlinepixels.com/chirp/">
+<meta property="og:url" content="https://offlinepixels.com/chirp/">
+<meta property="og:image" content="https://offlinepixels.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OfflinePixels: free file tools that never upload your files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e11">
+<link rel="manifest" href="/chirp/app.webmanifest">
+<link rel="apple-touch-icon" href="/chirp/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Chirp">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Chirp Messenger","alternateName":"Send text between phones by sound","description":"Send a message, Wi-Fi password, contact, or link to a phone nearby as sound. No Bluetooth, no app, no sign up. Free, and nothing is uploaded.","applicationCategory":"CommunicationApplication","operatingSystem":"Any","browserRequirements":"Requires a current browser, a speaker to send, and a microphone to listen","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Send a message from one phone to another as sound","Quick setups for a Wi-Fi password, a contact, and a link","Every message is checked, and one that fails the check is not shown","Loudness meter while listening","Replay button","Chirping business card: the contact details live in the link and are not stored on a server","Works without internet after the first visit","No sign up"],"url":"https://offlinepixels.com/chirp/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I send text between phones without internet or Bluetooth?","acceptedAnswer":{"@type":"Answer","text":"Send it as sound. Open this page on both phones, press Start listening on one, type your message on the other, and press Send. The phone plays a string of short beeps and the other phone turns them back into your text. Each phone needs to have opened the page once with a connection. After that it opens without internet."}},{"@type":"Question","name":"How do I share a Wi-Fi password by sound?","acceptedAnswer":{"@type":"Answer","text":"Pick Wi-Fi password, type the network name and the password, and press Send. The other phone shows both with Copy buttons. A web page cannot join a network for you, so open the Wi-Fi settings, pick the network, and paste the password."}},{"@type":"Question","name":"Is it safe?","acceptedAnswer":{"@type":"Answer","text":"The sound never goes to a server, but anyone close enough to hear it can read it, or record it and read it later. Send a password only among people you trust. On the receiving side, everything is shown as plain text, nothing opens by itself, and a link shows its full address before you choose to open it."}},{"@type":"Question","name":"How far does it work?","acceptedAnswer":{"@type":"Answer","text":"It depends on the speaker, the microphone, and the room. Start with the two phones side by side. Moving closer, turning the volume up, and turning off the TV or music all help. If part of a message is lost, the page says so and shows nothing, instead of guessing."}},{"@type":"Question","name":"Does it work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"It is built for current phone browsers, including Safari on iPhone and Chrome on Android. This is a beta and phones are still being tested. If an iPhone makes no sound, turn the volume up and switch silent mode off. To listen, allow the microphone when Safari asks."}},{"@type":"Question","name":"How does the chirping business card work?","acceptedAnswer":{"@type":"Answer","text":"Fill in your name and details under My card and you get a link and a QR code. The details sit in the link itself, after the #, so there is no account and nothing is stored on a server. Open the link and tap Chirp my card, and phones nearby that are listening get your contact to save. Anyone who has the link can read the details in it."}},{"@type":"Question","name":"How much can I send?","acceptedAnswer":{"@type":"Answer","text":"Up to 200 characters of plain English in one chirp. Accents, other alphabets, and symbols take more room. Short messages arrive faster and are easier to catch, and the page shows the time before you send."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://offlinepixels.com/"},{"@type":"ListItem","position":2,"name":"File tools","item":"https://offlinepixels.com/#files"},{"@type":"ListItem","position":3,"name":"Chirp messenger"}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="" width="24" height="24">OfflinePixels</a>
+<nav><a href="/#images">Images</a><a href="/#pdf">PDF</a><a href="/#files">Files</a><a href="/how-it-works/">How it works</a></nav>
+</div></header>
+<main class="wrap tool w37">
+<div class="head">
+<p class="crumbs"><a href="/">Home</a> / <a href="/#files">File tools</a> / Chirp messenger</p>
+<h1 id="ch-title">Chirp messenger <span class="beta">Beta</span></h1>
+<p class="srsub" id="ch-sub">Send text between phones by sound</p>
+<p class="lead">Send a note, a <span class="ch-one">Wi-Fi</span> password, a contact, or a link to a phone near you as sound. No Bluetooth, no app, no phone number.</p>
+<p class="ch-betaline">This is a beta: it is new and still being tested, so expect a few rough edges.</p>
+<p class="private"><strong>No upload, no server.</strong> Your message goes through the air as sound, from this phone to phones near you.</p>
+</div>
+<!-- tool -->
+<div class="ch" id="ch">
+<noscript><p>Chirp messenger needs JavaScript: it runs entirely in your browser, and there is no server to fall back to.</p></noscript>
+<p id="ch-badcard" class="ch-warn" role="alert" hidden></p>
+<div id="ch-tool">
+<div class="sharemode ch-tabs" role="group" aria-label="What to do"><button type="button" data-tab="send" aria-pressed="true">Send</button><button type="button" data-tab="listen" aria-pressed="false">Listen</button><button type="button" data-tab="card" aria-pressed="false">My card</button></div>
+
+<div class="box" id="ch-send">
+<div class="ch-kinds" role="group" aria-label="What to send"><button type="button" data-kind="text" aria-pressed="true">Message</button><button type="button" data-kind="wifi" aria-pressed="false">Wi-Fi password</button><button type="button" data-kind="contact" aria-pressed="false">Contact</button><button type="button" data-kind="link" aria-pressed="false">Link</button></div>
+<div data-for="text"><label for="ch-text">Your message</label><textarea id="ch-text" rows="3" data-nokeep spellcheck="false" autocomplete="off" placeholder="See you at 7 by the door"></textarea></div>
+<div data-for="wifi" hidden>
+<label>Network name <input id="ch-ssid" type="text" data-nokeep spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off"></label>
+<label>Password <input id="ch-password" type="text" data-nokeep spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off"></label>
+</div>
+<div data-for="contact" id="ch-contact" class="ch-fields" hidden></div>
+<div data-for="link" hidden><label>Web link <input id="ch-link" type="text" inputmode="url" data-nokeep spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="offlinepixels.com"></label></div>
+<p id="ch-size" class="ch-small"></p>
+<button id="go" type="button">Send</button>
+<div class="ch-player" data-player="send"><progress max="1" value="0" aria-label="Chirp sent so far" hidden></progress><div class="ch-row"><button type="button" class="ch-stop" hidden>Stop</button><button type="button" class="ch-replay" hidden>Replay</button></div><p role="status"></p></div>
+<p id="ch-heard" class="ch-small"></p>
+<p class="ch-small">On the other phone, open this page and press Listen first. Turn this phone's volume up and take it off silent.</p>
+<div class="ch-test">
+<h2>Only one phone here?</h2>
+<p class="ch-small">This phone plays a short test chirp and listens for it with its own microphone. Passing means the speaker and the microphone work. It does not show how far a chirp carries.</p>
+<div class="ch-row"><button id="ch-test" type="button">Test on this phone</button></div>
+<p id="ch-tested" role="status"></p>
+</div>
+</div>
+
+<div class="box" id="ch-listen" hidden>
+<button id="ch-start" class="ch-main" type="button">Start listening</button>
+<div id="ch-ear" hidden>
+<p class="ch-metername" id="ch-metername">Loudness</p>
+<div id="ch-meter" role="meter" aria-labelledby="ch-metername" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<p id="ch-room" class="ch-small"></p>
+</div>
+<div id="ch-incoming" hidden><progress id="ch-bar" max="1" value="0" aria-label="Message received so far"></progress></div>
+<p id="ch-status" role="status"></p>
+<ul id="ch-results"></ul>
+<p class="ch-small">Keep this page open and the screen on while you listen. The sound is read on this phone and not recorded.</p>
+</div>
+
+<div class="box" id="ch-make" hidden>
+<h2>Make a chirping business card</h2>
+<p>Your details go into the link itself, so they are not stored on any server. Open the link, tap once, and the card chirps to anyone nearby who has Listen on.</p>
+<div id="ch-mine" class="ch-fields"></div>
+<button id="ch-makecard" class="ch-main" type="button">Make my card</button>
+<p id="ch-madestatus" role="status"></p>
+<div id="ch-made" hidden>
+<label>Your card's link <input id="ch-cardlink" type="text" readonly data-nokeep></label>
+<div class="ch-row"><button type="button" id="ch-copylink">Copy link</button><button type="button" id="ch-opencard">Open my card</button></div>
+<canvas id="ch-qr" role="img" aria-label="QR code that opens your card"></canvas>
+<p id="ch-qrnote" class="ch-small"></p>
+<p class="ch-small">Save the link in your notes, or open it and add it to your home screen. Anyone who has the link can read the details in it.</p>
+</div>
+</div>
+</div>
+
+<div class="box" id="ch-card" hidden>
+<dl id="ch-details" class="ch-details"></dl>
+<button id="ch-chirpcard" class="ch-main" type="button">Chirp my card</button>
+<div class="ch-player" data-player="card"><progress max="1" value="0" aria-label="Chirp sent so far" hidden></progress><div class="ch-row"><button type="button" class="ch-stop" hidden>Stop</button><button type="button" class="ch-replay" hidden>Replay</button></div><p role="status"></p></div>
+<p id="ch-cardsize" class="ch-small"></p>
+<div class="ch-row"><button type="button" id="ch-savecard">Save contact</button></div>
+<p class="ch-small">To receive it by sound, the other phone opens offlinepixels.com/chirp and presses Listen. <a href="/chirp/">Send, listen, or make your own card</a></p>
+</div>
+</div>
+<!-- /tool -->
+<section class="relatedtools">
+<h2>Related tools</h2>
+<ul class="related">
+<li><a class="w34" href="/share-files/">Share files between devices</a></li>
+<li><a class="w20" href="/qr-code/">QR code</a></li>
+<li><a class="w19" href="/sound-recorder/">Online sound recorder</a></li>
+</ul>
+</section>
+<section>
+<h2>How to send a message by sound</h2>
+<ol class="steps">
+<li>Open this page on both phones. On the phone that receives, press Listen, then Start listening, and allow the microphone.</li>
+<li>On the phone that sends, type a message, or pick Wi-Fi password, Contact, or Link. The page shows how long the chirp takes.</li>
+<li>Turn the volume up, hold the phones close together, and press Send. The message appears on the other phone when the chirp ends.</li>
+<li>If it says "Didn't catch that. Play it again.", press Replay. Closer, louder, and a quieter room all help.</li>
+</ol>
+</section>
+<section>
+<h2>Private by design</h2>
+<p>The message is turned into beeps in your browser and played by your own speaker. The other phone's browser turns the beeps back into words. Nothing is uploaded or recorded. A chirp is not secret, though: anyone near enough to hear it can read it with this page. A business card keeps your details after the # in its link, a part of the address that browsers do not send to websites, and visit statistics are off when a card is open. <a href="/how-it-works/">How OfflinePixels works without servers</a>.</p>
+</section>
+<section>
+<h2>Questions</h2>
+<h3>How do I send text between phones without internet or Bluetooth?</h3>
+<p>Send it as sound. Open this page on both phones, press Start listening on one, type your message on the other, and press Send. The phone plays a string of short beeps and the other phone turns them back into your text. Each phone needs to have opened the page once with a connection. After that it opens without internet.</p>
+<h3>How do I share a Wi-Fi password by sound?</h3>
+<p>Pick Wi-Fi password, type the network name and the password, and press Send. The other phone shows both with Copy buttons. A web page cannot join a network for you, so open the Wi-Fi settings, pick the network, and paste the password.</p>
+<h3>Is it safe?</h3>
+<p>The sound never goes to a server, but anyone close enough to hear it can read it, or record it and read it later. Send a password only among people you trust. On the receiving side, everything is shown as plain text, nothing opens by itself, and a link shows its full address before you choose to open it.</p>
+<h3>How far does it work?</h3>
+<p>It depends on the speaker, the microphone, and the room. Start with the two phones side by side. Moving closer, turning the volume up, and turning off the TV or music all help. If part of a message is lost, the page says so and shows nothing, instead of guessing.</p>
+<h3>Does it work on iPhone?</h3>
+<p>It is built for current phone browsers, including Safari on iPhone and Chrome on Android. This is a beta and phones are still being tested. If an iPhone makes no sound, turn the volume up and switch silent mode off. To listen, allow the microphone when Safari asks.</p>
+<h3>How does the chirping business card work?</h3>
+<p>Fill in your name and details under My card and you get a link and a QR code. The details sit in the link itself, after the #, so there is no account and nothing is stored on a server. Open the link and tap Chirp my card, and phones nearby that are listening get your contact to save. Anyone who has the link can read the details in it.</p>
+<h3>How much can I send?</h3>
+<p>Up to 200 characters of plain English in one chirp. Accents, other alphabets, and symbols take more room. Short messages arrive faster and are easier to catch, and the page shows the time before you send.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<p><strong>OfflinePixels</strong>: free file tools that run in your browser. No uploads, no servers, no sign up.</p>
+<p><a href="/#images">Image tools</a><a href="/#convert">Converters</a><a href="/#pdf">PDF tools</a><a href="/#files">File tools</a><a href="/how-it-works/">How it works</a></p>
+<p>Contact: <a href="mailto:hello@offlinepixels.com" translate="no">hello@offlinepixels.com</a></p>
+<p>Built by <a href="https://artivicolab.com">artivicolab.com</a></p>
+</div></footer>
+<script type="module" src="/js/tools/initChirp.js"></script>
+<script type="module" src="/js/tools/initHandoff.js"></script>
+</body>
+</html>

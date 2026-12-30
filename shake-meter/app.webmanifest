@@ -1,0 +1,29 @@
+{
+  "id": "/shake-meter/",
+  "name": "Shake Meter",
+  "short_name": "Shake Meter",
+  "description": "See every shake live, and compare engine shake before and after a fix.",
+  "start_url": "/shake-meter/",
+  "scope": "/shake-meter/",
+  "display": "standalone",
+  "background_color": "#0e0e11",
+  "theme_color": "#0e0e11",
+  "icons": [
+    {
+      "src": "/shake-meter/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/shake-meter/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/shake-meter/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

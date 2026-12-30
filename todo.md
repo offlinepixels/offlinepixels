@@ -72,6 +72,27 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 - [ ] Invite an editor between two real devices still needs a hands-on test
 - [ ] Paste the copied HTML into a real newsletter platform once
 
+## New sound and sensor tools (started 2026-12-29, all with a Beta label)
+
+Where to pick up: the full plan of each tool is in `parked/plans/`, test scripts in `parked/tests/` (both on the owner's computer only, not in git). Preview: `python3 -m http.server 8098 --bind 127.0.0.1` in this folder, then http://localhost:8098/<tool>/. The owner said on 2026-12-30 to publish all five as beta. The Beta label (`.beta`) comes off only when the owner says so.
+
+- [ ] Sleep recorder (`sleep-recorder/`): all parts built and joined. A pretend five minute night with 9 recordings it had never heard: all 9 caught, 8 labelled right. On 265 unheard real recordings the sorting is right about 68% of the time (snoring 15 of 21; whispers, laughter and children poor), so give no accuracy figure on the page. The gasp note rarely shows wrongly but misses most real cases (in made-up nights, 9% flagged when half the restarts had a gasp, 32% when nine in ten did); the page says so. Sorting fitted only on CC0 and CC BY sounds, credits in `sleep-recorder/sound-credits.txt`. Best way to improve it: the owner's own nights with labels fixed by hand. Not tested on a phone
+- [ ] Chirp messenger with business card (`chirp/`): page works in headless Chrome (all four kinds, card, damaged sound refused); sound code done (in simulated rooms every normal room worked; with a TV as loud as the beeps, 60% on the first play and 90% after a replay); idea if the TV test fails: a slower "noisy room" speed, `BEEP_SECONDS = 0.15`; listings done; "Test on this phone" button done on the Send tab, for the owner's first test. With a card link open, the Google tag must not load
+- [ ] Shake meter with car mode (`shake-meter/`): page works in headless Chrome with a made-up sensor; 6 and 8 cylinder cars get a rough number up to 900 RPM with no listing line, and a few idle speeds are refused with a nearby one suggested; listings done. A phone test needs https
+- [ ] Clap check, room echo (`clap-check/`): works in headless Chrome with made-up rooms (middle ring time usually within 3%), with a Record here button to the sound recorder; listings done. The noise and "too loud" limits are guesses: first try a quiet bedroom, then a bathroom; if quiet rooms are called noisy, change `TOO_NOISY` and `A_LITTLE` in `js/clapcheck/roomNoise.js`
+- [ ] Sound speed gun, for fun only (`speed-gun/`): works in headless Chrome on made-up passes; gave no number (and so no wrong one) on 244 real recordings of ordinary cars; a gear change during the pass can fool it; listings done. Best first test: a friend's motorcycle at a steady legal speed on a quiet straight road, with "You know the real speed?"
+- [ ] Bat ruler: not started (ask the owner for details)
+- [ ] Knock stud finder: not started (ask the owner for details)
+
+For these five tools (checked together on 2026-12-29):
+- [x] Join and test the whole page, look at it at phone and desktop size
+- [x] Home card, `sitemap.xml`, `llms.txt`, how-it-works, CLAUDE.md bullet, related links
+- [x] Owner switch check on every page
+- [x] Owner said yes (2026-12-30), committed and pushed
+- [ ] Owner tests on a phone: a full night on an iPhone; chirp on one phone, two phones a foot apart, across the room with the TV on; shake meter at idle before and after a repair; speed gun against a known legal speed
+
+Also: the sound recorder itself is live as a beta and still needs its own phone test (see its section).
+
 ## Online sound recorder (2026-12-29)
 
 - [x] Brought in from ~/car-noise, restyled to the site, in Creators and first on the home page slides, with FAQ
@@ -80,6 +101,15 @@ Mark items `[x]` when the page is live and linked from the root `index.html`.
 - [ ] Try it on a real iPhone and Android phone (mic, playback with the silent switch on, saving files)
 - [ ] Try Safari and Firefox on a computer
 - [ ] Open a saved MIDI file in GarageBand or FL Studio
+
+## Sleep recorder (2026-12-29)
+
+- [ ] Whole tool live: listens all night, keeps loud moments; morning report with score, timeline dots, loudest moment, all snoring, funniest sleep talk; four labels that learn; tags before bed (compared only after 3 scored nights with and 3 without, no cause claimed), streaks (nights in a row under 10 minutes of snoring, at least 3 hours heard), week view; last 7 nights kept, starred clips never deleted automatically; the one doctor note (snoring that stops and restarts with a gasp)
+- [x] Page text, FAQ, search data, home page card, sitemap, llms.txt, how it works
+- [x] Home screen app with its own icon, and one shared offline worker for both recorders
+- [ ] Take off the Beta label once the owner says so (page heading, the line in the lead, home page card)
+- [ ] First real test: a full night on an iPhone (Safari can pause a page after some hours), then on an Android phone
+- [ ] Add it to an iPhone home screen, open once online, then record in airplane mode
 
 ## Round 3 (from "Tool Ideas v17", 2026-12-16)
 

@@ -1,5 +1,6 @@
 // Wires the sound recorder: record any sound and see it on a chart, turn beatboxing into drums and MIDI, humming into notes, or rap over a beat. Recordings stay in this browser (IndexedDB sound-recorder). Only speech to text, off until ticked, may send audio out.
 import { track } from '../lib/track.js';
+import { worksOffline } from '../lib/worksOffline.js';
 import { fft } from '../soundrecorder/fft.js';
 import { quantile } from '../soundrecorder/quantile.js';
 import { findHits } from '../soundrecorder/findHits.js';
@@ -11,9 +12,6 @@ import { wavFile } from '../soundrecorder/wavFile.js';
 import { TIPS, STEPS } from '../soundrecorder/help.js';
 
 const app = document.getElementById('sr');
-// An iPhone gives a home screen app its own storage, so the owner switch would be lost there. Added from the
-// owner link, and without a manifest, the icon opens that same link again.
-if ('standalone' in navigator && new URLSearchParams(location.search).has('owner-gradi-7429')) document.querySelector('link[rel=manifest]')?.remove();
 const SECONDS = 10;
 const LONG_SLICE = 16384;       // long enough to separate engine multiples at idle; about 340 ms of sound per slice at 48 kHz
 const LOW_END = { min: 5, max: 300, ticks: [50, 100, 150, 200, 250, 300] };   // even steps, so engine multiples are evenly spaced
@@ -1529,13 +1527,4 @@ store('readonly', s => s.getAll())
   .catch(() => { statusEl.textContent = 'Saved recordings could not be opened in this browser.'; })
   .finally(() => { button.disabled = false; });
 
-// Opens without internet from the second visit on: see sound-recorder/sw.js
-if ('serviceWorker' in navigator) {
-  const first = !navigator.serviceWorker.controller;
-  const loaded = new Promise(resolve => { if (document.readyState === 'complete') resolve(); else addEventListener('load', resolve); });
-  Promise.all([navigator.serviceWorker.register('/sound-recorder/sw.js').then(() => navigator.serviceWorker.ready), kitReady, loaded]).then(([worker]) => {
-    if (!first) return;
-    const files = performance.getEntriesByType('resource').map(entry => new URL(entry.name)).filter(url => url.origin === location.origin);
-    worker.active.postMessage({ keep: [...new Set(files.map(url => url.pathname))] });
-  }).catch(() => {});   // private windows may refuse; the page works as before
-}
+worksOffline('/sound-recorder/', { ready: kitReady });

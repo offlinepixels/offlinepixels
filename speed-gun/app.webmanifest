@@ -1,0 +1,29 @@
+{
+  "id": "/speed-gun/",
+  "name": "Sound Speed Gun",
+  "short_name": "Speed gun",
+  "description": "How fast was that car? A guess from its sound, just for fun.",
+  "start_url": "/speed-gun/",
+  "scope": "/speed-gun/",
+  "display": "standalone",
+  "background_color": "#0e0e11",
+  "theme_color": "#0e0e11",
+  "icons": [
+    {
+      "src": "/speed-gun/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/speed-gun/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/speed-gun/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
