@@ -13,6 +13,6 @@ export function worksOffline(page, { ready, also = [] } = {}) {
     if (!first && !also.length) return;
     // The first visit loads before the worker is in charge, so it is told what was loaded
     const files = first ? performance.getEntriesByType('resource').map(entry => new URL(entry.name)).filter(url => url.origin === location.origin) : [];
-    registration.active.postMessage({ keep: [...new Set([...files.map(url => url.pathname), ...also])] });
+    registration.active.postMessage({ keep: [...new Set([...files.map(url => url.pathname + (url.searchParams.has('v') ? url.search : '')), ...also])] });
   }).catch(() => {});   // private windows may refuse; the page works as before
 }

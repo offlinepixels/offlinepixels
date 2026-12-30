@@ -4,3 +4,9 @@ n=$(( $(git rev-list --count HEAD 2>/dev/null || echo 0) + 1 ))
 at=$(date '+%Y-%m-%d %H:%M')
 printf "// Written by .githooks/pre-commit on every commit; the header shows it so a stale cached copy is easy to spot.\nexport const VERSION = { n: %s, at: '%s' };\n" "$n" "$at" > js/version.js
 git add js/version.js
+# Cloudflare keeps js and css for hours, so a push can leave visitors with old and new files mixed. The sound recorder's
+# page therefore asks for its files with the commit number (?v=N) through an import map, rebuilt here on every commit.
+page=sound-recorder/index.html
+map=$(for f in js/tools/initSoundRecorder.js js/tools/initHandoff.js js/version.js js/lib/*.js js/soundrecorder/*.js; do printf '"/%s":"/%s?v=%s",' "$f" "$f" "$n"; done)
+MAP="{\"imports\":{${map%,}}}" N="$n" perl -0pi -e 's|<script type="importmap">.*?</script>|<script type="importmap">$ENV{MAP}</script>|s; s|(/css/style\.css\|/js/tools/init\w+\.js)(\?v=\d+)?(">)|$1?v=$ENV{N}$3|g' "$page"
+git add "$page"

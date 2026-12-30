@@ -60,7 +60,7 @@ js/newsletter/            # the newsletter maker's own modules (storage, templat
 
 ## Version mark
 
-The header shows `v<N>` from `js/version.js` (`js/lib/showVersion.js`). The pre-commit hook in `.githooks/` rewrites that file on every commit with the commit number and time; in a fresh clone turn it on with `git config core.hooksPath .githooks`. If the server has a newer number than the page, the mark turns red: the browser is showing a cached copy.
+The header shows `v<N>` from `js/version.js` (`js/lib/showVersion.js`). The pre-commit hook in `.githooks/` rewrites that file on every commit with the commit number and time, and rebuilds the import map in `sound-recorder/index.html` so that page's scripts and styles load as `?v=N` (Cloudflare keeps plain js and css up to 4 hours, which mixes old and new files after a push); in a fresh clone turn it on with `git config core.hooksPath .githooks`. If the server has a newer number than the page, the mark turns red: the browser is showing a cached copy.
 
 ## Owner switch (GA4)
 

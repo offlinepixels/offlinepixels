@@ -16,7 +16,10 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 // The first visit loads before this file is in charge, so the page sends the list of what it loaded
 self.addEventListener('message', e => {
   if (!Array.isArray(e.data?.keep)) return;
-  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(e.data.keep.map(path => c.add(path)))));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(e.data.keep.map(async path => {
+    const res = await fetch(path);
+    if (res.ok) await c.put(new URL(path, location.origin).pathname, res);   // kept without the ?v=N, so any version finds it
+  }))));
 });
 
 // Kept by path alone, so a link with extras after the ? opens too
