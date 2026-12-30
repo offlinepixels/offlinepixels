@@ -2336,6 +2336,63 @@ body:has(.clp) .head h1{font-size:24px;margin:0 0 8px}
 body:has(.clp) .srsub{margin:0;font-size:16px}
 }
 
+/* Knock stud finder (.stf): wall steps, the knocking on a dark stage, and a bar for every mark */
+.stf{max-width:640px;padding:16px}
+.stf h2{margin:0 0 8px;font-size:20px}
+.stf h3{margin:0 0 4px;font-size:17px}
+.stf :is(h2,h3):focus{outline:0}
+.stf button{min-height:48px}
+.stf ol{margin:0 0 16px;padding-left:22px}
+.stf li{margin:6px 0}
+.stf label{display:block;margin:0 0 6px;font-size:17px;font-weight:700}
+.stf select{width:100%;height:52px;padding:0 12px;font-size:17px}
+.stf .stf-small{margin:12px 0 0;font-size:14px}
+.stf #go{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin:16px 0 0;padding:12px 24px;border:0;border-bottom:3px solid color-mix(in srgb,var(--w) 70%,#000);border-radius:999px;background:var(--w);color:var(--on);font-size:19px;font-weight:700}
+.stf #go:hover{background:color-mix(in srgb,var(--w) 85%,#fff);color:var(--on)}
+.stf #stf-stage{padding:28px 20px 20px;border-radius:10px;background:#0e0e11;color:#f2f2f5;text-align:center}
+.stf #stf-stage [role=status]{min-height:136px}
+.stf #stf-stage h2{font-size:44px;line-height:1.1;letter-spacing:-.02em}
+.stf #stf-stage p{margin:0;color:#c9c9d3;font-size:17px}
+.stf #stf-stage.warn [role=status] p{color:#ffd27a}
+.stf #stf-stage.warn h2{font-size:34px}
+.stf #stf-dots{display:flex;justify-content:center;gap:14px;min-height:28px;margin:16px 0}
+.stf #stf-dots i{width:28px;height:28px;border:2px solid #6d6d7a;border-radius:50%}
+.stf #stf-dots .next{border-color:var(--w)}
+.stf #stf-dots .on{border-color:var(--w);background:var(--w)}
+.stf #stf-level{height:10px;margin-bottom:14px;border-radius:5px;background:#2c2c35;overflow:hidden}
+.stf #stf-level i{display:block;height:100%;background:var(--w);transform:scaleX(0);transform-origin:0 0}
+.stf #stf-stage #stf-count{font-size:15px}
+.stf #stf-stage button{border-color:#a3a3b0;color:#f2f2f5;font-size:17px}
+.stf #stf-stage button:disabled{opacity:.45}
+.stf .stf-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stf .stf-row button{flex:1 1 130px}
+.stf #stf-result{scroll-margin-top:12px}
+.stf #stf-title{font-size:clamp(28px,8vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.stf #stf-say{margin:0 0 14px}
+.stf #stf-chart{display:flex;gap:2px;height:180px;padding:10px 8px 6px;border:1px solid var(--edge);border-radius:10px;background:#fff}
+.stf #stf-chart span{display:flex;flex:1 1 0;flex-direction:column;justify-content:flex-end;min-width:0}
+.stf #stf-chart i{display:block;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--ink) 28%,#fff)}
+.stf #stf-chart .sure i{background:var(--ink)}
+.stf #stf-chart .maybe i{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 6px);border:1.5px solid var(--ink)}
+.stf #stf-chart b{height:18px;font-size:10px;font-weight:600;line-height:18px;text-align:center;white-space:nowrap}
+.stf #stf-chart span:has(i){height:100%}
+.stf #stf-spots{margin:14px 0 0;padding:0;list-style:none}
+.stf #stf-spots li{display:grid;margin:8px 0 0;padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff}
+.stf #stf-spots strong{font-size:20px}
+.stf #stf-spacing{margin:14px 0 0;font-weight:600}
+.stf #stf-check{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
+.stf #stf-check ul{margin:0;padding-left:22px}
+.stf button:focus-visible,.stf select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stf #stf-stage button:focus-visible{outline-color:#f2f2f5}
+@media (display-mode:standalone){
+body:has(.stf) :is(header.site,footer.site,.tabbar,.crumbs,.lead,.stf-betaline,.head .private),body:has(.stf) main>section{display:none}
+body:has(.stf){padding-bottom:env(safe-area-inset-bottom)}
+body:has(.stf) .head{padding:14px 0 10px;margin-bottom:12px}
+body:has(.stf) .head::before{display:none}
+body:has(.stf) .head h1{font-size:24px;margin:0 0 8px}
+body:has(.stf) .srsub{margin:0;font-size:16px}
+}
+
 /* Sound speed gun (.spd): one big button, the live sound, the result with its curve, and this session's passes */
 .spd{max-width:640px}
 .box.spd{padding:16px}

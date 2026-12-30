@@ -82,7 +82,7 @@ Where to pick up: the full plan of each tool is in `parked/plans/`, test scripts
 - [ ] Clap check, room echo (`clap-check/`): works in headless Chrome with made-up rooms (middle ring time usually within 3%), with a Record here button to the sound recorder; listings done. The noise and "too loud" limits are guesses: first try a quiet bedroom, then a bathroom; if quiet rooms are called noisy, change `TOO_NOISY` and `A_LITTLE` in `js/clapcheck/roomNoise.js`
 - [ ] Sound speed gun, for fun only (`speed-gun/`): works in headless Chrome on made-up passes; gave no number (and so no wrong one) on 244 real recordings of ordinary cars; a gear change during the pass can fool it; listings done. Best first test: a friend's motorcycle at a steady legal speed on a quiet straight road, with "You know the real speed?"
 - [ ] Bat ruler: not started (ask the owner for details)
-- [ ] Knock stud finder: not started (ask the owner for details)
+- [ ] Knock stud finder (`stud-finder/`, 2026-12-30): three knocks at each mark along the wall, each mark compared with its neighbors. Tested only on made-up walls (351 of 377 studs found, every "likely" right, a wrong "maybe" now and then) and the knock picking on real door knocks (36 of 40 recordings). Coughs and footsteps can count as knocks. First real test: a drywall wall where a stud is already known. If real studs are missed, lower `LEAST` in `js/studfinder/findStuds.js`; if hollow wall gets marked, raise it. Tests in `parked/tests/stud/`
 
 For these five tools (checked together on 2026-12-29):
 - [x] Join and test the whole page, look at it at phone and desktop size
